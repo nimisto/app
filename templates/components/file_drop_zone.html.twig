@@ -1,0 +1,59 @@
+{#
+    File drop zone: a file input kept in the DOM (hidden, so the enclosing form
+    submits it) behind a dashed box that takes a click or a dragged file, then
+    shows the chosen file's name with a clear button. Inline Alpine state only
+    (`fileName`, `dragging`); no JS file. Used by the zone import page and the
+    Google Search Console section.
+
+    Parameters:
+      id, name      – the file input's id and name (the caller's <label for> points at id)
+      accept        – the input's accept attribute
+      choose_label  – translated text of the "choose a file" link
+      drag_label    – translated "or drag it here" text
+      hint          – optional translated line under the labels (e.g. the accepted types)
+      class         – classes of the outer element, for the caller's layout (default 'mt-2')
+      compact       – smaller box and icon inside a settings row (default false: full-page form, at most max-w-2xl)
+#}
+{% set compact = compact|default(false) %}
+<div class="{{ class|default('mt-2') }}"
+     x-data="{ fileName: null, dragging: false }"
+     @dragover.prevent="dragging = true"
+     @dragleave.prevent="dragging = false"
+     @drop.prevent="dragging = false; if ($event.dataTransfer.files.length) { $refs.fileInput.files = $event.dataTransfer.files; fileName = $event.dataTransfer.files[0].name; }">
+    {# Hidden file input - must stay in DOM for form submission #}
+    <input x-ref="fileInput" id="{{ id }}" type="file" name="{{ name }}" accept="{{ accept }}" class="sr-only"
+           @change="fileName = $event.target.files[0]?.name" />
+    <div class="flex justify-center rounded-lg border border-dashed px-6 transition-colors {{ compact ? 'py-8' : 'max-w-2xl py-10' }}"
+         :class="dragging ? 'border-nimisto-500 bg-nimisto-50' : 'border-gray-900/25'">
+        <div class="text-center">
+            {# Icon: gray when no file, colored when file selected #}
+            <svg x-show="!fileName" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="mx-auto {{ compact ? 'size-10' : 'size-12' }}" style="color: var(--color-gray-300)">
+                <path fill-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z" clip-rule="evenodd" />
+                <path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" />
+            </svg>
+            <svg x-show="fileName" x-cloak viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="mx-auto {{ compact ? 'size-10' : 'size-12' }}" style="color: var(--color-nimisto-500)">
+                <path fill-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z" clip-rule="evenodd" />
+                <path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" />
+            </svg>
+            <div class="{{ compact ? 'mt-3' : 'mt-4' }} flex justify-center text-sm/6 text-gray-600">
+                <div x-show="!fileName" class="flex flex-wrap justify-center">
+                    <label for="{{ id }}" class="relative cursor-pointer rounded-md bg-white font-semibold text-nimisto-600 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-nimisto-600 hover:text-nimisto-500">
+                        <span>{{ choose_label }}</span>
+                    </label>
+                    <p class="pl-1">{{ drag_label }}</p>
+                </div>
+                <div x-show="fileName" x-cloak class="flex items-center gap-2">
+                    <span class="break-all font-medium text-gray-900" x-text="fileName"></span>
+                    <button type="button" @click="fileName = null; $refs.fileInput.value = ''" class="translate-y-px text-gray-400 hover:text-gray-600">
+                        <svg class="size-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            {% if hint|default('') %}
+                <p x-show="!fileName" class="text-xs/5 text-gray-600">{{ hint }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

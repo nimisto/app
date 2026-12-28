@@ -1,0 +1,145 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+parameters:
+    # Effective host addresses the DNS server / panel are published on (comma-
+    # separated; empty = all interfaces). Written to .env by
+    # deploy/configure-network.sh; read only for the panel's
+    # read-only network card. Default empty so the card works in dev
+    # (nimisto.local), where they are unset.
+    env(NET_DNS_BIND): ''
+    env(NET_PANEL_BIND): ''
+
+    # API requests per minute and client IP for traffic without a valid key. An
+    # account is metered by its user group (`user_groups.api_rate_limit`). Keep in step with the
+    # `api_default` limiter in packages/rate_limiter.yaml, which still covers the
+    # paths that are not per-account.
+    api_rate_limit_default: 60
+
+    # Where the instance keeps the CLI archives it serves from
+    # `get.<domain>/cli/download/…`, and the version `get.<domain>/cli/latest`
+    # reports. Deliberately outside the application tree: update.sh replaces
+    # `app/` wholesale, so artifacts kept inside it would vanish at the next
+    # routine deploy and the installer would start 404-ing at the moment of a
+    # release. Mounted read-only into both php and nginx by the compose files.
+    cli_artifacts_dir: '/var/www/artifacts'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $pdnsApiUrl: '%env(PDNS_API_URL)%'
+            string $pdnsApiKey: '%env(PDNS_API_KEY)%'
+            string $dnsBind: '%env(NET_DNS_BIND)%'
+            string $panelBind: '%env(NET_PANEL_BIND)%'
+            string $appUrl: '%env(APP_URL)%'
+            string $appMailFrom: '%env(MAIL_FROM)%'
+            string $appSecret: '%env(APP_SECRET)%'
+            string $publicIdSalt: '%env(PUBLIC_ID_SALT)%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            # Dev-only tooling (simulated clock, seeding, smoke tests) –
+            # registered below under when@dev, never in production
+            - '../src/Dev/'
+
+    App\Service\PowerDnsClient:
+        arguments:
+            $baseUrl: '%env(PDNS_API_URL)%'
+            $apiKey: '%env(PDNS_API_KEY)%'
+            $timeout: '%env(float:PDNS_TIMEOUT)%'
+
+    # Users choose the webhook addresses. This client refuses private networks at the
+    # moment of connecting, so a name cannot change its address after the check.
+    app.http_client.public_only:
+        class: Symfony\Component\HttpClient\NoPrivateNetworkHttpClient
+        arguments: ['@http_client']
+
+    App\Service\WebhookDeliveryService:
+        arguments:
+            $httpClient: '@app.http_client.public_only'
+
+    Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:
+        arguments:
+            - '%env(DATABASE_URL)%'
+            - { db_table: sessions, db_id_col: id, db_data_col: payload, db_time_col: last_activity, db_lifetime_col: lifetime }
+
+    # framework.assets.version_strategy: asset() URLs versioned by file content.
+    App\Asset\FileVersionStrategy:
+        arguments:
+            $publicDir: '%kernel.project_dir%/public'
+            $cache: '@cache.asset_version'
+
+    App\EventSubscriber\ApiRateLimitSubscriber:
+        arguments:
+            $limiterStorage: '@limiter.storage.api_default'
+            $defaultLimit: '%api_rate_limit_default%'
+
+    App\Service\ApiRateLimitResolver:
+        arguments:
+            $defaultLimit: '%api_rate_limit_default%'
+
+    App\Controller\Auth\RegisterController:
+        arguments:
+            $registrationLimiter: '@limiter.registration'
+
+    App\Controller\Auth\PasswordResetController:
+        arguments:
+            $passwordResetLimiter: '@limiter.password_reset'
+
+    App\Controller\Dns\RecordController:
+        arguments:
+            $dnsOperationsLimiter: '@limiter.dns_operations'
+
+    App\Controller\Dns\ZoneImportController:
+        arguments:
+            $zoneImportLimiter: '@limiter.zone_import'
+
+    App\Controller\Dns\ZoneController:
+        arguments:
+            $zoneNsGroupLimiter: '@limiter.zone_ns_group_change'
+
+    App\Controller\Api\V1\ZoneController:
+        arguments:
+            $zoneNsGroupLimiter: '@limiter.zone_ns_group_change'
+
+
+# Dev environment: a simulated clock replaces the framework clock, so date
+# logic on the PHP side can be moved forward by app:dev:clock.
+when@dev:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+            bind:
+                string $projectDir: '%kernel.project_dir%'
+
+        App\Dev\:
+            resource: '../src/Dev/'
+
+        # Replace the framework clock with the simulated one (dev only)
+        Symfony\Component\Clock\ClockInterface: '@App\Dev\Clock\SimulatedClock'
+        Psr\Clock\ClockInterface: '@App\Dev\Clock\SimulatedClock'
+        clock: '@App\Dev\Clock\SimulatedClock'
+
+        # Deliver mail through the admin-configured SMTP relay in dev too (owner
+        # enabled it, matching prod). With mailer.host set in settings, EmailService
+        # builds the SMTP transport from the DB config; these messages go straight
+        # to SMTP and are NOT captured by DevMailboxSubscriber. Clear mailer.host in
+        # admin settings to fall back to the framework mailer (null transport) + the
+        # var/dev_mailbox/*.eml archive.
+        App\Service\EmailService:
+            arguments:
+                $appMailFrom: '%env(MAIL_FROM)%'
+                $appUrl: '%env(APP_URL)%'
+                $useDbMailerConfig: true
+
+# Test environment: outbound HTTP stays offline and deterministic.
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+

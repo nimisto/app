@@ -1,0 +1,247 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ webhook.description|default('settings.webhooks.no_description'|trans) }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'nav.webhooks'|trans, url: path('webhook_list') },
+            { label: webhook.description|default('settings.webhooks.no_description'|trans) },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_header %}
+{# Page heading - Tailwind UI pattern with meta and actions #}
+<div class="mb-8 lg:flex lg:items-center lg:justify-between">
+    <div class="min-w-0 flex-1">
+        <h2 class="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
+            {{ webhook.description|default('settings.webhooks.no_description'|trans) }}
+        </h2>
+        <div class="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6">
+            {# Status #}
+            <div class="mt-2 flex items-center text-sm text-gray-500">
+                {% if webhook.is_active %}
+                    <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-green-500"></span>
+                    {{ 'status.active'|trans }}
+                {% else %}
+                    <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-gray-400"></span>
+                    {{ 'status.inactive'|trans }}
+                {% endif %}
+            </div>
+            {# Events count #}
+            <div class="mt-2 flex items-center text-sm text-gray-500">
+                <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clip-rule="evenodd" />
+                </svg>
+                {{ webhook.events|length }} {{ 'settings.webhooks.events_count'|trans }}
+            </div>
+            {# Created date #}
+            <div class="mt-2 flex items-center text-sm text-gray-500">
+                <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
+                </svg>
+                {{ webhook.created_at|user_date(app.user.timezone) }}
+            </div>
+            {# Failure count #}
+            {% if webhook.failure_count > 0 %}
+            <div class="mt-2 flex items-center text-sm text-red-600">
+                <svg class="mr-1.5 size-5 shrink-0 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 6a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 6Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+                </svg>
+                {{ 'settings.webhooks.failure_count'|trans }}: {{ webhook.failure_count }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="mt-5 flex gap-3 lg:mt-0 lg:ml-4" x-data>
+        <button type="button" @click="$dispatch('open-modal', 'webhook-test-{{ webhook.public_id }}')"
+                class="inline-flex items-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+            {{ 'settings.webhooks.send_test'|trans }}
+        </button>
+        {# Actions dropdown #}
+        <div class="relative" x-data="{ open: false }">
+            <button @click="open = !open" type="button"
+                    class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                {{ 'common.actions'|trans }}
+                <svg class="-mr-1 size-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+            </button>
+            <div x-show="open" x-cloak
+                 x-transition:enter="transition ease-out duration-100"
+                 x-transition:enter-start="transform opacity-0 scale-95"
+                 x-transition:enter-end="transform opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-75"
+                 x-transition:leave-start="transform opacity-100 scale-100"
+                 x-transition:leave-end="transform opacity-0 scale-95"
+                 @click.away="open = false"
+                 class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 focus:outline-hidden">
+                <button type="button"
+                        @click="open = false; $dispatch('open-modal', 'webhook-toggle-{{ webhook.public_id }}')"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ webhook.is_active ? 'settings.webhooks.deactivate'|trans : 'settings.webhooks.activate'|trans }}
+                </button>
+                <button type="button"
+                        @click="open = false; $dispatch('open-modal', 'webhook-regen-{{ webhook.public_id }}')"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ 'settings.webhooks.regenerate_secret'|trans }}
+                </button>
+                <div class="my-1 border-t border-gray-100"></div>
+                <button type="button"
+                        @click="open = false; $dispatch('open-modal', 'webhook-delete-{{ webhook.public_id }}')"
+                        class="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-gray-50">
+                    {{ 'common.delete'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+{# Created secret reveal banner #}
+{% set created_secret = app.session.get('_created_webhook_secret') %}
+{% if created_secret %}
+    {% do app.session.remove('_created_webhook_secret') %}
+    <div class="mb-6 rounded-lg border border-yellow-200 bg-yellow-50" x-data="{ copied: false }">
+        <div class="px-6 py-4">
+            <h3 class="text-sm font-semibold text-yellow-800">{{ 'settings.webhooks.secret_title'|trans }}</h3>
+            <p class="mt-1 text-sm text-yellow-700">{{ 'settings.webhooks.secret_warning'|trans }}</p>
+            <div class="mt-3 flex items-center gap-2 rounded-md bg-yellow-100 px-3 py-2 font-mono text-sm break-all text-yellow-900">
+                <span class="flex-1">{{ created_secret }}</span>
+                <button type="button"
+                        @click="navigator.clipboard.writeText('{{ created_secret|e('js') }}').then(() => { copied = true; setTimeout(() => copied = false, 2000) })"
+                        class="shrink-0 text-xs font-semibold text-yellow-700 hover:text-yellow-900"
+                        x-text="copied ? '{{ 'common.copied'|trans }}' : '{{ 'common.copy'|trans }}'"></button>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<div class="space-y-10">
+    {# Configuration section #}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.webhooks.configuration'|trans }}</h2>
+        <p class="mt-1 text-sm/6 text-gray-600">{{ 'settings.webhooks.configuration_desc'|trans }}</p>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <dt class="text-sm/6 font-medium text-gray-900">{{ 'settings.webhooks.url_label'|trans }}</dt>
+                <dd class="mt-1 text-sm/6 text-gray-900 sm:col-span-2 sm:mt-0 font-mono break-all">{{ webhook.url }}</dd>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <dt class="text-sm/6 font-medium text-gray-900">{{ 'settings.webhooks.secret_prefix_label'|trans }}</dt>
+                <dd class="mt-1 text-sm/6 text-gray-900 sm:col-span-2 sm:mt-0 font-mono">{{ webhook.secret_prefix }}••••••••</dd>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <dt class="text-sm/6 font-medium text-gray-900">{{ 'settings.webhooks.events_label'|trans }}</dt>
+                <dd class="mt-1 sm:col-span-2 sm:mt-0">
+                    <div class="flex flex-wrap gap-1">
+                        {% for event in webhook.events %}
+                            <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-mono text-gray-600">{{ event }}</span>
+                        {% endfor %}
+                    </div>
+                </dd>
+            </div>
+        </div>
+    </div>
+
+    {# Delivery log section #}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.webhooks.delivery_log'|trans }}</h2>
+        <p class="mt-1 text-sm/6 text-gray-600">
+            {{ 'settings.webhooks.delivery_log_desc'|trans }}
+            {% if delivery_count > 0 %}
+                <span class="text-gray-500">· {{ 'settings.webhooks.delivery_log_hint'|trans({'%count%': delivery_count}) }}</span>
+            {% endif %}
+        </p>
+
+        {% if deliveries is not empty %}
+            <div class="mt-2 flow-root">
+                <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+                    <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.event_type'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.delivery_status'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.attempts'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.http_status'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.timestamp'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                {% for delivery in deliveries %}
+                                    <tr class="hover:bg-gray-50/50">
+                                        <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm font-mono text-gray-700">{{ delivery.event_type }}</td>
+                                        <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                            {% if delivery.status == 'delivered' %}
+                                                {% include 'components/badge.html.twig' with { label: delivery.status, variant: 'success' } %}
+                                            {% else %}
+                                                {% include 'components/badge.html.twig' with { status: delivery.status, label: delivery.status } %}
+                                            {% endif %}
+                                        </td>
+                                        <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ delivery.attempts }}/{{ delivery.max_attempts }}</td>
+                                        <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ delivery.last_status_code ?: '–' }}</td>
+                                        <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ delivery.created_at|user_date(app.user.timezone) }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="mt-6 rounded-md border border-dashed border-gray-200 px-4 py-8 text-center text-sm text-gray-500">
+                {{ 'settings.webhooks.no_deliveries'|trans }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{# Action confirmation modals (Send Test, Activate/Deactivate, Regenerate, Delete) #}
+{% include 'components/confirm_action.html.twig' with {
+    id: 'webhook-test-' ~ webhook.public_id,
+    title: 'settings.webhooks.send_test_title'|trans,
+    message: 'settings.webhooks.send_test_confirm'|trans,
+    action_url: path('webhook_test', {publicId: webhook.public_id}),
+    action_label: 'settings.webhooks.send_test'|trans,
+    csrf_token_id: 'webhook-test-' ~ webhook.public_id,
+    variant: 'info',
+    centered: true,
+} %}
+
+{% include 'components/confirm_action.html.twig' with {
+    id: 'webhook-toggle-' ~ webhook.public_id,
+    title: webhook.is_active ? 'settings.webhooks.deactivate_title'|trans : 'settings.webhooks.activate_title'|trans,
+    message: webhook.is_active ? 'settings.webhooks.deactivate_confirm'|trans : 'settings.webhooks.activate_confirm'|trans,
+    action_url: path('webhook_toggle', {publicId: webhook.public_id}),
+    action_label: webhook.is_active ? 'settings.webhooks.deactivate'|trans : 'settings.webhooks.activate'|trans,
+    csrf_token_id: 'webhook-toggle-' ~ webhook.public_id,
+    variant: webhook.is_active ? 'warning' : 'info',
+    centered: true,
+} %}
+
+{% include 'components/confirm_action.html.twig' with {
+    id: 'webhook-regen-' ~ webhook.public_id,
+    title: 'settings.webhooks.regenerate_title'|trans,
+    message: 'settings.webhooks.regenerate_confirm'|trans,
+    action_url: path('webhook_regenerate_secret', {publicId: webhook.public_id}),
+    action_label: 'settings.webhooks.regenerate_secret'|trans,
+    csrf_token_id: 'webhook-regen-' ~ webhook.public_id,
+    variant: 'info',
+    centered: true,
+} %}
+
+{% include 'components/confirm_action.html.twig' with {
+    id: 'webhook-delete-' ~ webhook.public_id,
+    title: 'settings.webhooks.delete_title'|trans,
+    message: 'settings.webhooks.delete_confirm'|trans,
+    action_url: path('webhook_delete', {publicId: webhook.public_id}),
+    action_label: 'common.delete'|trans,
+    csrf_token_id: 'webhook-delete-' ~ webhook.public_id,
+    destructive: true,
+    centered: true,
+} %}
+{% endblock %}

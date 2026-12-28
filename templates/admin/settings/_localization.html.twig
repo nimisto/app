@@ -1,0 +1,92 @@
+<form method="post" action="{{ path('admin_settings_update', { section: 'localization' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_settings') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Languages #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_languages'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_languages_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:gap-4 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.settings.enabled_languages'|trans }}</div>
+                    <div class="mt-4 sm:col-span-2 sm:mt-0">
+                        <div class="max-w-lg space-y-4">
+                            {% set enabled_langs = settings['system.enabled_languages']|split(',') %}
+                            {% set all_languages = [
+                                { code: 'en', label: 'English' },
+                                { code: 'ru', label: 'Русский' },
+                                { code: 'de', label: 'Deutsch' },
+                                { code: 'tr', label: 'Türkçe' },
+                                { code: 'es', label: 'Español' },
+                                { code: 'cs', label: 'Čeština' },
+                                { code: 'pl', label: 'Polski' },
+                                { code: 'fr', label: 'Français' },
+                                { code: 'it', label: 'Italiano' },
+                            ] %}
+                            {% for lang in all_languages %}
+                                <div class="flex gap-3">
+                                    <div class="flex h-6 shrink-0 items-center">
+                                        <div class="group grid size-4 grid-cols-1">
+                                            <input id="lang_{{ lang.code }}" type="checkbox" name="lang_{{ lang.code }}" value="1"
+                                                   {% if lang.code in enabled_langs %}checked{% endif %}
+                                                   class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                            <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                                <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm/6">
+                                        <label for="lang_{{ lang.code }}" class="font-medium text-gray-900">{{ lang.label }}</label>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <p class="mt-4 text-sm text-gray-500">{{ 'admin.settings.enabled_languages_desc'|trans }}</p>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="system_primary_language" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.primary_language'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% set primary_language_options = [] %}
+                        {% for lang in all_languages %}
+                            {% set primary_language_options = primary_language_options|merge([{ value: lang.code, label: lang.label }]) %}
+                        {% endfor %}
+                        <div class="relative sm:max-w-xs" x-data="customSelect({ value: '{{ settings['system.primary_language']|e('js') }}', options: {{ primary_language_options|json_encode|e('html_attr') }} })">
+                            <input type="hidden" name="system_primary_language" value="{{ settings['system.primary_language']|default('en') }}" :value="value">
+                            <button type="button" id="system_primary_language" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || ' '"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pr-9 pl-3">
+                                        <span class="block truncate" :class="value === option.value ? 'font-semibold' : 'font-normal'" x-text="option.label"></span>
+                                        <span x-show="value === option.value" class="absolute inset-y-0 right-0 flex items-center pr-4" :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" /></svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'admin.settings.primary_language_desc'|trans }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% include 'admin/settings/_save_button.html.twig' %}
+</form>

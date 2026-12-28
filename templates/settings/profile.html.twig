@@ -1,0 +1,145 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.profile_title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'settings.profile_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'nav.profile'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ path('profile_edit') }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_edit') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.profile_info'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.profile_info_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                {# Name #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'auth.name'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="name" name="name" value="{{ name }}"
+                               required autocomplete="name" maxlength="255"
+                               class="block w-full rounded-md border-0 bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset {{ errors.name is defined ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600' }} placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:max-w-md sm:text-sm/6">
+                        {% if errors.name is defined %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ errors.name|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Email (read-only) #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'auth.email'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <p class="py-1.5 text-sm/6 text-gray-900">{{ email }}</p>
+                        <p class="mt-1 text-sm/6 text-gray-500">{{ 'settings.email_change_contact_support'|trans }}</p>
+                    </div>
+                </div>
+
+                {# Language #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="language" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.language'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% set language_options = [] %}
+                        {% for lang in languages %}
+                            {% set language_options = language_options|merge([{ value: lang, label: ('settings.language_' ~ lang)|trans }]) %}
+                        {% endfor %}
+                        <div class="relative sm:max-w-md" x-data="customSelect({ value: '{{ language|e('js') }}', options: {{ language_options|json_encode|e('html_attr') }} })">
+                            <input type="hidden" name="language" :value="value">
+                            <button type="button" id="language" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 ring-1 ring-inset {{ errors.language is defined ? 'ring-red-300 focus:ring-2 focus:ring-inset focus:ring-red-500' : 'ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600' }} sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                        <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'"
+                                              class="block truncate" x-text="option.label"></span>
+                                        <span x-show="String(option.value) === value"
+                                              :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'"
+                                              class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        {% if errors.language is defined %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ errors.language|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Timezone – autocomplete (Tailwind Plus "Simple" pattern) #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="timezone" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.timezone'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <div class="relative sm:max-w-md" x-data="combobox({ value: '{{ timezone|e('js') }}', options: {{ timezone_choices|json_encode|e('html_attr') }} })" @click.away="close()">
+                            <input type="hidden" name="timezone" :value="value">
+                            <input type="text" id="timezone" x-ref="input"
+                                   @input="onInput($event)"
+                                   @keydown="onKeydown($event)"
+                                   @click="open()"
+                                   autocomplete="off"
+                                   class="block w-full rounded-md bg-white py-1.5 pr-12 pl-3 text-gray-900 ring-1 ring-inset {{ errors.timezone is defined ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600' }} placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                            <button type="button" @click="toggle()" tabindex="-1"
+                                    class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-hidden">
+                                <svg class="size-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="isOpen && filteredOptions.length > 0" x-cloak
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in filteredOptions" :key="option.value">
+                                    <div @mousedown.prevent="select(option)" @mouseenter="selectedIndex = index"
+                                         :class="selectedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="block cursor-default truncate select-none px-3 py-2" x-text="option.label"></div>
+                                </template>
+                            </div>
+                        </div>
+                        {% if errors.timezone is defined %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ errors.timezone|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        {% from 'components/button.html.twig' import button %}
+        {{ button('common.save'|trans, 'primary', 'default', { type: 'submit' }) }}
+    </div>
+</form>
+{% endblock %}

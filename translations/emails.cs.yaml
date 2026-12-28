@@ -1,0 +1,71 @@
+email:
+    common:
+        alert_reason: "Tento e-mail dostáváte, protože vaše adresa je nastavena jako příjemce systémových upozornění."
+        rights: 'Všechna práva vyhrazena.'
+        reference: Ref
+        reason_default: 'Tento e-mail byl odeslán na %email% v souvislosti s aktivitou vašeho účtu.'
+    welcome:
+        subject: 'Vítejte v Nimisto'
+        heading: Vítejte!
+        greeting: 'Dobrý den, %name%,'
+        body: 'Váš e-mail byl ověřen a váš účet je nyní aktivní. Můžete ihned začít spravovat své DNS zóny.'
+        button: 'Přejít na přehled'
+        footer: 'Máte-li jakékoli dotazy, neváhejte se obrátit na náš tým podpory.'
+        reason: 'Tento e-mail byl odeslán na %email%, protože váš účet byl úspěšně ověřen.'
+    verification:
+        subject: 'Ověřte svou e-mailovou adresu'
+        heading: 'Ověření e-mailu'
+        greeting: 'Dobrý den, %name%,'
+        body: 'Děkujeme za registraci! Ověřte prosím svou e-mailovou adresu kliknutím na tlačítko níže.'
+        action: 'Ověřit e-mailovou adresu'
+        link_hint: 'Nebo zkopírujte tento odkaz do prohlížeče:'
+        reason: 'Tento e-mail byl odeslán na %email%, protože jste si vytvořili účet a je třeba ověřit vaši e-mailovou adresu.'
+    password_reset:
+        subject: 'Obnovení hesla'
+        heading: 'Obnovení hesla'
+        greeting: 'Dobrý den, %name%,'
+        body: 'Obdrželi jsme žádost o obnovení vašeho hesla. Kliknutím na tlačítko níže si zvolíte nové heslo.'
+        action: 'Obnovit heslo'
+        link_hint: 'Nebo zkopírujte tento odkaz do prohlížeče:'
+        expiry: 'Platnost tohoto odkazu vyprší za 1 hodinu.'
+        ignore: 'Pokud jste o obnovení hesla nežádali, můžete tento e-mail klidně ignorovat.'
+        reason: 'Tento e-mail byl odeslán na %email%, protože bylo požádáno o obnovení hesla k vašemu účtu.'
+    account_suspended:
+        subject: 'Váš účet byl pozastaven'
+        heading: 'Účet pozastaven'
+        greeting: 'Dobrý den, %name%,'
+        body: 'Váš účet byl pozastaven z důvodu neuhrazení platby. Vaše DNS zóny již nejsou obsluhovány.'
+        contact: 'Kontaktujte prosím podporu nebo proveďte platbu pro obnovení účtu.'
+        action: 'Kontaktovat podporu'
+        reason: 'Tento e-mail byl odeslán na %email%, protože váš účet byl pozastaven.'
+    account_reactivated:
+        subject: 'Váš účet byl reaktivován'
+        heading: 'Účet reaktivován'
+        greeting: 'Dobrý den, %name%,'
+        body: 'Váš účet byl reaktivován. Všechny vaše DNS zóny jsou nyní aktivní a opět obsluhovány.'
+        action: 'Přihlásit se do účtu'
+        reason: 'Tento e-mail byl zaslán na adresu %email%, protože váš účet byl reaktivován.'
+
+    zones_removed:
+        subject: "Vaše DNS zóny byly odstraněny"
+        heading: DNS zóny odstraněny
+        greeting: "Dobrý den, %name%,"
+        body: "Z našich jmenných serverů bylo odstraněno %count% DNS zón(a) propojených s vaším účtem."
+        data_note: "Zbývající data zón budou smazána později. Pokud to nebylo zamýšleno, kontaktujte prosím podporu."
+        action: Otevřít ovládací panel
+        reason: "Tento e-mail byl odeslán na %email%, protože DNS zóny vašeho účtu byly odstraněny."
+
+    ns_server_health:
+        subject: "NS server nedostupný: %count% serverů PowerDNS mimo provoz"
+        heading: "PowerDNS NS serveru je nedostupný"
+        intro: "Automatická kontrola dne %date% nemohla dosáhnout na PowerDNS API na %count% aktivních NS serverech. Dotčené servery jsou uvedeny níže."
+        failures: "%count% po sobě jdoucích neúspěšných kontrol"
+        how_to: "Zkontrolujte stav serveru v administraci v sekci NS servery nebo spusťte ruční test připojení na dotčeném serveru."
+    system_alert:
+        checked_at: "Zkontrolováno %date%."
+    dns_health:
+        subject: "Kontrola DNS: nalezeno %count% problémů"
+        heading: "Kontrola DNS našla problémy"
+        intro: "Automatická kontrola DNS dne %date% nahlásila %count% problémů. Podrobnosti níže; úplná diagnostika je na stránce Problémy v administraci."
+        powerdns_unreachable_label: "PowerDNS nedostupný"
+        zone_problems_label: "Problémy konzistence zón"

@@ -1,0 +1,1727 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ zone.domain_name|idn }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: zone.domain_name|idn },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_header %}
+{# Page heading - Tailwind UI pattern with meta and actions #}
+<div class="mb-8 lg:flex lg:items-center lg:justify-between">
+        <div class="min-w-0 flex-1">
+            <h1 class="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">{{ zone.domain_name|idn }}</h1>
+            <div class="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6">
+                {# Type #}
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5Zm2.25 8.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Zm0 3a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Z" clip-rule="evenodd" />
+                    </svg>
+                    {% if zone.type == 'master' %}{{ 'zone.type_master'|trans }}{% else %}{{ 'zone.type_slave'|trans }}{% endif %}
+                </div>
+                {# Read-only (slave zones) #}
+                {% if zone.type == 'slave' %}
+                <div class="mt-2 flex items-center text-sm text-gray-500" title="{{ 'zone.read_only_hint'|trans }}">
+                    <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+                        <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd" />
+                    </svg>
+                    {{ 'zone.read_only'|trans }}
+                </div>
+                {% endif %}
+                {# Status #}
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    {% if zone.status == 'active' %}
+                        <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-green-500"></span>
+                    {% elseif zone.status == 'suspended' %}
+                        <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-yellow-500"></span>
+                    {% elseif zone.status == 'pending_delete' %}
+                        <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-red-500"></span>
+                    {% else %}
+                        <span class="mr-1.5 inline-flex size-2 shrink-0 rounded-full bg-gray-400"></span>
+                    {% endif %}
+                    {{ ('status.' ~ zone.status)|trans }}
+                </div>
+                {# Sync status #}
+                {% if zone.sync_status is defined and zone.sync_status != 'synced' %}
+                <div class="mt-2 flex items-center">
+                    {% if zone.sync_status == 'pending' %}
+                        <span class="inline-flex items-center gap-x-1.5 rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
+                            <span class="inline-flex size-2 shrink-0 animate-pulse rounded-full bg-amber-500"></span>
+                            {{ 'zone.sync.pending'|trans }}
+                        </span>
+                    {% elseif zone.sync_status == 'syncing' %}
+                        <span class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">
+                            <span class="inline-flex size-2 shrink-0 animate-pulse rounded-full bg-blue-500"></span>
+                            {{ 'zone.sync.syncing'|trans }}
+                        </span>
+                    {% elseif zone.sync_status == 'failed' %}
+                        <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
+                            {{ 'zone.sync.failed'|trans }}
+                        </span>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {# Master IP (for slave zones) #}
+                {% if zone.type == 'slave' and zone.master_ip is defined and zone.master_ip %}
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M4.464 3.162A2 2 0 0 1 6.28 2h7.44a2 2 0 0 1 1.816 1.162l1.154 2.5c.067.145.115.291.145.438A3.508 3.508 0 0 0 16 6H4c-.288 0-.568.035-.835.1.03-.147.078-.293.145-.438l1.154-2.5Z" />
+                        <path fill-rule="evenodd" d="M2 9.5a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H4a2 2 0 0 1-2-2Zm13.5 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Zm-2 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0ZM2 14.5a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H4a2 2 0 0 1-2-2Zm13.5 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Zm-2 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z" clip-rule="evenodd" />
+                    </svg>
+                    {{ zone.master_ip }}
+                </div>
+                {% endif %}
+                {# NS Group #}
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M16.555 5.412a8.028 8.028 0 0 0-3.503-2.81 14.899 14.899 0 0 1 1.663 4.472 8.547 8.547 0 0 0 1.84-1.662ZM13.326 7.825a13.43 13.43 0 0 0-2.413-5.773 8.087 8.087 0 0 0-1.826 0 13.43 13.43 0 0 0-2.413 5.773A8.473 8.473 0 0 0 10 8.5c1.18 0 2.304-.24 3.326-.675ZM6.514 9.376A9.98 9.98 0 0 0 10 10c1.226 0 2.4-.22 3.486-.624a13.54 13.54 0 0 1-.351 3.759A13.54 13.54 0 0 1 10 13.5c-1.18 0-2.304-.24-3.135-.635a13.54 13.54 0 0 1-.351-3.759ZM3.445 5.412a8.547 8.547 0 0 0 1.84 1.662 14.899 14.899 0 0 1 1.663-4.472 8.028 8.028 0 0 0-3.503 2.81ZM10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+                    </svg>
+                    {{ zone.ns_group_name|default('–') }}
+                </div>
+                {# DNSSEC #}
+                {% if dnssec_enabled is defined and dnssec_enabled is not null %}
+                <div class="mt-2 flex items-center text-sm">
+                    {% if dnssec_enabled %}
+                        <a href="{{ path('dnssec_show', { publicId: public_id('zone', zone.id) }) }}" class="inline-flex items-center text-green-600 hover:text-green-500">
+                            <svg class="mr-1.5 size-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" />
+                            </svg>
+                            DNSSEC
+                        </a>
+                    {% else %}
+                        <a href="{{ path('dnssec_show', { publicId: public_id('zone', zone.id) }) }}" class="inline-flex items-center text-gray-500 hover:text-gray-700">
+                            <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" />
+                            </svg>
+                            DNSSEC
+                        </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {# Created date #}
+                <div class="mt-2 flex items-center text-sm text-gray-500">
+                    <svg class="mr-1.5 size-5 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
+                    </svg>
+                    {{ zone.created_at|user_date(app.user.timezone) }}
+                </div>
+            </div>
+        </div>
+        <div class="mt-5 flex gap-3 lg:mt-0 lg:ml-4">
+            {% if zone.type != 'slave' and zone.status == 'active' %}
+            <button type="button" command="show-modal" commandfor="create-record-dialog"
+                    class="inline-flex items-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                {{ 'record.add'|trans }}
+            </button>
+            {% endif %}
+            {# Actions dropdown #}
+            <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" type="button"
+                        class="inline-flex items-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                {{ 'common.actions'|trans }}
+                <svg class="-mr-1 size-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+            </button>
+            <div x-show="open" x-cloak
+                 x-transition:enter="transition ease-out duration-100"
+                 x-transition:enter-start="transform opacity-0 scale-95"
+                 x-transition:enter-end="transform opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-75"
+                 x-transition:leave-start="transform opacity-100 scale-100"
+                 x-transition:leave-end="transform opacity-0 scale-95"
+                 @click.away="open = false"
+                 class="absolute right-0 z-10 mt-2 w-56 origin-top-right whitespace-nowrap rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 focus:outline-hidden">
+                {% if zone.status == 'active' %}
+                    {% if zone.type == 'master' %}
+                    <button type="button"
+                            @click="open = false; window.dispatchEvent(new CustomEvent('open-modal', { detail: 'clone-zone-{{ public_id('zone', zone.id) }}' }))"
+                            class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                        {{ 'zone.clone.action'|trans }}
+                    </button>
+                    {% endif %}
+                    {% if zone.type == 'slave' %}
+                    <form method="post" action="{{ path('zone_retransfer', { publicId: public_id('zone', zone.id) }) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('zone_retransfer_' ~ public_id('zone', zone.id)) }}">
+                        <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                            {{ 'zone.retransfer.action'|trans }}
+                        </button>
+                    </form>
+                    {% endif %}
+                {% endif %}
+                <button type="button"
+                        @click="open = false; window.dispatchEvent(new CustomEvent('open-modal', { detail: 'export-zone-{{ public_id('zone', zone.id) }}' }))"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ 'zone.export.download'|trans }}
+                </button>
+                {% if zone.ns_group_id %}
+                <button type="button"
+                        @click="open = false; window.dispatchEvent(new CustomEvent('open-modal', { detail: 'propagation-check-{{ public_id('zone', zone.id) }}' }))"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ 'zone.propagation.check_action'|trans }}
+                </button>
+                {% endif %}
+                {# Only when there is a choice to make. The list is the OWNER's, so an
+                   admin inspecting a customer's zone sees exactly the customer's
+                   options. With a single NS group this is false and the action never appears. #}
+                {% if zone.status == 'active' and ns_group_options|default([])|length > 1 %}
+                <button type="button"
+                        @click="open = false; window.dispatchEvent(new CustomEvent('open-modal', { detail: 'change-ns-group-{{ public_id('zone', zone.id) }}' }))"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ 'zone.ns_group_change.action'|trans }}
+                </button>
+                {% endif %}
+                {% if zone.status == 'active' %}
+                <div class="my-1 border-t border-gray-100"></div>
+                <button type="button"
+                        @click="open = false; window.dispatchEvent(new CustomEvent('open-modal', { detail: 'delete-zone-{{ public_id('zone', zone.id) }}' }))"
+                        class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                    {{ 'common.delete'|trans }}
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {# Zone warnings #}
+    {% if zone.status == 'suspended' %}
+    <div class="rounded-lg bg-yellow-50">
+        <div class="px-6 py-4">
+            <h3 class="text-sm font-medium text-yellow-800">{{ 'zone.suspended_warning_title'|trans }}</h3>
+            <p class="mt-1 text-sm text-yellow-700">{{ 'zone.suspended_warning_message'|trans }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if zone.status == 'pending_delete' %}
+    <div class="rounded-lg bg-red-50">
+        <div class="px-6 py-4">
+            <h3 class="text-sm font-medium text-red-800">{{ 'zone.pending_delete_warning_title'|trans }}</h3>
+            <p class="mt-1 text-sm text-red-700">{{ 'zone.pending_delete_warning_message'|trans }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if zone.sync_status is defined and zone.sync_status in ['pending', 'syncing'] %}
+    <div class="rounded-lg bg-amber-50">
+        <div class="flex items-start gap-3 px-6 py-4">
+            <svg class="size-5 shrink-0 animate-pulse text-amber-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div>
+                <h3 class="text-sm font-medium text-amber-800">{{ 'zone.sync_pending_warning_title'|trans }}</h3>
+                <p class="mt-1 text-sm text-amber-700">{{ 'zone.sync_pending_warning_message'|trans }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if zone.sync_status is defined and zone.sync_status == 'failed' %}
+    <div class="rounded-lg bg-red-50">
+        <div class="flex items-start gap-3 px-6 py-4">
+            <svg class="size-5 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+            <div>
+                <h3 class="text-sm font-medium text-red-800">{{ 'zone.sync_failed_warning_title'|trans }}</h3>
+                <p class="mt-1 text-sm text-red-700">{{ 'zone.sync_failed_warning_message'|trans }}{% if zone.sync_error %}: {{ zone.sync_error }}{% endif %}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Slave zone not transferring: the customer's primary is refusing AXFR #}
+    {% if slave_not_transferring is defined and slave_not_transferring %}
+    <div class="rounded-md bg-yellow-50 p-4">
+        <div class="flex items-start gap-3">
+            <svg class="size-5 shrink-0 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+            <div class="text-sm">
+                <h3 class="font-medium text-yellow-800">{{ 'zone.slave_no_transfer_title'|trans }}</h3>
+                {# One paragraph: the diagnosis and what to do run together, with every
+                   AXFR source address inline - the customer copies them into one ACL. #}
+                <p class="mt-1 text-yellow-700">
+                    {{ 'zone.slave_no_transfer_message'|trans }}
+                    {% if slave_axfr_source_ips is not empty %}
+                    {{ 'zone.slave_no_transfer_action'|trans }}
+                    {% for ip in slave_axfr_source_ips %}<code class="rounded bg-yellow-100 px-1.5 py-0.5 font-mono text-yellow-900">{{ ip }}</code>{% if not loop.last %} {% endif %}{% endfor %}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Nameservers card #}
+    {% if nameservers is not empty %}
+    <div class="rounded-lg bg-gray-50 px-4 py-6 sm:flex sm:items-center sm:justify-between sm:space-x-6 sm:px-6 lg:space-x-8">
+        <dl class="flex-auto divide-y divide-gray-200 text-sm text-gray-600 sm:grid sm:grid-cols-{{ nameservers|length > 4 ? 4 : nameservers|length }} sm:gap-x-6 sm:divide-y-0 lg:flex-none lg:gap-x-8">
+            {% for ns in nameservers %}
+            <div class="max-sm:flex max-sm:justify-between max-sm:py-4 max-sm:first:pt-0 max-sm:last:pb-0">
+                <dt class="font-medium text-gray-900">NS{{ loop.index }}</dt>
+                <dd class="sm:mt-1 text-xs">{{ ns }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+    {% endif %}
+
+    {# Health warnings #}
+    {% if health_problems is defined and health_problems is not empty %}
+    <div class="rounded-md bg-yellow-50 p-3">
+        <div class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-yellow-600" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 6a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 6Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+            </svg>
+            <div class="text-xs text-yellow-700">
+                {% for problem in health_problems %}
+                    <span>{{ problem.problem_type }}: {{ problem.details }}{% if not loop.last %}, {% endif %}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Records section #}
+    <div x-data="recordList">
+        {# A long list gets a search; it filters what is on the page #}
+        {% if records|length > 10 %}
+        <div class="relative mb-4 sm:w-64">
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <svg class="size-4 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <input type="search" x-model.debounce.150ms="query" aria-label="{{ 'common.search'|trans }}" placeholder="{{ 'common.search'|trans }}"
+                   class="block w-full rounded-md border-0 bg-white py-1.5 pl-9 pr-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+        </div>
+        {% endif %}
+        {% if records is not empty %}
+        <div class="relative border-b border-gray-200 pb-5 sm:pb-0">
+            <div>
+                {# Dropdown menu + delete button on small screens #}
+                <div class="flex items-center gap-3 sm:hidden">
+                    <div class="grid flex-1 grid-cols-1">
+                        <select aria-label="{{ 'record.filter.select_type'|trans }}"
+                                x-model="typeFilter"
+                                class="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600">
+                            <option value="ALL">{{ 'record.filter.all'|trans }}</option>
+                            {% for t in record_types %}
+                            <option value="{{ t }}">{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                        <svg viewBox="0 0 16 16" fill="currentColor" data-slot="icon" aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end fill-gray-500">
+                            <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+                        </svg>
+                    </div>
+                    {% if zone.type != 'slave' and zone.status == 'active' %}
+                    <button type="button" x-show="selected.length > 0" x-cloak
+                            @click="$dispatch('open-modal', { name: 'bulk-delete-records', ids: [...selected] })"
+                            class="shrink-0 text-sm text-red-600 hover:text-red-700">
+                        {{ 'record.bulk.delete'|trans }} (<span x-text="selected.length"></span>)
+                    </button>
+                    {% endif %}
+                </div>
+                {# Tabs + delete button at small breakpoint and up #}
+                <div class="hidden sm:flex sm:items-center sm:justify-between">
+                    <nav class="-mb-px flex space-x-8">
+                        <button type="button" @click="typeFilter = 'ALL'"
+                                :class="typeFilter === 'ALL' ? 'border-nimisto-500 text-nimisto-600' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'"
+                                class="border-b-2 px-1 pb-4 text-sm font-medium whitespace-nowrap">
+                            {{ 'record.filter.all'|trans }}
+                        </button>
+                        {% for t in record_types %}
+                        <button type="button" @click="typeFilter = '{{ t }}'"
+                                :class="typeFilter === '{{ t }}' ? 'border-nimisto-500 text-nimisto-600' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'"
+                                class="border-b-2 px-1 pb-4 text-sm font-medium whitespace-nowrap">
+                            {{ t }}
+                        </button>
+                        {% endfor %}
+                    </nav>
+                    {% if zone.type != 'slave' and zone.status == 'active' %}
+                    <button type="button" x-show="selected.length > 0" x-cloak
+                            @click="$dispatch('open-modal', { name: 'bulk-delete-records', ids: [...selected] })"
+                            class="pb-4 text-sm text-red-600 hover:text-red-700">
+                        {{ 'record.bulk.delete'|trans }} (<span x-text="selected.length"></span>)
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if records is empty %}
+            {% if zone.type == 'slave' %}
+                {% include 'components/empty_state.html.twig' with {
+                    icon: 'arrow-path',
+                    message: 'zone.slave_sync_pending'|trans,
+                    hint: 'zone.slave_sync_pending_hint'|trans,
+                } %}
+            {% else %}
+                {% include 'components/empty_state.html.twig' with {
+                    icon: 'document',
+                    message: 'record.empty'|trans,
+                    action_label: zone.status == 'active' ? 'record.add'|trans : null,
+                    action_command: zone.status == 'active' ? 'show-modal' : null,
+                    action_commandfor: zone.status == 'active' ? 'create-record-dialog' : null,
+                } %}
+            {% endif %}
+        {% else %}
+            <div class="mt-2 flow-root">
+                <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+                    <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    {% if zone.type != 'slave' and zone.status == 'active' %}
+                                        <th scope="col" class="whitespace-nowrap w-8 py-2.5 pl-0 pr-3">
+                                            <div class="group grid size-4 grid-cols-1">
+                                                <input type="checkbox" x-model="selectAll" @change="toggleAll()"
+                                                       class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                                <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                                    <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                                </svg>
+                                            </div>
+                                        </th>
+                                    {% endif %}
+                                    <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'record.field.name'|trans }}</th>
+                                    <th scope="col" class="hidden whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500 sm:table-cell">{{ 'record.field.type'|trans }}</th>
+                                    <th scope="col" class="hidden whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500 sm:table-cell">{{ 'record.field.content'|trans }}</th>
+                                    <th scope="col" class="hidden whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500 sm:table-cell">{{ 'record.field.ttl'|trans }}</th>
+                                    {% if zone.type != 'slave' and zone.status == 'active' %}
+                                        <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                            <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                        </th>
+                                    {% endif %}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                {% for record in records %}
+                                    {% set record_locked = record.type == 'SOA' or (record.type == 'NS' and record.short_name == '@' and not is_admin|default(false)) %}
+                                    {# Only bare-hostname content types (whole value is a domain) are
+                                       shown as Unicode; MX/SRV carry a numeric prefix that idn_to_utf8
+                                       would half-convert, and TXT/CAA/DS/TLSA must stay byte-exact. #}
+                                    {% set record_content_display = record.type in ['CNAME', 'NS', 'PTR', 'ALIAS', 'DNAME'] ? record.content|idn : record.content %}
+                                    <tr class="hover:bg-gray-50/50" data-type="{{ record.type }}" data-search="{{ (record.short_name|idn ~ ' ' ~ record_content_display)|lower }}" x-show="matches($el)">
+                                        {% if zone.type != 'slave' and zone.status == 'active' %}
+                                            <td class="whitespace-nowrap py-3 pl-0 pr-3">
+                                                {% if not record_locked %}
+                                                    <div class="group grid size-4 grid-cols-1">
+                                                        <input type="checkbox" :checked="selected.includes('{{ record.id }}')" @change="toggleRecord('{{ record.id }}')"
+                                                               data-record-id="{{ record.id }}"
+                                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                                        </svg>
+                                                    </div>
+                                                {% endif %}
+                                            </td>
+                                        {% endif %}
+                                        <td class="w-full max-w-0 truncate py-3 pl-0 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none">
+                                            {{ record.short_name|idn }}
+                                            {# On a phone the type and the content stand below the name #}
+                                            <div class="mt-1 flex items-center gap-2 font-normal text-gray-500 sm:hidden">
+                                                {{ record.type|dns_type_badge|raw }}
+                                                <span class="min-w-0 truncate">{{ record_content_display }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="hidden whitespace-nowrap px-3 py-3 text-sm text-gray-500 sm:table-cell">
+                                            {{ record.type|dns_type_badge|raw }}
+                                        </td>
+                                        <td class="hidden max-w-xs truncate px-3 py-3 text-sm text-gray-500 sm:table-cell" title="{{ record_content_display }}">
+                                            {{ record_content_display }}
+                                        </td>
+                                        <td class="hidden whitespace-nowrap px-3 py-3 text-sm text-gray-500 sm:table-cell">{{ record.ttl }}</td>
+                                        {% if zone.type != 'slave' and zone.status == 'active' %}
+                                            <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                                {% if not record_locked %}
+                                                    <div class="flex justify-end">
+                                                        <button type="button"
+                                                                popovertarget="record-menu-{{ record.id }}"
+                                                                style="anchor-name: --record-anchor-{{ record.id }}"
+                                                                class="flex items-center rounded-full text-gray-400 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                                            <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                                <path d="M10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM11.5 15.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                    <div id="record-menu-{{ record.id }}"
+                                                         popover
+                                                         style="position-anchor: --record-anchor-{{ record.id }}; inset: auto; bottom: anchor(top); right: anchor(right); margin: 0 0 0.5rem 0;"
+                                                         class="w-56 origin-bottom-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+                                                        <button type="button"
+                                                                popovertarget="record-menu-{{ record.id }}" popovertargetaction="hide"
+                                                                @click="$dispatch('open-edit-record', {{ record|json_encode|e('html_attr') }})"
+                                                                class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                            {{ 'common.edit'|trans }}
+                                                        </button>
+                                                        <div class="my-1 border-t border-gray-100"></div>
+                                                        <button type="button"
+                                                                popovertarget="record-menu-{{ record.id }}" popovertargetaction="hide"
+                                                                @click="$dispatch('open-delete-record', {{ {
+                                                                    action: path('record_delete', { zonePublicId: public_id('zone', zone.id), recordId: record.id }),
+                                                                    message: 'record.confirm_delete'|trans({ '%type%': record.type, '%name%': record.short_name|idn }),
+                                                                }|json_encode|e('html_attr') }})"
+                                                                class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                            {{ 'common.delete'|trans }}
+                                                        </button>
+                                                    </div>
+                                                {% endif %}
+                                            </td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <p x-show="none" x-cloak class="py-8 text-center text-sm text-gray-500">{{ 'common.no_results'|trans }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{# Bulk delete records dialog #}
+{% if zone.type != 'slave' and zone.status == 'active' %}
+<div x-data="{ show: false, selectedIds: [], loading: false }"
+     x-on:open-modal.window="if ($event.detail && $event.detail.name === 'bulk-delete-records') { selectedIds = $event.detail.ids; show = true }"
+     x-on:keydown.escape.window="if (show && !loading) { show = false }"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    {# Backdrop #}
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75"
+         @click="if (!loading) show = false"></div>
+    {# Dialog centering wrapper #}
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+            {# Panel #}
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-lg sm:p-6"
+                 @click.away="if (!loading) show = false">
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-red-100">
+                        <svg class="size-6 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 class="text-base font-semibold text-gray-900">{{ 'record.bulk.confirm_title'|trans }}</h3>
+                        <p class="mt-2 text-sm text-gray-500" x-text="'{{ 'record.bulk.confirm_message'|trans({'%count%': '__COUNT__'}) }}'.replace('__COUNT__', selectedIds.length)"></p>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                    <button @click="show = false" type="button"
+                            :disabled="loading"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <form method="post" action="{{ path('record_bulk_delete', { zonePublicId: public_id('zone', zone.id) }) }}"
+                          x-ref="bulkDeleteForm"
+                          @submit.prevent="
+                              loading = true;
+                              selectedIds.forEach(id => {
+                                  const input = document.createElement('input');
+                                  input.type = 'hidden';
+                                  input.name = 'record_ids[]';
+                                  input.value = id;
+                                  $refs.bulkDeleteForm.appendChild(input);
+                              });
+                              $refs.bulkDeleteForm.submit();
+                          ">
+                        <input type="hidden" name="_token" value="{{ csrf_token('record_bulk_delete') }}">
+                        <button type="submit"
+                                :disabled="loading"
+                                class="inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg x-show="loading" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            {{ 'common.delete'|trans }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Clone zone dialog #}
+{% if zone.type == 'master' %}
+<div x-data="{ show: false, loading: false }"
+     x-on:open-modal.window="if ($event.detail === 'clone-zone-{{ public_id('zone', zone.id) }}') { show = true }"
+     x-on:keydown.escape.window="if (!loading) show = false"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75" @click="if (!loading) show = false"></div>
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                 @click.away="if (!loading) show = false">
+                <form method="post" action="{{ path('zone_clone', { publicId: public_id('zone', zone.id) }) }}" @submit="loading = true">
+                    <input type="hidden" name="_token" value="{{ csrf_token('zone_clone_' ~ public_id('zone', zone.id)) }}">
+                    <div>
+                        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                            <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-base font-semibold text-gray-900">{{ 'zone.clone.title'|trans }}</h3>
+                            <p class="mt-2 text-sm text-gray-500">{{ 'zone.clone.description'|trans({ '%name%': zone.domain_name|idn }) }}</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 sm:mt-6">
+                        <label for="clone_domain_name_{{ public_id('zone', zone.id) }}" class="block text-sm font-medium text-gray-700">{{ 'zone.clone.new_domain'|trans }}<span class="ml-0.5 text-red-500">*</span></label>
+                        <div class="mt-2">
+                            <input type="text" id="clone_domain_name_{{ public_id('zone', zone.id) }}" name="domain_name" required
+                                   placeholder="{{ 'zone.field.domain_placeholder'|trans }}"
+                                   :readonly="loading"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 read-only:bg-gray-50 read-only:text-gray-500 sm:text-sm/6">
+                        </div>
+                    </div>
+                    <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                        <button @click="show = false" type="button"
+                                :disabled="loading"
+                                class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ 'common.cancel'|trans }}
+                        </button>
+                        <button type="submit"
+                                :disabled="loading"
+                                class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg x-show="loading" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            {{ 'zone.clone.action'|trans }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Change NS group dialog.
+
+   x-show, never x-if: Alpine destroys and re-creates an x-if subtree, which
+   resets the customSelect and removes its hidden <input> from the DOM - the
+   exact defect that silently dropped ns_group_id on the create form.
+
+   The @select-change listener is scoped to the selector's own wrapper rather
+   than to the form or the window, because this page carries several modals and
+   the create form's form-level listener would be ambiguous here. #}
+{% if zone.status == 'active' and ns_group_options|default([])|length > 1 %}
+{% import 'components/ns_group_select.html.twig' as ns_group_select %}
+<div x-data="{
+        show: false,
+        submitting: false,
+        acknowledged: false,
+        nsGroupId: '{{ ns_group_select.selected_id(ns_group_options, zone.ns_group_id)|e('js') }}',
+        axfrIps: {{ ns_group_axfr_ips|default({})|json_encode|e('html_attr') }},
+        axfrFor(groupId) { return (this.axfrIps[groupId] || []).slice().sort(); },
+        get axfrChanged() { return this.axfrFor('{{ zone.ns_group_id }}').join(',') !== this.axfrFor(this.nsGroupId).join(','); },
+        get needsAcknowledgement() { return {{ zone.type == 'slave' ? 'true' : 'false' }} && this.axfrChanged; }
+     }"
+     x-on:open-modal.window="if ($event.detail === 'change-ns-group-{{ public_id('zone', zone.id) }}') { show = true; acknowledged = false }"
+     x-on:keydown.escape.window="if (!submitting) show = false"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75" @click="if (!submitting) show = false"></div>
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                 @click.away="if (!submitting) show = false">
+                <form method="post" action="{{ path('zone_change_ns_group', { publicId: public_id('zone', zone.id) }) }}" @submit="submitting = true">
+                    <input type="hidden" name="_token" value="{{ csrf_token('zone_ns_group_' ~ public_id('zone', zone.id)) }}">
+                    <div>
+                        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                            <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-base font-semibold text-gray-900">{{ 'zone.ns_group_change.title'|trans }}</h3>
+                            <p class="mt-2 text-sm text-gray-500">{{ 'zone.ns_group_change.description'|trans({ '%name%': zone.domain_name|idn }) }}</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 sm:mt-6">
+                        <label for="ns_group_id" class="block text-sm/6 font-medium text-gray-900">{{ 'zone.ns_group'|trans }}</label>
+                        <div class="mt-2" @select-change="nsGroupId = String($event.detail)">
+                            {% include 'components/ns_group_select.html.twig' with {
+                                ns_groups: ns_group_options,
+                                submitted: zone.ns_group_id,
+                                error: '',
+                                width: 'w-full',
+                            } only %}
+                        </div>
+                    </div>
+                    {# The registrar obligation, stated - never verified. Nothing in
+                       the system can see the delegation at the registrar. #}
+                    <div class="mt-4 rounded-md bg-yellow-50 p-4">
+                        <p class="text-sm text-yellow-700">
+                            {{ 'zone.ns_group_change.registrar_notice'|trans({ '%days%': ns_group_drain_grace_days }) }}
+                        </p>
+                    </div>
+                    {# Slave zones only, and only when the AXFR source addresses really
+                       differ: both groups usually resolve to the same panel master, so
+                       "unchanged" is the common path, not the exception. #}
+                    <div x-show="needsAcknowledgement" x-cloak class="mt-4 rounded-md bg-yellow-50 p-4">
+                        <p class="text-sm text-yellow-700">{{ 'zone.ns_group_change.axfr_notice'|trans }}</p>
+                        <p class="mt-2">
+                            <template x-for="ip in axfrFor(nsGroupId)" :key="ip">
+                                <code class="mr-1 rounded bg-yellow-100 px-1.5 py-0.5 font-mono text-yellow-900" x-text="ip"></code>
+                            </template>
+                        </p>
+                        <label class="mt-3 flex items-start gap-2 text-sm text-yellow-800">
+                            <input type="checkbox" x-model="acknowledged"
+                                   class="mt-0.5 size-4 rounded border-gray-300 text-nimisto-600 focus:ring-nimisto-600">
+                            <span>{{ 'zone.ns_group_change.acknowledge'|trans }}</span>
+                        </label>
+                    </div>
+                    <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                        <button @click="show = false" type="button"
+                                :disabled="submitting"
+                                class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ 'common.cancel'|trans }}
+                        </button>
+                        <button type="submit"
+                                :disabled="submitting || (needsAcknowledgement && !acknowledged)"
+                                class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg x-show="submitting" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            {{ 'zone.ns_group_change.action'|trans }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Export zone dialog #}
+<div x-data="{ show: false }"
+     x-on:open-modal.window="if ($event.detail === 'export-zone-{{ public_id('zone', zone.id) }}') { show = true }"
+     x-on:keydown.escape.window="show = false"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75" @click="show = false"></div>
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                 @click.away="show = false">
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 class="text-base font-semibold text-gray-900">{{ 'zone.export.title'|trans }}</h3>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'zone.export.confirm_message'|trans({ '%name%': zone.domain_name|idn }) }}</p>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                    <button @click="show = false" type="button"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <a href="{{ path('zone_export', { publicId: public_id('zone', zone.id) }) }}"
+                       @click="show = false"
+                       class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                        {{ 'zone.export.download'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Propagation check dialog #}
+{% if zone.ns_group_id and nameservers is not empty %}
+<div x-data="{
+        show: false,
+        loading: false,
+        checked: false,
+        results: null,
+        runCheck() {
+            this.loading = true;
+            this.checked = false;
+            this.results = null;
+            fetch('{{ path('zone_propagation_check', { publicId: public_id('zone', zone.id) }) }}?record_name={{ zone.domain_name|url_encode }}.&record_type=SOA', {
+                method: 'GET',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                this.results = data.results;
+                this.loading = false;
+                this.checked = true;
+            })
+            .catch(() => {
+                this.loading = false;
+            });
+        }
+     }"
+     x-on:open-modal.window="if ($event.detail === 'propagation-check-{{ public_id('zone', zone.id) }}') { show = true; checked = false; results = null; }"
+     x-on:keydown.escape.window="if (!loading) show = false"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75" @click="if (!loading) show = false"></div>
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                 @click.away="if (!loading) show = false">
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 class="text-base font-semibold text-gray-900">{{ 'zone.propagation.title'|trans }}</h3>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'zone.propagation.description'|trans }}</p>
+                    </div>
+                </div>
+
+                {# Results section #}
+                <div x-show="checked && results" x-cloak class="mt-5 sm:mt-6">
+                    <div class="rounded-md border border-gray-200 divide-y divide-gray-200">
+                        {% for ns in nameservers %}
+                        <div class="flex items-center justify-between px-4 py-3">
+                            <div>
+                                <dt class="text-sm font-medium text-gray-900">NS{{ loop.index }}</dt>
+                                <dd class="text-xs text-gray-500">{{ ns }}</dd>
+                            </div>
+                            <template x-for="r in (results || []).filter(r => r.hostname === '{{ ns }}')" :key="r.hostname">
+                                <div class="flex flex-col items-end gap-1">
+                                    <div class="flex items-center gap-2">
+                                        <span x-show="r.status === 'synced'" class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+                                            {{ 'zone.propagation.synced'|trans }}
+                                        </span>
+                                        <span x-show="r.status === 'missing'" class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">
+                                            {{ 'zone.propagation.missing'|trans }}
+                                        </span>
+                                        <span x-show="r.status === 'error'" :title="r.reason" class="inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
+                                            {{ 'zone.propagation.error'|trans }}
+                                        </span>
+                                    </div>
+                                    <span x-show="r.status === 'error' && r.reason" x-text="r.reason" class="max-w-xs text-right text-xs text-red-600"></span>
+                                </div>
+                            </template>
+                            <template x-if="!(results || []).some(r => r.hostname === '{{ ns }}')">
+                                <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+                                    {{ 'zone.propagation.pending'|trans }}
+                                </span>
+                            </template>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                    <button @click="show = false" type="button"
+                            :disabled="loading"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ 'common.close'|trans }}
+                    </button>
+                    <button type="button" @click="runCheck()"
+                            :disabled="loading"
+                            class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg x-show="loading" class="-ml-1 mr-2 size-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span x-text="checked ? '{{ 'zone.propagation.recheck'|trans }}' : '{{ 'zone.propagation.check'|trans }}'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Delete zone dialog #}
+{% include 'components/confirm_action.html.twig' with {
+    id: 'delete-zone-' ~ public_id('zone', zone.id),
+    title: 'zone.confirm_delete_title'|trans,
+    message: 'zone.confirm_delete'|trans({ '%name%': zone.domain_name|idn }),
+    action_url: path('zone_delete', { publicId: public_id('zone', zone.id) }),
+    action_label: 'common.delete'|trans,
+    csrf_token_id: 'zone_delete_' ~ public_id('zone', zone.id),
+    destructive: true,
+    centered: true,
+} %}
+
+{# Delete record dialog: one for the page, the row says which record #}
+{% if zone.type != 'slave' and zone.status == 'active' %}
+<div x-data="{ show: false, target: { action: '', message: '' } }"
+     x-on:open-delete-record.window="target = $event.detail; show = true"
+     x-on:keydown.escape.window="show = false"
+     x-show="show"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    {# Backdrop #}
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75"
+         @click="show = false"></div>
+    {# Dialog centering wrapper #}
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+            {# Panel #}
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-md sm:p-6"
+                 @click.away="show = false">
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-red-100">
+                        <svg class="size-6 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 class="text-base font-semibold text-gray-900">{{ 'record.confirm_delete_title'|trans }}</h3>
+                        <p class="mt-2 break-words text-sm text-gray-500" x-text="target.message"></p>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                    <button @click="show = false" type="button"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <form method="post" :action="target.action">
+                        <input type="hidden" name="_token" value="{{ csrf_token('record_delete') }}">
+                        <button type="submit"
+                                class="inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-500">
+                            {{ 'common.delete'|trans }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Create record modal #}
+{% if zone.type != 'slave' and zone.status == 'active' %}
+{% set type_options = [] %}
+{% for t in all_record_types %}
+    {% set type_options = type_options|merge([{ value: t, label: t }]) %}
+{% endfor %}
+<dialog id="create-record-dialog" aria-labelledby="create-record-title" class="modal" @close="$data.resetErrors && $data.resetErrors()">
+    <div tabindex="0" class="flex min-h-full items-end justify-center p-4 text-center focus:outline-none sm:items-center sm:p-0">
+        <div data-modal-panel class="relative w-full max-w-lg rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl sm:my-8 sm:p-6"
+                         x-data="{ ...recordEditor('A', 3600), ...createRecordModal('{{ public_id('zone', zone.id) }}') }">
+            <form method="post" action="{{ path('record_store', { zonePublicId: public_id('zone', zone.id) }) }}" data-network-error="{{ 'error.network'|trans }}" @submit.prevent="submitForm($event)">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('record_create') }}">
+
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 id="create-record-title" class="text-base font-semibold text-gray-900">{{ 'record.add'|trans }}</h3>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'record.details_description'|trans({ '%zone%': zone.domain_name|idn }) }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 max-h-[50vh] space-y-4 overflow-y-auto px-1 -mx-1 sm:mt-6">
+                    {# General error message #}
+                    <div x-show="errors.general" x-cloak class="rounded-md bg-red-50 p-3">
+                        <div class="flex">
+                            <svg class="size-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+                            </svg>
+                            <p class="ml-2 text-sm text-red-700" x-text="errors.general"></p>
+                        </div>
+                    </div>
+
+                    {# Type selector #}
+                    <div>
+                        <label for="modal_type" class="block text-sm font-medium text-gray-700">
+                            {{ 'record.field.type'|trans }}<span class="ml-0.5 text-red-500">*</span>
+                        </label>
+                        <div class="relative mt-2" x-data="customSelect({ value: 'A', options: {{ type_options|json_encode|e('html_attr') }} })" x-init="$watch('value', v => type = v)">
+                            <input type="hidden" name="type" :value="value">
+                            <button type="button" id="modal_type" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pl-3 pr-2 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                        <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'" class="block truncate" x-text="option.label"></span>
+                                        <span x-show="String(option.value) === value" :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'" class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" /></svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <p x-show="errors.type" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.type"></p>
+                    </div>
+
+                    {# Name #}
+                    <div>
+                        <label for="modal_name" class="block text-sm font-medium text-gray-700">
+                            {{ 'record.field.name'|trans }}<span class="ml-0.5 text-red-500">*</span>
+                        </label>
+                        <div class="mt-2">
+                            <input type="text" id="modal_name" name="name" value="@" required
+                                   placeholder="{{ 'record.field.name_placeholder'|trans }}"
+                                   :class="errors.name ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                        </div>
+                        <p x-show="errors.name" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.name"></p>
+                    </div>
+
+                    {# TTL #}
+                    <div>
+                        <label for="modal_ttl" class="block text-sm font-medium text-gray-700">
+                            {{ 'record.field.ttl'|trans }}<span class="ml-0.5 text-red-500">*</span>
+                        </label>
+                        <div class="mt-2 flex items-stretch gap-2">
+                            <input type="number" id="modal_ttl" name="ttl" x-model.number="ttl" min="0" max="2147483647" required
+                                   :class="errors.ttl ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                            <div class="flex gap-1">
+                                <button type="button" @click="setTtl(300)" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 300 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.5m'|trans }}</button>
+                                <button type="button" @click="setTtl(3600)" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 3600 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1h'|trans }}</button>
+                                <button type="button" @click="setTtl(86400)" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 86400 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1d'|trans }}</button>
+                            </div>
+                        </div>
+                        <p x-show="errors.ttl" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.ttl"></p>
+                    </div>
+
+                    {# A / AAAA fields #}
+                    <div x-show="type === 'A' || type === 'AAAA'" x-cloak>
+                        <label for="modal_address" class="block text-sm font-medium text-gray-700">{{ 'record.field.address'|trans }}</label>
+                        <div class="mt-2">
+                            <input type="text" id="modal_address" name="address" placeholder="{{ 'record.field.address_placeholder'|trans }}"
+                                   :class="errors.address ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                        </div>
+                        <p x-show="errors.address" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.address"></p>
+                    </div>
+
+                    {# CNAME / NS / PTR / ALIAS / DNAME fields #}
+                    <div x-show="type === 'CNAME' || type === 'NS' || type === 'PTR' || type === 'ALIAS' || type === 'DNAME'" x-cloak>
+                        <label for="modal_hostname" class="block text-sm font-medium text-gray-700">{{ 'record.field.hostname'|trans }}</label>
+                        <div class="mt-2">
+                            <input type="text" id="modal_hostname" name="hostname" placeholder="{{ 'record.field.hostname_placeholder'|trans }}"
+                                   :class="errors.hostname ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                        </div>
+                        <p x-show="errors.hostname" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.hostname"></p>
+                    </div>
+
+                    {# MX fields #}
+                    <template x-if="type === 'MX'">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="modal_priority" class="block text-sm font-medium text-gray-700">{{ 'record.field.priority'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="number" id="modal_priority" name="priority" value="10"
+                                           :class="errors.priority ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.priority" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.priority"></p>
+                            </div>
+                            <div>
+                                <label for="modal_host" class="block text-sm font-medium text-gray-700">{{ 'record.field.mail_server'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="modal_host" name="host" placeholder="{{ 'record.field.mail_server_placeholder'|trans }}"
+                                           :class="errors.host ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.host" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.host"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    {# TXT fields #}
+                    <div x-show="type === 'TXT'" x-cloak>
+                        <label for="modal_value" class="block text-sm font-medium text-gray-700">{{ 'record.field.value'|trans }}</label>
+                        <div class="mt-2">
+                            <textarea id="modal_value" name="value" rows="3" placeholder="{{ 'record.field.txt_placeholder'|trans }}"
+                                      :class="errors.value ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                      class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6"></textarea>
+                        </div>
+                        <p x-show="errors.value" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.value"></p>
+                    </div>
+
+                    {# SRV fields #}
+                    <template x-if="type === 'SRV'">
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div>
+                                    <label for="modal_srv_priority" class="block text-sm font-medium text-gray-700">{{ 'record.field.priority'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_srv_priority" name="priority" value="0"
+                                               :class="errors.priority ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.priority" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.priority"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_weight" class="block text-sm font-medium text-gray-700">{{ 'record.field.weight'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_weight" name="weight" value="0"
+                                               :class="errors.weight ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.weight" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.weight"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_port" class="block text-sm font-medium text-gray-700">{{ 'record.field.port'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_port" name="port"
+                                               :class="errors.port ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.port" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.port"></p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="modal_target" class="block text-sm font-medium text-gray-700">{{ 'record.field.target'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="modal_target" name="target" placeholder="{{ 'record.field.hostname_placeholder'|trans }}"
+                                           :class="errors.target ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.target" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.target"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    {# CAA fields #}
+                    <template x-if="type === 'CAA'">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="modal_flags" class="block text-sm font-medium text-gray-700">{{ 'record.field.flags'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="number" id="modal_flags" name="flags" value="0"
+                                           :class="errors.flags ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.flags" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.flags"></p>
+                            </div>
+                            <div>
+                                <label for="modal_tag" class="block text-sm font-medium text-gray-700">{{ 'record.field.caa_tag'|trans }}</label>
+                                <div class="relative mt-2" x-data="customSelect({ value: 'issue', options: [{ value: 'issue', label: 'issue' }, { value: 'issuewild', label: 'issuewild' }, { value: 'iodef', label: 'iodef' }] })">
+                                    <input type="hidden" name="tag" :value="value">
+                                    <button type="button" id="modal_tag" @click="toggle()" @keydown="onKeydown($event)"
+                                            class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pl-3 pr-2 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                                            :aria-expanded="open" aria-haspopup="listbox">
+                                        <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+                                        <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                    <div x-show="open" x-cloak @click.away="close()"
+                                         x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                         x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                         class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 sm:text-sm"
+                                         x-ref="listbox">
+                                        <template x-for="(option, index) in options" :key="index">
+                                            <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                                 :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                                 class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                                <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'" class="block truncate" x-text="option.label"></span>
+                                                <span x-show="String(option.value) === value" :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'" class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                                    <svg class="size-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" /></svg>
+                                                </span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <p x-show="errors.tag" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.tag"></p>
+                            </div>
+                            <div>
+                                <label for="modal_caa_value" class="block text-sm font-medium text-gray-700">{{ 'record.field.caa_value'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="modal_caa_value" name="value" placeholder="{{ 'record.field.caa_value_placeholder'|trans }}"
+                                           :class="errors.value ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.value" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.value"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    {# DS fields #}
+                    <template x-if="type === 'DS'">
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div>
+                                    <label for="modal_keytag" class="block text-sm font-medium text-gray-700">{{ 'record.field.keytag'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_keytag" name="keytag"
+                                               :class="errors.keytag ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.keytag" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.keytag"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_algorithm" class="block text-sm font-medium text-gray-700">{{ 'record.field.algorithm'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_algorithm" name="algorithm"
+                                               :class="errors.algorithm ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.algorithm" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.algorithm"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_digest_type" class="block text-sm font-medium text-gray-700">{{ 'record.field.digest_type'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_digest_type" name="digest_type"
+                                               :class="errors.digest_type ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.digest_type" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.digest_type"></p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="modal_digest" class="block text-sm font-medium text-gray-700">{{ 'record.field.digest'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="modal_digest" name="digest"
+                                           :class="errors.digest ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.digest" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.digest"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    {# TLSA fields #}
+                    <template x-if="type === 'TLSA'">
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div>
+                                    <label for="modal_usage" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_usage'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_usage" name="usage"
+                                               :class="errors.usage ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.usage" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.usage"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_selector" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_selector'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_selector" name="selector"
+                                               :class="errors.selector ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.selector" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.selector"></p>
+                                </div>
+                                <div>
+                                    <label for="modal_matching_type" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_matching_type'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="modal_matching_type" name="matching_type"
+                                               :class="errors.matching_type ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.matching_type" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.matching_type"></p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="modal_certificate" class="block text-sm font-medium text-gray-700">{{ 'record.field.certificate'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="modal_certificate" name="certificate"
+                                           :class="errors.certificate ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                </div>
+                                <p x-show="errors.certificate" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.certificate"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                    <button type="button" command="close" commandfor="create-record-dialog"
+                            :disabled="loading"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <button type="submit"
+                            :disabled="loading"
+                            class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg x-show="loading" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        {{ 'record.add'|trans }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+{# Edit record modal #}
+<div x-data="editRecordModal('{{ public_id('zone', zone.id) }}')"
+     x-show="show"
+     x-on:open-edit-record.window="openModal($event.detail)"
+     x-on:keydown.escape.window="if (show && !loading) close()"
+     x-cloak
+     class="fixed inset-0 z-50"
+     style="display: none;">
+    <div x-show="show"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-500/75"
+         @click="if (!loading) close()"></div>
+
+    <div class="fixed inset-0 overflow-y-auto">
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+            <div x-show="show"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                 class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-lg sm:p-6"
+                 @click.away="if (!loading) close()">
+                <form :action="formAction" method="post" data-network-error="{{ 'error.network'|trans }}" @submit.prevent="submitForm($event)">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('record_edit') }}">
+                    <input type="hidden" name="type" :value="record.type">
+
+                    <div>
+                        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                            <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-base font-semibold text-gray-900">{{ 'record.edit_title'|trans }}</h3>
+                            <p class="mt-2 text-sm text-gray-500">{{ 'record.details_description'|trans({ '%zone%': zone.domain_name|idn }) }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 max-h-[50vh] space-y-4 overflow-y-auto px-1 -mx-1 sm:mt-6">
+                        {# General error message #}
+                        <div x-show="errors.general" x-cloak class="rounded-md bg-red-50 p-3">
+                            <div class="flex">
+                                <svg class="size-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="ml-2 text-sm text-red-700" x-text="errors.general"></p>
+                            </div>
+                        </div>
+                        {# Type (read-only) #}
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">{{ 'record.field.type'|trans }}</label>
+                            <div class="mt-2">
+                                <input type="text" :value="record.type" disabled
+                                       class="block w-full rounded-md bg-gray-50 px-3 py-1.5 text-gray-500 ring-1 ring-inset ring-gray-200 sm:text-sm/6">
+                            </div>
+                        </div>
+
+                        {# Name #}
+                        <div>
+                            <label for="edit_name" class="block text-sm font-medium text-gray-700">
+                                {{ 'record.field.name'|trans }}<span class="ml-0.5 text-red-500">*</span>
+                            </label>
+                            <div class="mt-2">
+                                <input type="text" id="edit_name" name="name" x-model="record.short_name" required
+                                       placeholder="{{ 'record.field.name_placeholder'|trans }}"
+                                       :class="errors.name ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                            </div>
+                            <p x-show="errors.name" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.name"></p>
+                        </div>
+
+                        {# TTL #}
+                        <div>
+                            <label for="edit_ttl" class="block text-sm font-medium text-gray-700">
+                                {{ 'record.field.ttl'|trans }}<span class="ml-0.5 text-red-500">*</span>
+                            </label>
+                            <div class="mt-2 flex items-stretch gap-2">
+                                <input type="number" id="edit_ttl" name="ttl" x-model.number="record.ttl" min="0" max="2147483647" required
+                                       :class="errors.ttl ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                <div class="flex gap-1">
+                                    <button type="button" @click="record.ttl = 300" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="record.ttl === 300 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.5m'|trans }}</button>
+                                    <button type="button" @click="record.ttl = 3600" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="record.ttl === 3600 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1h'|trans }}</button>
+                                    <button type="button" @click="record.ttl = 86400" class="rounded-md px-2.5 text-xs text-gray-600 ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="record.ttl === 86400 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1d'|trans }}</button>
+                                </div>
+                            </div>
+                            <p x-show="errors.ttl" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.ttl"></p>
+                        </div>
+
+                        {# A / AAAA fields #}
+                        <div x-show="record.type === 'A' || record.type === 'AAAA'" x-cloak>
+                            <label for="edit_address" class="block text-sm font-medium text-gray-700">{{ 'record.field.address'|trans }}</label>
+                            <div class="mt-2">
+                                <input type="text" id="edit_address" name="address" x-model="record.fields.address" placeholder="{{ 'record.field.address_placeholder'|trans }}"
+                                       :class="errors.address ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                            </div>
+                            <p x-show="errors.address" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.address"></p>
+                        </div>
+
+                        {# CNAME / NS / PTR / ALIAS / DNAME fields #}
+                        <div x-show="['CNAME', 'NS', 'PTR', 'ALIAS', 'DNAME'].includes(record.type)" x-cloak>
+                            <label for="edit_hostname" class="block text-sm font-medium text-gray-700">{{ 'record.field.hostname'|trans }}</label>
+                            <div class="mt-2">
+                                <input type="text" id="edit_hostname" name="hostname" x-model="record.fields.hostname" placeholder="{{ 'record.field.hostname_placeholder'|trans }}"
+                                       :class="errors.hostname ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                            </div>
+                            <p x-show="errors.hostname" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.hostname"></p>
+                        </div>
+
+                        {# MX fields #}
+                        <template x-if="record.type === 'MX'">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="edit_priority" class="block text-sm font-medium text-gray-700">{{ 'record.field.priority'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="edit_priority" name="priority" x-model="record.fields.priority"
+                                               :class="errors.priority ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.priority" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.priority"></p>
+                                </div>
+                                <div>
+                                    <label for="edit_host" class="block text-sm font-medium text-gray-700">{{ 'record.field.mail_server'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="edit_host" name="host" x-model="record.fields.host" placeholder="{{ 'record.field.mail_server_placeholder'|trans }}"
+                                               :class="errors.host ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.host" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.host"></p>
+                                </div>
+                            </div>
+                        </template>
+
+                        {# TXT fields #}
+                        <div x-show="record.type === 'TXT'" x-cloak>
+                            <label for="edit_value" class="block text-sm font-medium text-gray-700">{{ 'record.field.value'|trans }}</label>
+                            <div class="mt-2">
+                                <textarea id="edit_value" name="value" x-model="record.fields.value" rows="3" placeholder="{{ 'record.field.txt_placeholder'|trans }}"
+                                          :class="errors.value ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                          class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6"></textarea>
+                            </div>
+                            <p x-show="errors.value" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.value"></p>
+                        </div>
+
+                        {# SRV fields #}
+                        <template x-if="record.type === 'SRV'">
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <label for="edit_srv_priority" class="block text-sm font-medium text-gray-700">{{ 'record.field.priority'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_srv_priority" name="priority" x-model="record.fields.priority"
+                                                   :class="errors.priority ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.priority" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.priority"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_weight" class="block text-sm font-medium text-gray-700">{{ 'record.field.weight'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_weight" name="weight" x-model="record.fields.weight"
+                                                   :class="errors.weight ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.weight" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.weight"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_port" class="block text-sm font-medium text-gray-700">{{ 'record.field.port'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_port" name="port" x-model="record.fields.port"
+                                                   :class="errors.port ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.port" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.port"></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="edit_target" class="block text-sm font-medium text-gray-700">{{ 'record.field.target'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="edit_target" name="target" x-model="record.fields.target" placeholder="{{ 'record.field.hostname_placeholder'|trans }}"
+                                               :class="errors.target ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.target" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.target"></p>
+                                </div>
+                            </div>
+                        </template>
+
+                        {# CAA fields #}
+                        <template x-if="record.type === 'CAA'">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="edit_flags" class="block text-sm font-medium text-gray-700">{{ 'record.field.flags'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="number" id="edit_flags" name="flags" x-model="record.fields.flags"
+                                               :class="errors.flags ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.flags" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.flags"></p>
+                                </div>
+                                <div>
+                                    <label for="edit_tag" class="block text-sm font-medium text-gray-700">{{ 'record.field.caa_tag'|trans }}</label>
+                                    <div class="mt-2">
+                                        <select id="edit_tag" name="tag" x-model="record.fields.tag"
+                                                :class="errors.tag ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                            <option value="issue">issue</option>
+                                            <option value="issuewild">issuewild</option>
+                                            <option value="iodef">iodef</option>
+                                        </select>
+                                    </div>
+                                    <p x-show="errors.tag" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.tag"></p>
+                                </div>
+                                <div>
+                                    <label for="edit_caa_value" class="block text-sm font-medium text-gray-700">{{ 'record.field.caa_value'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="edit_caa_value" name="value" x-model="record.fields.value" placeholder="{{ 'record.field.caa_value_placeholder'|trans }}"
+                                               :class="errors.value ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.value" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.value"></p>
+                                </div>
+                            </div>
+                        </template>
+
+                        {# DS fields #}
+                        <template x-if="record.type === 'DS'">
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <label for="edit_keytag" class="block text-sm font-medium text-gray-700">{{ 'record.field.keytag'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_keytag" name="keytag" x-model="record.fields.keytag"
+                                                   :class="errors.keytag ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.keytag" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.keytag"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_algorithm" class="block text-sm font-medium text-gray-700">{{ 'record.field.algorithm'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_algorithm" name="algorithm" x-model="record.fields.algorithm"
+                                                   :class="errors.algorithm ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.algorithm" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.algorithm"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_digest_type" class="block text-sm font-medium text-gray-700">{{ 'record.field.digest_type'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_digest_type" name="digest_type" x-model="record.fields.digest_type"
+                                                   :class="errors.digest_type ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.digest_type" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.digest_type"></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="edit_digest" class="block text-sm font-medium text-gray-700">{{ 'record.field.digest'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="edit_digest" name="digest" x-model="record.fields.digest"
+                                               :class="errors.digest ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.digest" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.digest"></p>
+                                </div>
+                            </div>
+                        </template>
+
+                        {# TLSA fields #}
+                        <template x-if="record.type === 'TLSA'">
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <label for="edit_usage" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_usage'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_usage" name="usage" x-model="record.fields.usage"
+                                                   :class="errors.usage ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.usage" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.usage"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_selector" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_selector'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_selector" name="selector" x-model="record.fields.selector"
+                                                   :class="errors.selector ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.selector" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.selector"></p>
+                                    </div>
+                                    <div>
+                                        <label for="edit_matching_type" class="block text-sm font-medium text-gray-700">{{ 'record.field.tlsa_matching_type'|trans }}</label>
+                                        <div class="mt-2">
+                                            <input type="number" id="edit_matching_type" name="matching_type" x-model="record.fields.matching_type"
+                                                   :class="errors.matching_type ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                        </div>
+                                        <p x-show="errors.matching_type" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.matching_type"></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="edit_certificate" class="block text-sm font-medium text-gray-700">{{ 'record.field.certificate'|trans }}</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="edit_certificate" name="certificate" x-model="record.fields.certificate"
+                                               :class="errors.certificate ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600'"
+                                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset focus:ring-2 focus:ring-inset sm:text-sm/6">
+                                    </div>
+                                    <p x-show="errors.certificate" x-cloak class="mt-1 text-xs text-red-600" x-text="errors.certificate"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                        <button type="button" @click="close()"
+                                :disabled="loading"
+                                class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ 'common.cancel'|trans }}
+                        </button>
+                        <button type="submit"
+                                :disabled="loading"
+                                class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg x-show="loading" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            {{ 'common.save'|trans }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

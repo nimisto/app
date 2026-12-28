@@ -1,0 +1,130 @@
+{
+  "_comment": "Hand-authored semantics for environment variables that are NOT derivable from code. Seeded once from docs/references/01-environment-variables.md. The generator (gen-env-vars.php) reads variable NAMES, dev defaults, prod examples and section grouping from app/.env + deploy/.env.example (the anti-drift, code-derived part); this sidecar supplies the 'Required' classification and the curated 'Description' prose for each variable. Add an entry here when you add a new env var, or the generator will warn. 'group' is only needed for config-only vars that have no .env section to normalise.",
+  "vars": {
+    "APP_ENV": {
+      "required": "Yes",
+      "description": "Runtime environment: `dev`, `prod`, or `test`. Controls debug output, cache behaviour, and which `.env.$APP_ENV` files load."
+    },
+    "APP_SECRET": {
+      "required": "Yes",
+      "description": "Symfony application secret used for CSRF tokens and signed URIs. Use a random 32+ character string in production."
+    },
+    "APP_URL": {
+      "required": "Yes",
+      "description": "Absolute base URL of the instance (e.g. `https://nimisto.local`, `https://dns.example.com`). Used to build absolute links in emails, and the only origin the API accepts browser requests from."
+    },
+    "DATABASE_URL": {
+      "required": "Yes",
+      "description": "Application database DSN (`nimisto_panel`, read-write): `mysql://user:pass@host:3306/nimisto_panel`. Inside Docker the host is the `mysql` service name; on bare-metal it is `127.0.0.1`."
+    },
+    "POWERDNS_DATABASE_URL": {
+      "required": "Yes",
+      "description": "PowerDNS database DSN, used read-only for statistics: `mysql://user:pass@host:3306/powerdns`. The panel never writes here – all DNS changes go through the PowerDNS HTTP API."
+    },
+    "MYSQL_ROOT_PASSWORD": {
+      "required": "Prod (Docker)",
+      "description": "Root password for the bundled MySQL container at first boot (Docker deployment only). Not read by the application."
+    },
+    "PDNS_API_URL": {
+      "required": "Yes",
+      "description": "PowerDNS HTTP API base URL (e.g. `http://powerdns:8081` in Docker, `http://127.0.0.1:8081` bare-metal)."
+    },
+    "PDNS_API_KEY": {
+      "required": "Yes",
+      "description": "PowerDNS HTTP API key."
+    },
+    "PDNS_TIMEOUT": {
+      "required": "Yes",
+      "description": "Per-request timeout (seconds) for PowerDNS HTTP API calls; caps pathological hangs so one slow zone cannot 504 a whole zone-list request. All calls are quick control-plane requests (AXFR is async), so do not lower below ~10 s."
+    },
+    "PDNS_AXFR_IPS": {
+      "required": "Prod (fallback)",
+      "description": "Fallback allowlist of NS-server IPs permitted to AXFR (zone-transfer) from PowerDNS, used only before `/shared/axfr-ips.conf` is generated (brand-new install with no NS servers yet). Normally managed automatically. Never use `0.0.0.0/0`."
+    },
+    "PDNS_RESOLVER": {
+      "required": "No",
+      "description": "Resolver PowerDNS asks for the targets of ALIAS records, as an IP address. Empty uses the resolver of the container, which is the one of the host."
+    },
+    "MAILER_DSN": {
+      "required": "Yes",
+      "description": "Symfony Mailer transport DSN. Dev: `null://null` (or a real relay via `.env.local`). Prod: e.g. `smtp://user:pass@smtp.example.com:587?require_tls=true`."
+    },
+    "MAIL_FROM": {
+      "required": "Yes",
+      "description": "Sender address for all outgoing email."
+    },
+    "DEV_DNS_ALERT_EMAIL": {
+      "required": "No (dev)",
+      "description": "Dev-only gate, bound via `#[Autowire]` in `DnsHealthCheckCommand`. When `0`, the cron 'DNS health check: problems found' email is suppressed in the dev environment so the 30-minute job does not spam the inbox; set `1` in `.env.local` to receive it while debugging. No effect outside dev – production always sends."
+    },
+    "PUBLIC_ID_SALT": {
+      "required": "Yes",
+      "description": "Salt for obfuscating public-facing integer IDs (Hashids). Must be a unique random string per instance."
+    },
+    "REDIS_URL": {
+      "required": "Prod + dev",
+      "description": "Redis connection URL, e.g. `redis://127.0.0.1:6379` or `redis://:password@redis:6379`. In prod it backs `cache.app`. Unused in the test environment."
+    },
+    "REDIS_PASSWORD": {
+      "required": "Prod (Docker)",
+      "description": "Password of the bundled Redis container; Compose builds `REDIS_URL` from it."
+    },
+    "LOCK_DSN": {
+      "required": "Yes",
+      "description": "Symfony Lock store DSN. Defaults to `flock` (local filesystem locks); can point at a shared store (e.g. PostgreSQL advisory locks) in clustered deployments."
+    },
+    "HTTP_PORT": {
+      "required": "Prod (Docker)",
+      "description": "Host port mapped to the web container's HTTP (container port 80), all interfaces. To bind the panel to specific host IPs use `configure-network.sh` (writes a compose.override.yml). Docker deployment only."
+    },
+    "HTTPS_PORT": {
+      "required": "Prod (Docker)",
+      "description": "Host port mapped to the web container's HTTPS (container port 443), all interfaces. See `configure-network.sh` for binding to specific host IPs. Docker deployment only."
+    },
+    "DNS_PORT": {
+      "required": "Prod (Docker)",
+      "description": "Host port mapped to the PowerDNS container (container port 53), all interfaces. To bind the authoritative DNS to specific host IPs separate from the panel use `configure-network.sh`. Docker deployment only."
+    },
+    "NET_DNS_BIND": {
+      "required": "No",
+      "description": "Informational: effective host addresses the DNS server is published on (comma-separated; empty = all interfaces). Written by `deploy/configure-network.sh` to mirror the generated compose.override.yml; read only by the panel's read-only network-binding card. Not a control knob."
+    },
+    "NET_PANEL_BIND": {
+      "required": "No",
+      "description": "Informational: effective host addresses the panel/web is published on (comma-separated; empty = all interfaces). Counterpart of `NET_DNS_BIND`; written by `configure-network.sh`, read only for the panel status card."
+    },
+    "VAR_DUMPER_SERVER": {
+      "required": "No (dev)",
+      "group": "Development",
+      "description": "Dev-only `dump()` server target (`host:port`) consumed by `config/packages/debug.yaml`. Not defined in `.env`; relies on the Symfony framework default when unset."
+    },
+    "NIMISTO_VERSION": {
+      "required": "Prod (Docker)",
+      "description": "Version of the images the installation runs, the release tag without the leading `v`. Written by `deploy/install.sh` and `deploy/update.sh`."
+    },
+    "NIMISTO_IMAGE_PREFIX": {
+      "required": "No",
+      "description": "Registry the images are pulled from, with a trailing slash. Empty: the images are built from the clone."
+    },
+    "NIMISTO_DOMAIN": {
+      "required": "Prod (Docker)",
+      "description": "Domain of the panel. nginx serves the panel on it, the API on `api.<domain>` and the CLI installer on `get.<domain>`."
+    },
+    "PANEL_DB_PASSWORD": {
+      "required": "Prod (Docker)",
+      "description": "Password of the database account `nimisto_panel`; the MySQL container creates the account with it and Compose builds `DATABASE_URL` from it."
+    },
+    "POWERDNS_DB_PASSWORD": {
+      "required": "Prod (Docker)",
+      "description": "Password of the database account of PowerDNS itself."
+    },
+    "POWERDNS_RO_PASSWORD": {
+      "required": "Prod (Docker)",
+      "description": "Password of the read-only database account behind `POWERDNS_DATABASE_URL`."
+    },
+    "SYMFONY_TRUSTED_PROXIES": {
+      "required": "No",
+      "description": "Address or network of a reverse proxy in front of the panel. Without it every client has the address of the proxy."
+    }
+  }
+}

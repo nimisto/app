@@ -1,0 +1,18 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'admin.settings.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'admin.settings.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'admin.settings.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+    {% include 'admin/settings/_tabs.html.twig' with { active: section } %}
+
+    {{ include('admin/settings/_' ~ section ~ '.html.twig') }}
+{% endblock %}

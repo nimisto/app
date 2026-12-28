@@ -1,0 +1,16 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ 'email.account_suspended.subject'|trans({}, 'emails', locale) }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ 'email.account_suspended.heading'|trans({}, 'emails', locale) }}</h1>
+    <p class="email-text">{{ 'email.account_suspended.greeting'|trans({'%name%': name}, 'emails', locale) }}</p>
+    <p class="email-text">{{ 'email.account_suspended.body'|trans({}, 'emails', locale) }}</p>
+    <p class="email-text">{{ 'email.account_suspended.contact'|trans({}, 'emails', locale) }}</p>
+
+    <div class="email-button-wrapper">
+        <a href="{{ support_url }}" class="email-button">{{ 'email.account_suspended.action'|trans({}, 'emails', locale) }}</a>
+    </div>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.account_suspended.reason'|trans({'%email%': recipient_email}, 'emails', locale) }}{% endblock %}

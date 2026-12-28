@@ -1,0 +1,29 @@
+# Nimisto cron jobs (dev environment)
+# Installed in PHP container via: crontab /var/www/html/nimisto/docker/crontab
+
+# DNS: sync pending zones (every 2 minutes)
+*/2 * * * * cd /var/www/html/nimisto && php bin/console app:dns:sync --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# DNS: health check (every 30 minutes)
+*/30 * * * * cd /var/www/html/nimisto && php bin/console app:dns:health-check --notify --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# NS servers: PowerDNS reachability check, alerts admins on outage (every 15 minutes)
+*/15 * * * * cd /var/www/html/nimisto && php bin/console app:ns-server:health-check --notify --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# Zone lifecycle: suspended -> pending_delete -> delete (daily at 3:00)
+0 3 * * * cd /var/www/html/nimisto && php bin/console app:zone:lifecycle --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# Session cleanup (daily at 4:00)
+0 4 * * * cd /var/www/html/nimisto && php bin/console app:session:cleanup --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# Login attempts, reset tokens and the API log: retention (daily at 4:15)
+15 4 * * * cd /var/www/html/nimisto && php bin/console app:retention:cleanup --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# Webhooks: process pending deliveries (every minute)
+* * * * * cd /var/www/html/nimisto && php bin/console app:webhooks:deliver --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# Webhooks: cleanup old delivery records – retain 30 days (daily at 5:00)
+0 5 * * * cd /var/www/html/nimisto && php bin/console app:webhooks:cleanup --env=dev >> /var/log/nimisto-cron.log 2>&1
+
+# DNSSEC: delete keys deactivated by rotation past the 7-day grace period (daily at 5:30)
+30 5 * * * cd /var/www/html/nimisto && php bin/console app:dns:cleanup-dnssec-keys --env=dev >> /var/log/nimisto-cron.log 2>&1

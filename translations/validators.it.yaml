@@ -1,0 +1,49 @@
+# Italian translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Inserire un nome di dominio valido (es. example.com).'
+    hostname:
+        invalid: 'Inserire un hostname valido.'
+        too_long: 'L''hostname non può superare i 253 caratteri.'
+    ttl:
+        invalid: 'Il TTL deve essere compreso tra 0 e 2147483647.'
+        out_of_range: 'Il TTL deve essere compreso tra 60 secondi e 7 giorni.'
+    caa_tag:
+        invalid: 'Il tag CAA deve essere issue, issuewild o iodef.'
+    record:
+        invalid: 'Il record DNS non è valido.'
+    email:
+        domain_not_found: 'Il dominio email non esiste o non può ricevere posta.'
+        already_exists: 'Questo indirizzo email è già registrato.'
+    password:
+        too_short: 'La password deve contenere almeno 8 caratteri.'
+        too_weak: 'La password deve contenere almeno una lettera e un numero.'
+        min_length: 'La password deve contenere almeno 10 caratteri.'
+        needs_lowercase: 'La password deve contenere almeno una lettera minuscola.'
+        needs_uppercase: 'La password deve contenere almeno una lettera maiuscola.'
+        needs_digit: 'La password deve contenere almeno una cifra.'
+        needs_special: 'La password deve contenere almeno un carattere speciale.'
+        too_common: 'Questa password è troppo comune. Scegliere una password più sicura.'
+    ip_address:
+        invalid: 'Inserire un indirizzo IP valido.'
+        invalid_v4: 'Inserire un indirizzo IPv4 valido.'
+        invalid_v6: 'Inserire un indirizzo IPv6 valido.'
+    slug:
+        invalid: 'Lo slug può contenere solo lettere minuscole, numeri e trattini.'
+        too_long: 'Lo slug non può superare i %max% caratteri.'
+    port:
+        invalid: 'La porta deve essere compresa tra 1 e 65535.'
+    numeric:
+        required: 'Questo campo è obbligatorio.'
+        must_be_positive: 'Il valore deve essere zero o positivo.'
+        must_be_greater_than_zero: 'Il valore deve essere maggiore di zero.'
+        out_of_range: 'Il valore è fuori dall''intervallo consentito.'
+        invalid: 'Inserire un numero valido.'
+    string:
+        required: 'Questo campo è obbligatorio.'
+        too_long: 'Il valore non può superare i %max% caratteri.'
+        contains_html: 'I tag HTML non sono consentiti.'
+    fqdn:
+        invalid: 'Inserire un nome di dominio completo (FQDN) valido.'
+        too_long: 'Il nome di dominio non può superare i 253 caratteri.'

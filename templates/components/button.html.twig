@@ -1,0 +1,81 @@
+{#
+    Button macro – renders styled buttons.
+
+    Usage:
+        {% from 'components/button.html.twig' import button, button_link, submit_button %}
+        {{ button('Save', 'primary') }}
+        {{ button('Cancel', 'secondary', 'default', { type: 'button' }) }}
+        {{ button('Delete', 'destructive', 'sm') }}
+        {{ button_link('Add Zone', path('zone_create'), 'primary') }}
+
+    Submit button with loading state (requires form with x-data="{ submitting: false }" @submit="submitting = true"):
+        {{ submit_button('Save', 'primary') }}
+        {{ submit_button('Save', 'primary', 'default', { name: 'action', value: 'save' }) }}
+
+    Variants: primary, secondary, destructive, ghost, soft
+    Sizes: sm, default, lg
+#}
+
+{% macro button(label, variant = 'primary', size = 'default', attrs = {}) %}
+{% set classes = {
+    'primary': 'bg-nimisto-600 text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600',
+    'secondary': 'bg-white text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50',
+    'soft': 'bg-nimisto-50 text-nimisto-700 shadow-xs hover:bg-nimisto-100',
+    'destructive': 'bg-red-600 text-white shadow-xs hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600',
+    'ghost': 'text-gray-900 hover:bg-gray-50',
+} %}
+{% set sizes = {
+    'sm': 'px-2 py-1 text-xs',
+    'default': 'px-3 py-2 text-sm',
+    'lg': 'px-3.5 py-2.5 text-sm',
+} %}
+<button class="inline-flex items-center justify-center rounded-md font-semibold disabled:pointer-events-none disabled:opacity-50 {{ classes[variant]|default(classes['primary']) }} {{ sizes[size] }}"
+    {%- for key, value in attrs %} {{ key }}="{{ value }}"{% endfor -%}
+>{{ label }}</button>
+{% endmacro %}
+
+{% macro button_link(label, href, variant = 'primary', size = 'default', attrs = {}) %}
+{% set classes = {
+    'primary': 'bg-nimisto-600 text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600',
+    'secondary': 'bg-white text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50',
+    'soft': 'bg-nimisto-50 text-nimisto-700 shadow-xs hover:bg-nimisto-100',
+    'destructive': 'bg-red-600 text-white shadow-xs hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600',
+    'ghost': 'text-gray-900 hover:bg-gray-50',
+} %}
+{% set sizes = {
+    'sm': 'px-2 py-1 text-xs',
+    'default': 'px-3 py-2 text-sm',
+    'lg': 'px-3.5 py-2.5 text-sm',
+} %}
+<a href="{{ href }}" class="inline-flex items-center justify-center rounded-md font-semibold {{ classes[variant]|default(classes['primary']) }} {{ sizes[size] }}"
+    {%- for key, value in attrs %} {{ key }}="{{ value }}"{% endfor -%}
+>{{ label }}</a>
+{% endmacro %}
+
+{% macro submit_button(label, variant = 'primary', size = 'default', attrs = {}) %}
+{% set classes = {
+    'primary': 'bg-nimisto-600 text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600',
+    'secondary': 'bg-white text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50',
+    'soft': 'bg-nimisto-50 text-nimisto-700 shadow-xs hover:bg-nimisto-100',
+    'destructive': 'bg-red-600 text-white shadow-xs hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600',
+    'ghost': 'text-gray-900 hover:bg-gray-50',
+} %}
+{% set sizes = {
+    'sm': 'px-2 py-1 text-xs',
+    'default': 'px-3 py-2 text-sm',
+    'lg': 'px-3.5 py-2.5 text-sm',
+} %}
+<button type="submit" class="inline-flex items-center justify-center rounded-md font-semibold disabled:pointer-events-none disabled:opacity-50 {{ classes[variant]|default(classes['primary']) }} {{ sizes[size] }}"
+    :disabled="submitting"
+    {%- for key, value in attrs %} {{ key }}="{{ value }}"{% endfor -%}
+>
+    <span x-show="!submitting">{{ label }}</span>
+    <span x-show="submitting" x-cloak class="flex items-center">
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        {{ 'common.loading'|trans }}
+    </span>
+</button>
+{% endmacro %}

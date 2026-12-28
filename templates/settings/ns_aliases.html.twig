@@ -1,0 +1,125 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.ns_aliases.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'settings.ns_aliases.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'settings.ns_aliases.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+{% set has_aliases = servers|filter(s => s.alias)|length > 0 %}
+{% if has_feature and has_aliases and existing_zone_count > 0 %}
+    {% from 'components/button.html.twig' import button %}
+    {{ button('settings.ns_aliases.reapply'|trans, 'secondary', 'default', { type: 'button', 'x-data': '{}', '@click': "$dispatch('open-modal', 'reapply-ns-aliases')" }) }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if not has_feature %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'shield',
+        message: 'settings.ns_aliases.feature_required'|trans,
+        hint: 'settings.ns_aliases.feature_required_hint'|trans,
+        centered: true,
+    } %}
+{% elseif servers is empty %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'globe',
+        message: 'settings.ns_aliases.no_servers'|trans,
+        hint: 'settings.ns_aliases.no_servers_hint'|trans,
+        centered: true,
+    } %}
+{% else %}
+<form method="post" action="{{ path('ns_alias_save') }}" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('ns_alias_save') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.ns_aliases.title'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.ns_aliases.description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                {% for server in servers %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="alias_{{ server.id }}" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ server.hostname }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="alias_{{ server.id }}" name="alias[{{ server.id }}]"
+                               value="{{ server.alias|default('') }}"
+                               placeholder="{{ 'settings.ns_aliases.alias_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# SOA contact email (RNAME) #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.ns_aliases.soa_email_title'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.ns_aliases.soa_email_help'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="soa_admin_email" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.ns_aliases.soa_email_label'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="email" id="soa_admin_email" name="soa_admin_email"
+                               value="{{ soa_admin_email|default('') }}"
+                               placeholder="{{ 'settings.ns_aliases.soa_email_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Instructions #}
+        {% set aliased_servers = servers|filter(s => s.alias) %}
+        {% if aliased_servers|length > 0 %}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.ns_aliases.instructions_title'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.ns_aliases.instructions'|trans }}</p>
+
+            <div class="mt-6 rounded-lg bg-gray-50 p-4">
+                <p class="text-sm text-gray-700">{{ 'settings.ns_aliases.instructions_detail'|trans }}</p>
+                <div class="mt-3 space-y-1">
+                    {% for server in aliased_servers %}
+                        <p class="font-mono text-xs text-gray-600">{{ server.alias }} CNAME {{ server.hostname }}.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mt-4 rounded-lg bg-amber-50 p-4">
+                <p class="text-sm text-amber-800">{{ 'settings.ns_aliases.existing_zones_note'|trans }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        {% from 'components/button.html.twig' import submit_button %}
+        {{ submit_button('common.save'|trans, 'primary') }}
+    </div>
+</form>
+
+{% if existing_zone_count > 0 %}
+    {% include 'components/confirm_action.html.twig' with {
+        id: 'reapply-ns-aliases',
+        title: 'settings.ns_aliases.reapply_confirm_title'|trans,
+        message: 'settings.ns_aliases.reapply_confirm_message'|trans({ '%count%': existing_zone_count }),
+        action_url: path('ns_alias_reapply'),
+        action_label: 'settings.ns_aliases.reapply'|trans,
+        csrf_token_id: 'ns_alias_reapply',
+        variant: 'warning',
+        centered: true,
+    } %}
+{% endif %}
+{% endif %}
+{% endblock %}

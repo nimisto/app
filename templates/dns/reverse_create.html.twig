@@ -1,0 +1,135 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'reverse.create_title'|trans }}{% endblock %}
+{% block page_title %}{{ 'reverse.create_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: 'reverse.create_title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+{% set prefix_options = [{ value: '', label: 'reverse.prefix_auto'|trans }] %}
+{% for p in prefix_lengths %}
+    {% set prefix_options = prefix_options|merge([{ value: p, label: '/' ~ p }]) %}
+{% endfor %}
+{% set ip_value = form.ip_address is defined ? form.ip_address : '' %}
+{# Two customSelects on this form. That is safe because there is no form-level
+   @select-change listener here (no AXFR-IP display to drive, a reverse zone is
+   always a master zone). If a live preview is ever added, the listener must be
+   scoped to the NS-group wrapper, not put on the <form>. #}
+<form method="post" action="{{ path('reverse_zone_store') }}"
+      x-data="reverseZoneForm({ ip: '{{ ip_value|e('js') }}', prefixOptions: {{ prefix_options|json_encode|e('html_attr') }}, prefixFamilies: {{ prefix_families|json_encode|e('html_attr') }} })"
+      @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('reverse_zone_create') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'reverse.form_title'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'reverse.form_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+                {# IP address #}
+                {% set ip_error = errors.ip_address is defined ? errors.ip_address|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="ip_address" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'reverse.ip_address'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="ip_address" name="ip_address" value="{{ ip_value }}" x-model="ip" required maxlength="45"
+                               placeholder="{{ 'reverse.ip_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 {{ ip_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if ip_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ ip_error }}</p>
+                        {% endif %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'reverse.forward_hint'|trans }}
+                            <a href="{{ path('zone_create') }}" class="font-semibold text-nimisto-600 hover:text-nimisto-500">{{ 'reverse.forward_link'|trans }}</a></p>
+                    </div>
+                </div>
+
+                {# Zone size (prefix length). The /8 … /64 option labels are CIDR
+                   notation, not prose, so they are deliberately not translated –
+                   the same class as an IP address or a DB-sourced group name. #}
+                {% set prefix_error = errors.prefix_length is defined ? errors.prefix_length|trans : '' %}
+                {% set selected_prefix = form.prefix_length is defined and form.prefix_length is not null ? form.prefix_length ~ '' : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="prefix_length" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'reverse.form_prefix'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {# The options are narrowed to the typed address's family, and a
+                           now-invalid selection falls back to Automatic – which is always
+                           offered, so the effect converges after one pass. The server list
+                           stays the union: before an address is typed the family is unknown
+                           and every size must remain reachable. #}
+                        <div class="relative sm:max-w-md" x-data="customSelect({ value: '{{ selected_prefix|e('js') }}', options: {{ prefix_options|json_encode|e('html_attr') }} })"
+                             x-effect="options = prefixOptions; value = prefixOptions.some(o => String(o.value) === value) ? value : ''">
+                            <input type="hidden" name="prefix_length" :value="value">
+                            <button type="button" id="prefix_length" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 outline-1 -outline-offset-1 {{ prefix_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} focus:outline-2 focus:-outline-offset-2 sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                        <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'"
+                                              class="block truncate" x-text="option.label"></span>
+                                        <span x-show="String(option.value) === value"
+                                              :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'"
+                                              class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        {% if prefix_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ prefix_error }}</p>
+                        {% endif %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'reverse.prefix_hint'|trans }}</p>
+                    </div>
+                </div>
+
+                {# NS Group. No slave/AXFR hint here – a reverse zone is always a master zone. #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="ns_group_id" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.ns_group'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% include 'components/ns_group_select.html.twig' with {
+                            ns_groups: ns_groups,
+                            submitted: form.ns_group_id|default(null),
+                            error: errors.ns_group_id is defined ? errors.ns_group_id|trans : '',
+                        } only %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.form.ns_group_hint'|trans }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        <a href="{{ path('zone_list') }}" class="text-sm/6 font-semibold text-gray-900">{{ 'common.cancel'|trans }}</a>
+        {% from 'components/button.html.twig' import submit_button %}
+        {{ submit_button('reverse.create_action'|trans, 'primary') }}
+    </div>
+</form>
+{% endblock %}

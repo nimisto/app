@@ -1,0 +1,895 @@
+nav:
+    dashboard: Přehled
+    dns: DNS
+    zones: 'DNS zóny'
+    settings: Nastavení
+    account: Účet
+    profile: Profil
+    api_keys: 'API klíče'
+    webhooks: Webhooky
+    api_logs: 'API protokoly'
+    monitoring: Sledování
+    ns_aliases: 'NS aliasy'
+    security: Zabezpečení
+    integrations: Integrace
+    notifications: Oznámení
+    admin: Administrace
+    admin_users_access: 'Uživatelé a přístup'
+    admin_dns: DNS
+    admin_system: Systém
+    admin_users: Uživatelé
+    admin_ns_groups: 'NS skupiny'
+    admin_ns_servers: 'NS servery'
+    admin_blacklist: 'DNS blacklist'
+    admin_problems: "Problémy DNS"
+    admin_audit_log: 'Protokol auditu'
+    admin_api_logs: 'API protokoly'
+    admin_analytics: Analytika
+    admin_settings: 'Systémová nastavení'
+    admin_user_groups: 'Skupiny uživatelů'
+    activity: Aktivita
+common:
+    save: Uložit
+    saving: Ukládání...
+    validation_failed: Uložení se nezdařilo. Opravte zvýrazněná pole a zkuste to znovu.
+    save_and_close: 'Uložit a zavřít'
+    cancel: Zrušit
+    close: Zavřít
+    delete: Smazat
+    deleting: Mazání...
+    create: Vytvořit
+    creating: Vytváření...
+    resolving: Řešení...
+    edit: Upravit
+    loading: Načítání...
+    confirm: 'Jste si jisti?'
+    actions: Akce
+    search: Hledat...
+    view_all: 'Zobrazit vše'
+    no_results: 'Nebyly nalezeny žádné výsledky.'
+    try_different_filters: 'Zkuste upravit parametry vyhledávání nebo filtrů.'
+    clear_all_filters: 'Zrušit všechny filtry'
+    per_page: 'na stránku'
+    showing_results: 'Zobrazeno %from% až %to% z %total% výsledků'
+    previous: Předchozí
+    next: Další
+    pagination: Stránkování
+    type_to_confirm: 'Pro potvrzení zadejte "%text%":'
+    name: Název
+    notes: Poznámky
+    view: Zobrazit
+    dismiss: Zavřít
+    toast_success: Úspěch
+    toast_error: Chyba
+    toast_warning: Varování
+    toast_info: Informace
+    all_statuses: 'Všechny stavy'
+    all_types: 'Všechny typy'
+    all_roles: 'Všechny role'
+    all_user_groups: 'Všechny skupiny'
+    none: Žádné
+    sort: Řazení
+    sort_newest: 'Od nejnovějších'
+    sort_oldest: 'Od nejstarších'
+    sort_name_asc: 'Název A–Z'
+    sort_name_desc: 'Název Z–A'
+    sort_pattern_asc: 'Vzor A–Z'
+    sort_pattern_desc: 'Vzor Z–A'
+    clear_all: 'Zrušit vše'
+    remove: Odebrat
+    back_to_dashboard: 'Zpět na přehled'
+    status: Stav
+    open_menu: 'Otevřít menu'
+    filter: Filtr
+    clear: Zrušit
+    copy: Kopírovat
+    copied: Zkopírováno!
+    csrf_error: 'Neplatný bezpečnostní token. Zkuste to prosím znovu.'
+    rate_limit_exceeded: 'Příliš mnoho požadavků. Zkuste to prosím později.'
+search:
+    placeholder: 'Hledat zóny, stránky...'
+    type_zone: Zóna
+    type_page: Stránka
+    hint_navigate: navigace
+    hint_open: otevřít
+auth:
+    account_suspended: 'Váš účet byl pozastaven.'
+    account_deleted: 'Tento účet byl smazán.'
+    login: 'Přihlásit se'
+    register: 'Vytvořit účet'
+    logout: 'Odhlásit se'
+    forgot_password: 'Zapomněli jste heslo?'
+    email: E-mail
+    email_placeholder: vas@email.cz
+    password: Heslo
+    password_confirm: 'Potvrzení hesla'
+    password_toggle: 'Zobrazit nebo skrýt heslo'
+    new_password: 'Nové heslo'
+    name: 'Celé jméno'
+    remember_me: 'Zapamatovat si mě'
+    login_title: 'Přihlášení do účtu'
+    login_subtitle: 'Zadejte své přihlašovací údaje'
+    register_title: 'Vytvoření účtu'
+    register_subtitle: 'Vyplňte své údaje pro registraci'
+    forgot_title: 'Zapomněli jste heslo?'
+    forgot_subtitle: 'Zadejte svůj e-mail a my vám zašleme odkaz pro obnovení hesla'
+    reset_title: 'Obnovení hesla'
+    reset_subtitle: 'Zadejte nové heslo'
+    reset_password: 'Obnovit heslo'
+    send_reset_link: 'Odeslat odkaz'
+    tagline: 'Správa DNS jednoduše'
+    description: 'Spravujte své DNS zóny pomocí výkonného a snadno ovladatelného ovládacího panelu. Vytvořeno pro vývojáře a týmy.'
+    back_to_login: 'Zpět na přihlášení'
+    no_account: 'Nemáte účet?'
+    have_account: 'Již máte účet?'
+    registration_success: 'Účet byl úspěšně vytvořen. Nyní se můžete přihlásit.'
+    registration_verify_email: 'Účet byl vytvořen. Zkontrolujte svou e-mailovou schránku pro ověření adresy.'
+    email_verified: 'Váš e-mail byl ověřen. Nyní se můžete přihlásit.'
+    verification_token_invalid: 'Odkaz pro ověření je neplatný nebo vypršel.'
+    reset_link_sent: 'Pokud účet s tímto e-mailem existuje, odeslali jsme odkaz pro obnovení hesla.'
+    password_reset_success: 'Vaše heslo bylo obnoveno. Nyní se můžete přihlásit.'
+    reset_token_invalid: 'Odkaz pro obnovení hesla je neplatný nebo vypršel.'
+    invalid_csrf: 'Neplatný bezpečnostní token. Zkuste to prosím znovu.'
+    email_required: 'E-mail je povinný.'
+    email_invalid: 'Zadejte platnou e-mailovou adresu.'
+    email_already_exists: 'Účet s tímto e-mailem již existuje.'
+    name_required: 'Jméno je povinné.'
+    password_required: 'Heslo je povinné.'
+    password_min_length: 'Heslo musí mít alespoň 10 znaků.'
+    passwords_do_not_match: 'Hesla se neshodují.'
+    account_cancelled: 'Váš účet byl zrušen.'
+    register_success_title: 'Účet vytvořen'
+    register_success_message: 'Váš účet byl úspěšně vytvořen. Nyní se můžete přihlásit.'
+    register_success_verify_message: 'Váš účet byl vytvořen. Zkontrolujte svou schránku a klikněte na odkaz pro ověření e-mailové adresy.'
+    didnt_receive_email: 'Nedostali jste e-mail?'
+    resend_link: 'Odeslat znovu'
+    resend_verification_title: 'Opětovné odeslání ověřovacího e-mailu'
+    resend_verification_subtitle: 'Zadejte svou e-mailovou adresu a my vám zašleme nový ověřovací odkaz.'
+    resend_verification_button: 'Odeslat ověřovací e-mail'
+    resend_verification_sent: 'Pokud účet s tímto e-mailem existuje a vyžaduje ověření, odeslali jsme nový ověřovací odkaz.'
+    resend_verification_sent_success: 'Ověřovací e-mail byl odeslán.'
+    resend_rate_limit: 'Před dalším odesláním počkejte minutu.'
+    resend_available_in: 'Opětovné odeslání za '
+    seconds_short: s
+    sending: Odesílání...
+    verification_required_title: 'Ověřte svůj e-mail'
+    verification_required_message: 'Pro přístup k účtu prosím ověřte svou e-mailovou adresu kliknutím na odkaz, který jsme zaslali na:'
+    check_spam_folder: 'Zkontrolujte složku „Spam", pokud e-mail nevidíte.'
+    registration_disabled_title: 'Registrace uzavřena'
+    registration_disabled_message: 'Registrace nových účtů je momentálně zakázána. Pro získání přístupu kontaktujte prosím administrátora.'
+status:
+    active: Aktivní
+    inactive: Neaktivní
+    suspended: Pozastaven
+    pending: Čeká
+    expired: Vypršel
+    failed: Chyba
+    completed: Dokončeno
+    pending_delete: 'Čeká na smazání'
+    processing: 'Zpracovává se'
+error:
+    back_home: 'Zpět na přehled'
+    generic_title: Chyba
+    generic_message: 'Něco se pokazilo. Zkuste to prosím později.'
+    quota_exceeded: 'Dosáhli jste limitu %limit% %resource%. O jeho navýšení požádejte správce.'
+    403_title: 'Přístup odepřen'
+    403_message: 'Nemáte oprávnění k přístupu na tuto stránku.'
+    404_title: 'Stránka nenalezena'
+    404_message: 'Požadovaná stránka neexistuje nebo byla přesunuta.'
+    429_title: 'Příliš mnoho požadavků'
+    429_message: 'Odeslali jste příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.'
+    500_title: 'Chyba serveru'
+    500_message: 'Došlo k interní chybě. Náš tým byl upozorněn.'
+    503_title: 'Služba nedostupná'
+    503_message: 'Služba je dočasně nedostupná. Zkuste to prosím později.'
+    maintenance_title: Údržba
+    maintenance_message: 'Provádíme plánovanou údržbu za účelem zlepšení služby. Zkuste to prosím za chvíli.'
+    try_again: 'Zkusit znovu'
+    unexpected_with_ref: 'Něco se pokazilo. Kód chyby: %ref%. Pokud problém přetrvává, kontaktujte podporu.'
+    unauthorized: 'Přihlaste se prosím pro pokračování.'
+    dns_server_unavailable: 'DNS server je dočasně nedostupný. Zkuste to prosím za chvíli.'
+    network: 'Chyba sítě. Zkontrolujte připojení a zkuste to znovu.'
+dashboard:
+    title: Přehled
+    welcome: 'Vítejte zpět, %name%'
+    welcome_message: 'Zde je přehled vašich DNS zón.'
+    total_zones: 'Celkem zón'
+    total_records: 'Celkem záznamů'
+    queries_this_month: 'Dotazů za měsíc'
+    admin:
+        attention_needed: 'Položky vyžadující vaši pozornost'
+        suspended_users: '%count% pozastavený(ch) uživatel(ů)'
+        active_users: 'Aktivní uživatelé'
+        new_users: 'Noví uživatelé tento měsíc'
+        active_zones: 'Aktivní zóny'
+        new_zones: 'Nové zóny tento měsíc'
+        vs_last_month: 'oproti minulému měsíci'
+        of_total: 'z %total% celkem'
+        user_growth_chart: 'Růst uživatelů'
+        recent_signups: 'Poslední registrace'
+        no_chart_data: 'Zatím není dostatek dat pro zobrazení grafu.'
+zone:
+    title: 'DNS zóny'
+    add: 'Přidat zónu'
+    create_title: 'Přidat zónu'
+    created: 'Zóna "%name%" byla úspěšně vytvořena.'
+    deleted: 'Zóna byla smazána.'
+    not_found: 'Zóna nenalezena.'
+    confirm_delete: 'Opravdu chcete smazat zónu "%name%"? Tuto akci nelze vrátit zpět.'
+    confirm_delete_title: 'Smazání zóny'
+    empty: 'Zatím žádné DNS zóny'
+    empty_hint: 'Začněte přidáním své první DNS zóny.'
+    empty_action: 'Přidejte svou první zónu'
+    creation_unavailable: 'Vytváření zón je dočasně nedostupné. Zkuste to prosím později.'
+    creation_unavailable_hint: 'Vytváření zón je dočasně nedostupné. Zkuste to prosím později.'
+    ns_group: 'NS skupina'
+    ns_group_change:
+        action: 'Změnit NS skupinu'
+        title: 'Změna NS skupiny'
+        description: 'Vyberte skupinu jmenných serverů, která bude obsluhovat %name%.'
+        registrar_notice: 'Po změně aktualizujte jmenné servery u svého registrátora. Původní jmenné servery budou odpovídat ještě %days% dní.'
+        axfr_notice: 'Zdrojové adresy přenosu zóny se mění. Před potvrzením povolte tyto adresy v seznamu allow-transfer na svém primárním DNS serveru:'
+        acknowledge: 'Nové zdrojové adresy přenosu jsem na svém primárním DNS serveru povolil.'
+        success: 'NS skupina byla změněna.'
+        queued: 'NS skupina byla změněna. Jmenné servery se aktualizují a brzy se srovnají.'
+        failed: 'NS skupinu se nepodařilo změnit. Zkuste to prosím znovu.'
+        invalid: 'Tuto NS skupinu nelze pro tuto zónu použít.'
+    field:
+        domain: Doména
+        domain_placeholder: 'např. example.com'
+        type: Typ
+        status: Stav
+        created: Vytvořeno
+        updated: Aktualizováno
+        user: Uživatel
+    form:
+        details: 'Údaje zóny'
+        details_description: 'Zadejte název domény a vyberte NS skupinu pro zónu.'
+        ns_group_hint: 'Jmenné servery, které budou tuto zónu obsluhovat.'
+        ns_group_hint_slave: 'Váš primární DNS server musí povolit přenosy zóny (AXFR) ze zdrojových adres této skupiny:'
+        ns_group_axfr_unknown: 'Pro tuto skupinu zatím není nastavena zdrojová adresa přenosu. Před vytvořením zóny kontaktujte podporu.'
+        reverse_hint: 'Potřebujete reverzní zónu (PTR)? Vytvořte ji z IP adresy.'
+        reverse_link: 'Vytvořit reverzní zónu'
+    type_master: Primární
+    type_master_description: 'Primární zóna, ve které přímo spravujete DNS záznamy.'
+    type_slave: Sekundární
+    type_slave_description: 'Sekundární zóna, která synchronizuje záznamy z primárního serveru.'
+    master_ip: 'IP primárního serveru'
+    master_ip_placeholder: 'např. 192.168.1.1'
+    read_only: 'Pouze pro čtení'
+    read_only_hint: 'Záznamy spravuje primární server a nelze je zde upravovat.'
+    slave_sync_pending: 'Probíhá synchronizace z primárního serveru'
+    slave_sync_pending_hint: 'Záznamy se zobrazí po prvním přenosu zóny z primárního serveru. Za chvíli stránku obnovte; přenos můžete spustit také z nabídky Akce.'
+    slave_no_transfer_title: "Přenos zóny nebyl přijat"
+    slave_no_transfer_message: "Tato sekundární zóna zatím nemá žádné záznamy. Pokud zůstane prázdná, váš primární DNS server odmítá přenos zóny (AXFR) do Nimisto."
+    slave_no_transfer_action: "Přidejte tyto adresy Nimisto do seznamu allow-transfer na svém primárním DNS serveru:"
+    retransfer:
+        action: 'Přenést znovu'
+        success: 'Retransfer zóny byl úspěšně zahájen.'
+        failed: 'Nepodařilo se zahájit retransfer zóny. Zkuste to prosím znovu.'
+    import:
+        title: 'Import zóny'
+        source: 'Data zóny'
+        source_description: 'Nahrajte soubor zóny BIND nebo vložte obsah zóny níže.'
+        file: 'Nahrát soubor zóny'
+        upload_file: 'Nahrát soubor'
+        or_drag: 'nebo přetáhněte'
+        file_types: 'Soubory zón BIND (.zone, .txt, .bind)'
+        paste: 'Vložit obsah zóny'
+        paste_placeholder: |-
+            $TTL 3600
+            @ IN SOA ns1.example.com. admin.example.com. ...
+            ; zde vložte obsah souboru zóny
+        paste_hint: 'Můžete vložit obsah zóny ve formátu BIND místo nahrání souboru.'
+        options: 'Možnosti importu'
+        options_description: 'Volitelně přepište název domény zjištěný ze souboru zóny.'
+        domain_override: 'Přepsat název domény'
+        domain_override_placeholder: 'např. example.com (ponechte prázdné pro automatickou detekci)'
+        domain_override_hint: 'Ponechte prázdné pro automatickou detekci názvu domény ze souboru zóny.'
+        ns_group_hint: 'Vyberte NS skupinu pro tuto zónu.'
+        submit: 'Importovat zónu'
+        success: 'Zóna byla úspěšně importována s %count% záznam(y).'
+        partial_errors: '%count% záznam(ů) se nepodařilo importovat.'
+        file_too_large: 'Nahraný soubor je příliš velký. Maximální povolená velikost je 2 MB.'
+        invalid_file_type: 'Neplatný typ souboru. Povolené typy: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: 'Nahrajte soubor zóny nebo vložte obsah zóny.'
+            domain_required: 'Nepodařilo se zjistit název domény. Zadejte prosím název domény.'
+    export:
+        title: 'Export zóny'
+        download: Exportovat
+        confirm_message: 'Stáhnout soubor zóny %name%? Soubor bude obsahovat všechny DNS záznamy ve formátu BIND.'
+        failed: 'Nepodařilo se exportovat zónu. Zkuste to prosím znovu.'
+    error:
+        name_required: 'Název domény je povinný.'
+        name_invalid: 'Zadejte platný název domény.'
+        already_exists: 'Zónu s tímto názvem domény již máte.'
+        domain_conflict: 'Tato doména se překrývá s existující zónou a nelze ji přidat. Pokud patří vám, kontaktujte podporu.'
+        exists_on_server: 'Tato zóna již existuje na DNS serveru "%server%". Může být spravována jinou instancí panelu.'
+        creation_failed: 'Nepodařilo se vytvořit zónu. Zkuste to prosím znovu.'
+        deletion_failed: 'Nepodařilo se smazat zónu. Zkuste to prosím znovu.'
+        master_ip_invalid: 'Zadejte platnou IP adresu primárního serveru.'
+        ns_group_unavailable: 'Tato NS skupina není pro váš účet dostupná.'
+        domain_blacklisted: 'Tento název domény je vyhrazený nebo na blacklistu a nelze jej přidat.'
+        zone_suspended: 'Tato zóna je pozastavena a nelze ji upravovat.'
+        slave_zones_not_available: 'Sekundární zóny nejsou pro váš účet povoleny.'
+    sync:
+        pending: 'Čeká na synchronizaci'
+        pending_short: Čeká
+        syncing: 'Synchronizace s DNS servery...'
+        syncing_short: Synch.
+        synced: Synchronizováno
+        failed: 'Synchronizace selhala'
+        failed_short: Chyba
+    nameservers: 'NS servery'
+    propagation:
+        check: Zkontrolovat
+        recheck: 'Zkontrolovat znovu'
+        checking: Kontrola...
+        synced: Synchronizováno
+        missing: Chybí
+        error: Chyba
+        pending: Čeká
+        title: 'Propagace DNS'
+        description: 'Zkontrolujte, zda se vaše DNS zóna rozšířila na všechny jmenné servery. Tím ověříte, že všechny NS servery přijaly a obsluhují aktuální verzi dat vaší zóny.'
+        check_action: 'Zkontrolovat propagaci'
+        reason:
+            not_found: Zóna na tomto serveru nenalezena
+            unauthorized: Ověření API selhalo – zkontrolujte API klíč serveru
+            unreachable: Server nedostupný – vypršel časový limit nebo bylo spojení odmítnuto
+            server_error: Chyba serveru (HTTP %code%)
+            api_error: Chyba API (HTTP %code%)
+    bulk:
+        selected: vybráno
+        delete: 'Smazat vybrané'
+        none_selected: 'Nebyly vybrány žádné zóny ke smazání.'
+        deleted: 'Úspěšně smazáno zón: %count%.'
+        confirm_title: 'Smazání vybraných zón'
+        confirm_message: 'Opravdu chcete smazat %count% vybraných zón? Tuto akci nelze vrátit zpět.'
+    suspended_warning_title: 'Zóna pozastavena'
+    suspended_warning_message: 'Tato zóna byla pozastavena. DNS překlad stále funguje, ale nemůžete upravovat záznamy ani nastavení. Pro obnovení plného přístupu kontaktujte prosím podporu.'
+    pending_delete_warning_title: 'Zóna čeká na smazání'
+    pending_delete_warning_message: 'Tato zóna je naplánována ke smazání. DNS bylo odstraněno ze serverů. Pro obnovení této zóny kontaktujte podporu.'
+    suspended_cannot_edit: 'Tato zóna je pozastavena a nelze ji upravovat.'
+    sync_pending_warning_title: 'Záznamy DNS se aktualizují'
+    sync_pending_warning_message: 'Vaše změny čekají ve frontě na synchronizaci s DNS servery. Záznamy zobrazené níže odrážejí jejich aktuální stav a po dokončení synchronizace se automaticky aktualizují.'
+    sync_failed_warning_title: 'Synchronizace DNS selhala'
+    sync_failed_warning_message: 'Nepodařilo se synchronizovat tuto zónu s DNS servery. Systém to automaticky zkusí znovu'
+    clone:
+        title: 'Klonování zóny'
+        action: Klonovat
+        description: 'Vytvořit kopii zóny "%name%" se všemi záznamy pod novým názvem domény.'
+        new_domain: 'Nový název domény'
+        success: 'Zóna byla úspěšně klonována jako "%name%".'
+        partial: 'Zóna "%name%" byla vytvořena, ale DNS záznamy se nepodařilo zkopírovat. Přidejte záznamy ručně.'
+        invalid_domain: 'Zadejte platný název domény.'
+record:
+    title: Záznamy
+    add: 'Přidat záznam'
+    edit: 'Upravit záznam'
+    create_title: 'Přidat záznam'
+    edit_title: 'Upravit záznam'
+    created: 'Záznam byl úspěšně vytvořen.'
+    updated: 'Záznam byl úspěšně aktualizován.'
+    deleted: 'Záznam byl smazán.'
+    confirm_delete_title: 'Smazání záznamu'
+    confirm_delete: 'Opravdu chcete smazat záznam %type% "%name%"?'
+    empty: 'Zatím žádné DNS záznamy.'
+    details: 'Údaje záznamu'
+    details_description: 'Nastavte DNS záznam pro %zone%.'
+    filter:
+        all: Vše
+        select_type: 'Vyberte typ záznamu'
+    field:
+        type: Typ
+        name: Název
+        name_placeholder: '@ nebo subdoména'
+        content: Obsah
+        ttl: TTL
+        address: Adresa
+        address_placeholder: 'např. 192.168.1.1'
+        hostname: 'Název hostitele'
+        hostname_placeholder: 'např. example.com.'
+        priority: Priorita
+        mail_server: 'Poštovní server'
+        mail_server_placeholder: 'např. mail.example.com.'
+        value: Hodnota
+        txt_placeholder: 'např. v=spf1 include:example.com ~all'
+        weight: Váha
+        port: 'Číslo portu'
+        target: Cíl
+        flags: Příznaky
+        caa_tag: Značka
+        caa_value: Hodnota
+        caa_value_placeholder: 'např. letsencrypt.org'
+        keytag: 'Identifikátor klíče'
+        algorithm: Algoritmus
+        digest_type: 'Typ digestu'
+        digest: Otisk
+        tlsa_usage: Použití
+        tlsa_selector: Selektor
+        tlsa_matching_type: 'Typ porovnání'
+        certificate: 'Data certifikátu'
+    ttl_preset:
+        5m: 5m
+        1h: 1h
+        1d: 1d
+    error:
+        name_required: 'Název záznamu je povinný.'
+        ttl_invalid: 'TTL musí být v rozsahu 0 až 2147483647.'
+        type_invalid: 'Neplatný typ záznamu.'
+        ipv4_invalid: 'Zadejte platnou IPv4 adresu.'
+        ipv6_invalid: 'Zadejte platnou IPv6 adresu.'
+        private_ip_not_allowed: 'Soukromé a rezervované IP adresy nejsou povoleny.'
+        hostname_required: 'Název hostitele je povinný.'
+        hostname_invalid: 'Zadejte platný název hostitele.'
+        null_mx_priority: 'Null MX (.) vyžaduje prioritu 0.'
+        priority_invalid: 'Priorita musí být v rozsahu 0 až 65535.'
+        value_required: 'Hodnota je povinná.'
+        weight_invalid: 'Váha musí být v rozsahu 0 až 65535.'
+        port_invalid: 'Port musí být v rozsahu 0 až 65535.'
+        flags_invalid: 'Příznaky musí být v rozsahu 0 až 255.'
+        caa_tag_invalid: 'Tag musí být issue, issuewild nebo iodef.'
+        caa_value_invalid: 'Hodnota CAA nesmí obsahovat mezery ani uvozovky.'
+        hex_invalid: 'Hodnota musí být šestnáctkový řetězec.'
+        keytag_invalid: 'Key tag musí být v rozsahu 0 až 65535.'
+        algorithm_invalid: 'Algoritmus musí být v rozsahu 0 až 255.'
+        digest_type_invalid: 'Typ digestu musí být v rozsahu 0 až 255.'
+        usage_invalid: 'Použití musí být v rozsahu 0 až 3.'
+        selector_invalid: 'Selektor musí být 0 nebo 1.'
+        matching_type_invalid: 'Typ porovnání musí být v rozsahu 0 až 2.'
+        cname_conflict: 'Záznam CNAME nemůže existovat společně s jinými záznamy na stejném názvu.'
+        duplicate: "Tento záznam již existuje."
+        cname_at_apex: 'Záznam CNAME nelze vytvořit na vrcholu zóny.'
+        alias_with_dnssec: 'Záznamy ALIAS v zóně s DNSSEC nefungují. Použijte záznamy A a AAAA, nebo DNSSEC vypněte.'
+        ns_at_apex_not_allowed: 'NS záznamy v kořeni zóny spravuje skupina jmenných serverů. Pro delegování subdomény použijte jiný název než @.'
+        not_found: 'Záznam nenalezen.'
+        creation_failed: 'Nepodařilo se vytvořit záznam. Zkuste to prosím znovu.'
+        update_failed: 'Nepodařilo se aktualizovat záznam. Zkuste to prosím znovu.'
+        deletion_failed: 'Nepodařilo se smazat záznam. Zkuste to prosím znovu.'
+        fetch_failed: 'Nepodařilo se načíst DNS záznamy.'
+        txt_too_long: 'Hodnota TXT záznamu nesmí přesáhnout 4096 znaků.'
+        txt_invalid_chars: 'Hodnota TXT záznamu obsahuje neplatné řídicí znaky.'
+    bulk:
+        delete: 'Smazat vybrané'
+        none_selected: 'Nebyly vybrány žádné záznamy ke smazání.'
+        deleted: 'Úspěšně smazáno záznamů: %count%.'
+        confirm_title: 'Smazání vybraných záznamů'
+        confirm_message: 'Opravdu chcete smazat %count% vybraných záznamů? Tuto akci nelze vrátit zpět.'
+reverse:
+    create_title: 'Vytvoření reverzní zóny'
+    add: 'Reverzní zóna'
+    form_title: 'Reverzní DNS zóna'
+    form_description: 'Vytvořte reverzní DNS zónu pro PTR záznamy. Zadejte IP adresu pro generování zóny.'
+    ip_address: 'IP adresa'
+    ip_placeholder: 'např. 192.168.1.1'
+    create_action: 'Vytvořit reverzní zónu'
+    form_prefix: 'Velikost zóny'
+    prefix_auto: Automaticky
+    prefix_hint: 'Jak velkou část rozsahu adres zóna pokrývá. Automaticky se použije /24 pro IPv4 a /48 pro IPv6. IPv4 přijímá /8, /16 a /24; IPv6 přijímá /32 až /64 v krocích po 4.'
+    forward_hint: 'Potřebujete místo toho zónu pro doménové jméno?'
+    forward_link: 'Přidat zónu'
+    created: 'Reverzní DNS zóna byla úspěšně vytvořena.'
+    error:
+        ip_required: 'Vyberte nebo zadejte platnou IP adresu.'
+        prefix_invalid: 'Tuto velikost zóny nelze použít se zadanou IP adresou.'
+dnssec:
+    title: DNSSEC
+    status: Stav
+    status_description: 'DNSSEC přidává kryptografické podpisy k DNS záznamům, což umožňuje ověření pravosti DNS dat.'
+    current_status: 'Aktuální stav'
+    enabled: Zapnuto
+    disabled: Vypnuto
+    enabled_description: 'DNSSEC je aktivní. Přidejte DS záznamy u svého registrátora pro dokončení řetězce důvěry.'
+    disabled_description: 'DNSSEC není zapnuto. Zapněte ho pro přidání kryptografických podpisů k DNS záznamům.'
+    enable_action: 'Zapnout DNSSEC'
+    disable_action: 'Vypnout DNSSEC'
+    enabled_success: 'DNSSEC bylo pro tuto zónu úspěšně zapnuto.'
+    disabled_success: 'DNSSEC bylo pro tuto zónu úspěšně vypnuto.'
+    ds_records: 'DS záznamy'
+    ds_records_description: 'Přidejte tyto DS záznamy u svého registrátora pro vytvoření řetězce důvěry DNSSEC.'
+    ds_record_label: 'Záznam DS'
+    recommended: 'Doporučeno'
+    full_record: 'Celý záznam'
+    ds_key_tag: 'Značka klíče (Key Tag)'
+    ds_digest_type: 'Typ otisku'
+    ds_digest: Otisk
+    dnskey: DNSKEY (KSK)
+    dnskey_description: 'Veřejný klíč klíče pro podepisování klíčů (KSK). Někteří registrátoři vyžadují místo DS záznamu klíč DNSKEY pro vytvoření řetězce důvěry.'
+    dnskey_flags: Příznaky
+    dnskey_protocol: Protokol
+    dnskey_public_key: 'Veřejný klíč'
+    algorithm: Algoritmus
+    key_rotation: 'Rotace klíčů'
+    key_rotation_description: 'Po rotaci podepisují zónu určitou dobu oba klíče, takže zůstává stále platná. Starý klíč se poté automaticky smaže'
+    ksk: 'Klíč pro podepisování klíčů (KSK)'
+    ksk_description: 'Podepisuje sadu záznamů DNSKEY. Po rotaci aktualizujte DS záznamy u registrátora.'
+    zsk: 'Klíč pro podepisování zóny (ZSK)'
+    zsk_description: 'Podepisuje všechny ostatní sady záznamů v zóně. Aktualizace u registrátora není nutná.'
+    rotate_ksk: 'Rotace KSK'
+    rotate_zsk: 'Rotace ZSK'
+    ksk_rotated: 'Nový KSK byl vytvořen. Nyní nahraďte DS záznam u registrátora.'
+    zsk_rotated: 'Nový ZSK byl vytvořen. Starý klíč bude za 7 dní automaticky smazán.'
+    ksk_completed: 'Rotace je dokončena. Starý KSK bude za 7 dní automaticky smazán.'
+    rollover:
+        title: 'Nahraďte DS záznam u registrátora'
+        description: 'Byl vytvořen nový KSK, který podepisuje zónu společně se starým. Zadejte u registrátora níže uvedený DS záznam místo původního. Potvrďte až poté, co jej registrátor zveřejní: o 7 dní později se starý klíč smaže a bez nového DS záznamu by doména přestala fungovat.'
+        confirm: 'Nový DS záznam je zveřejněn'
+        awaiting: 'Čeká se na nový DS záznam u registrátora'
+        retiring: 'Starý klíč stále podepisuje a bude automaticky smazán. Poté bude možná další rotace.'
+    error:
+        fetch_failed: 'Nepodařilo se načíst stav DNSSEC.'
+        feature_required: 'DNSSEC není pro váš účet povolen.'
+        enable_failed: 'Nepodařilo se zapnout DNSSEC. Zkuste to prosím znovu.'
+        disable_failed: 'Nepodařilo se vypnout DNSSEC. Zkuste to prosím znovu.'
+        rotate_failed: 'Nepodařilo se provést rotaci klíče. Zkuste to prosím znovu.'
+        alias_records: 'Zóna obsahuje záznamy ALIAS, které nelze podepsat. Nejprve je nahraďte záznamy A a AAAA.'
+        rotation_in_progress: 'Předchozí rotace tohoto klíče ještě není dokončena.'
+        no_rotation: 'Žádná rotace KSK nečeká na potvrzení.'
+settings:
+    title: Nastavení
+    profile_title: Profil
+    security_title: Zabezpečení
+    integrations_title: Integrace
+    api_keys:
+        title: 'API klíče'
+        create: 'Vytvořit API klíč'
+        create_description: 'Vygenerujte nový API klíč pro programový přístup k vašemu účtu.'
+        name: Název
+        name_placeholder: 'např. Produkční API'
+        permissions: Oprávnění
+        permissions_description: 'Vyberte operace, které tento klíč může provádět.'
+        expiration: 'Datum vypršení'
+        expiration_placeholder: RRRR-MM-DD
+        no_expiration: 'Ponechte prázdné pro klíč bez expirace.'
+        key_created: 'API klíč vytvořen'
+        key_created_description: 'Zkopírujte si tento klíč nyní. Nebudete jej moci znovu zobrazit.'
+        key_saved_confirmation: 'Uložil(a) jsem si tento klíč na bezpečném místě.'
+        copy_key: Kopírovat
+        copied: Zkopírováno!
+        key_prefix: Klíč
+        created: Vytvořen
+        last_used: 'Naposledy použit'
+        never_used: Nikdy
+        expires: Vyprší
+        no_expiration_set: 'Bez expirace'
+        revoke: Odvolat
+        revoked: 'API klíč odvolán.'
+        confirm_revoke_title: 'Odvolání API klíče'
+        confirm_revoke: 'Opravdu chcete odvolat API klíč "%name%"? Aplikace používající tento klíč okamžitě ztratí přístup.'
+        empty: 'Zatím žádné API klíče'
+        empty_hint: 'Vytvořte API klíče pro programový přístup k DNS API.'
+        empty_description: 'Vytvořte API klíč pro zahájení práce s API.'
+        name_required: 'Název klíče je povinný.'
+        name_too_long: 'Název klíče musí mít maximálně 255 znaků.'
+        permissions_required: 'Vyberte alespoň jedno oprávnění.'
+        expiration_invalid: 'Neplatný formát data expirace.'
+        expiration_past: 'Datum expirace musí být v budoucnosti.'
+        feature_required: 'Přístup k API není pro váš účet povolen.'
+        perm:
+            zones_read: 'Čtení zón'
+            zones_read_description: 'Zobrazení seznamu zón a jejich údajů'
+            zones_write: 'Zápis zón'
+            zones_write_description: 'Vytváření, úprava a mazání zón'
+            records_read: 'Čtení záznamů'
+            records_read_description: 'Zobrazení DNS záznamů v zónách'
+            records_write: 'Zápis záznamů'
+            records_write_description: 'Vytváření, úprava a mazání DNS záznamů'
+            webhooks_read: 'Čtení webhooků'
+            webhooks_read_description: 'Zobrazení seznamu webhooků, detailů a historie doručení'
+            webhooks_write: 'Zápis webhooků'
+            webhooks_write_description: 'Vytváření, úprava, mazání a testování webhooků'
+            admin: Plný přístup administrátora
+            admin_description: 'Uděluje plný administrativní přístup k API včetně koncových bodů určených pouze pro administrátory'
+    webhooks:
+        title: Webhooky
+        create: 'Vytvořit webhook'
+        created: 'Webhook byl úspěšně vytvořen.'
+        deleted: 'Webhook byl smazán.'
+        activated: 'Webhook byl aktivován.'
+        deactivated: 'Webhook byl deaktivován.'
+        secret_regenerated: 'Tajný klíč webhooku byl znovu vygenerován.'
+        test_sent: 'Testovací událost byla zařazena k doručení.'
+        empty: 'Žádné webhooky nejsou nakonfigurovány.'
+        empty_hint: 'Vytvořte webhook pro příjem HTTP notifikací při výskytu událostí.'
+        no_description: 'Nepojmenovaný webhook'
+        description_col: Popis
+        url_col: URL
+        events_col: Události
+        status_col: Stav
+        last_triggered_col: 'Naposledy spuštěno'
+        created_col: Vytvořeno
+        events_count: událostí
+        url_label: 'URL koncového bodu'
+        url_required: 'URL je povinná.'
+        url_invalid: 'Zadejte prosím platnou URL.'
+        url_private: 'Privátní/lokální URL adresy nejsou povoleny.'
+        description_label: Popis
+        description_placeholder: 'Můj webhook'
+        events_label: Události
+        events_required: 'Vyberte alespoň jednu událost.'
+        limit_reached: 'Byl dosažen maximální limit webhooků.'
+        feature_required: 'Webhooky nejsou pro váš účet povoleny.'
+        details: 'Detail webhooku'
+        configuration: Konfigurace
+        secret_prefix_label: 'Tajný klíč'
+        secret_title: 'Tajný klíč webhooku'
+        secret_warning: 'Tento tajný klíč bude zobrazen pouze jednou. Zkopírujte si jej nyní – později jej již neuvidíte.'
+        secret_acknowledge: 'Zkopíroval/a jsem tajný klíč'
+        failure_count: 'Po sobě jdoucí selhání'
+        activate: Aktivovat
+        deactivate: Deaktivovat
+        send_test: 'Odeslat testovací událost'
+        send_test_title: 'Odeslat testovací událost?'
+        send_test_confirm: 'Na tento endpoint bude odeslána umělá testovací událost. Žádná skutečná data se nepřenášejí.'
+        regenerate_secret: 'Znovu vygenerovat tajný klíč'
+        regenerate_title: 'Vygenerovat nový tajný klíč webhooku?'
+        regenerate_confirm: 'Jste si jisti? Starý tajný klíč okamžitě přestane fungovat.'
+        delete_title: 'Smazat webhook?'
+        delete_confirm: 'Opravdu chcete smazat tento webhook? Veškerá historie doručení bude ztracena.'
+        activate_title: 'Aktivovat webhook?'
+        activate_confirm: 'Znovu aktivovat tento webhook? Události se opět začnou doručovat.'
+        deactivate_title: 'Deaktivovat webhook?'
+        deactivate_confirm: 'Přestat odesílat události na tento endpoint? Webhook můžete později znovu aktivovat.'
+        configuration_desc: 'Endpoint, podpisový klíč a události, které tento webhook odebírá.'
+        delivery_log_desc: 'Nedávné pokusy o doručení na tento endpoint.'
+        delivery_log: 'Protokol doručení'
+        delivery_log_hint: '%count% celkem doručení'
+        event_type: Událost
+        delivery_status: Stav
+        attempts: Pokusy
+        http_status: 'HTTP stav'
+        timestamp: Čas
+        no_deliveries: 'Zatím žádná doručení.'
+    profile_info: 'Informace o profilu'
+    profile_info_description: 'Aktualizujte své jméno, jazyk a časové pásmo.'
+    profile_updated: 'Profil byl úspěšně aktualizován.'
+    language: Jazyk
+    language_en: Angličtina
+    language_ru: Ruština
+    language_de: Němčina
+    language_tr: Turečtina
+    language_es: Španělština
+    language_cs: Čeština
+    language_pl: Polština
+    language_fr: Francouzština
+    language_it: Italština
+    timezone: 'Časové pásmo'
+    invalid_language: 'Neplatný výběr jazyka.'
+    invalid_timezone: 'Neplatný výběr časového pásma.'
+    name_required: 'Jméno je povinné.'
+    email_change_contact_support: 'Pro změnu e-mailové adresy kontaktujte prosím podporu.'
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: Připojte sekundární DNS server v ISPmanageru k Nimisto. ISPmanager zůstává hlavním serverem a přenáší každou zónu do Nimisto; přidejte níže uvedený koncový bod jako podřízený jmenný server a použijte přihlašovací jméno a tajný klíč integrace.
+        endpoint_label: URL koncového bodu
+        endpoint_needs_domain: "API potřebuje doménu. Jeho adresa se zde zobrazí, jakmile panel poběží na doméně."
+        axfr_ip_label: "Zdrojové adresy pro AXFR"
+        axfr_ip_hint: "Povolte přenos zóny (AXFR) z těchto adres na svém primárním DNS serveru. Bez toho zůstanou sekundární zóny prázdné."
+        enable_label: Povolit přístup ISPmanageru
+        login_label: Přihlašovací jméno integrace
+        login_hint: Vygeneruje se automaticky a zadá se v ISPmanageru.
+        login_pending: Přihlašovací jméno se vytvoří při vygenerování tajného klíče.
+        secret_label: Tajný klíč integrace
+        secret_hint: Heslo, které ISPmanager používá s přihlašovacím jménem integrace. Zobrazí se pouze jednou při vygenerování a ukládá se jako hash, proto si uložte kopii.
+        secret_none: Zatím nebyl vygenerován žádný tajný klíč.
+        ip_label: Povolená IP adresa (volitelné)
+        ip_hint: Pokud je nastavena, koncový bod přijímá připojení pouze z této IP adresy. Ponechte prázdné, chcete-li povolit libovolnou adresu.
+        generate_secret: Vygenerovat tajný klíč
+        regenerate_secret: Vygenerovat nový tajný klíč
+        regenerate_confirm_title: Vygenerovat nový tajný klíč?
+        regenerate_confirm_message: Tím se vytvoří nový tajný klíč integrace a stávající přestane platit. Tajný klíč budete muset aktualizovat v ISPmanageru.
+        secret_modal_title: Tajný klíč integrace vytvořen
+        secret_modal_description: Zkopírujte si tajný klíč nyní. Z bezpečnostních důvodů se již znovu nezobrazí.
+        secret_saved_confirmation: Zkopíroval jsem si tajný klíč integrace
+        copy_secret: Kopírovat tajný klíč
+        copied: Zkopírováno
+        saved: Nastavení integrace uloženo.
+        secret_generated: Nový tajný klíč integrace vygenerován.
+        invalid_ip: Zadejte platnou IP adresu.
+    delete_account:
+        title: 'Smazání účtu'
+        description: 'Trvale smazat váš účet a všechna související data'
+        warning: 'Tato akce je nevratná. Všechny vaše DNS zóny budou odstraněny a data vašeho účtu budou trvale deaktivována.'
+        button: 'Smazat můj účet'
+        confirm_title: 'Smazat váš účet?'
+        confirm_message: 'Tímto trvale smažete svůj účet a odstraníte všechny DNS zóny. Pro potvrzení zadejte svou e-mailovou adresu.'
+        admin_cannot_delete: 'Administrátorské účty nelze smazat tímto způsobem.'
+    ns_aliases:
+        title: 'Vlastní NS aliasy'
+        description: 'Namapujte vlastní hostnames nameserverů na servery Nimisto. Nové zóny budou ve svých NS záznamech používat vaše vlastní hostnames'
+        feature_required: 'Vlastní NS aliasy nejsou pro váš účet povoleny.'
+        feature_required_hint: 'O přístup požádejte správce.'
+        no_servers: 'Žádné NS servery nejsou dostupné.'
+        no_servers_hint: 'NS servery se zde zobrazí, jakmile bude váš účet nakonfigurován'
+        alias_placeholder: 'např. ns1.vasedomena.cz'
+        soa_email_title: "Kontaktní e-mail SOA"
+        soa_email_label: "Kontaktní e-mail"
+        soa_email_help: "Kontaktní adresa zveřejněná v SOA záznamu vašich zón. Zadejte vlastní pro úplný white-label – jinak se použije výchozí kontakt. Změna se promítne do vašich stávajících zón."
+        soa_email_placeholder: "např. hostmaster@vasedomena.com"
+        soa_email_invalid: "Zadejte platnou e-mailovou adresu."
+        saved: 'NS aliasy byly úspěšně uloženy.'
+        instructions_title: 'Pokyny k nastavení'
+        instructions: 'U svého registrátora domény vytvořte CNAME záznamy směřující každý alias na odpovídající server Nimisto.'
+        instructions_detail: 'U svého registrátora přidejte následující CNAME záznamy:'
+        existing_zones_note: 'Ve výchozím nastavení se změny aliasů projeví pouze u nových zón. Chcete-li aktualizovat stávající zóny, použijte „Použít na stávající zóny".'
+        reapply: Použít na stávající zóny
+        reapply_confirm_title: Použít aliasy na stávající zóny?
+        reapply_confirm_message: 'NS záznamy všech vašich stávajících zón budou znovu sestaveny s vašimi vlastními názvy hostitelů (celkem %count%). Změna se projeví během několika minut.'
+        reapply_queued: 'Aktualizace zařazena pro vaše stávající zóny (celkem %count%). Změna se projeví během několika minut.'
+        reapply_none: Žádné stávající zóny k aktualizaci.
+    activity:
+        title: 'Protokol aktivity'
+        empty: 'Zatím nebyla zaznamenána žádná aktivita.'
+        empty_hint: 'Vaše aktivita v účtu se zde zobrazí po zahájení práce s panelem.'
+        my_activity: 'Moje aktivita'
+        all_users: 'Všichni uživatelé'
+    api_logs:
+        title: 'Protokol API požadavků'
+        empty: 'Zatím nebyly zaznamenány žádné API požadavky.'
+        empty_hint: 'Protokoly API požadavků se zde zobrazí po zahájení používání API'
+        all_methods: 'Všechny metody'
+        method: Metoda
+        col_method: Metoda
+        col_endpoint: 'Koncový bod'
+        col_status: Stav
+        col_duration: 'Doba trvání'
+        request_body: 'Tělo požadavku'
+        details_title: "Podrobnosti požadavku"
+        my_requests: 'Moje požadavky'
+        all_users: 'Všichni uživatelé'
+    change_password: 'Změnit heslo'
+    change_password_description: 'Použijte silné heslo s alespoň 8 znaky.'
+    current_password: 'Aktuální heslo'
+    new_password: 'Nové heslo'
+    confirm_password: 'Potvrzení nového hesla'
+    current_password_required: 'Aktuální heslo je povinné.'
+    current_password_wrong: 'Aktuální heslo je nesprávné.'
+    password_changed: 'Heslo bylo úspěšně změněno.'
+    confirm_password_change_title: 'Změna hesla'
+    confirm_password_change_message: 'Po změně hesla budete odhlášeni. Pro pokračování se přihlaste novým heslem.'
+two_factor:
+    title: 'Dvoufaktorové ověření'
+    description: 'Přidejte další úroveň zabezpečení svého účtu pomocí jednorázových hesel (TOTP).'
+    status: Stav
+    status_enabled: Zapnuto
+    status_disabled: Vypnuto
+    about: 'O funkci'
+    manage: Správa
+    enable: 'Zapnout dvoufaktorové ověření'
+    disable: Vypnout
+    disable_full: 'Vypnout dvoufaktorové ověření'
+    confirm_disable_title: 'Vypnout dvoufaktorové ověření'
+    confirm_disable: 'Opravdu chcete vypnout dvoufaktorové ověření? Váš účet bude méně zabezpečený.'
+    disabled: 'Dvoufaktorové ověření bylo vypnuto.'
+    not_enabled_description: 'Dvoufaktorové ověření není zapnuto. Zapněte ho pro další úroveň zabezpečení účtu.'
+    recovery_codes: 'Záložní kódy'
+    recovery_codes_info: '%count% nepoužitých kódů. Použijte je k přihlášení, pokud ztratíte přístup k autentizační aplikaci.'
+    regenerate_codes: 'Vygenerovat nové'
+    confirm_regenerate: "Staré záložní kódy přestanou okamžitě platit. Pro vytvoření nových zadejte své heslo."
+    setup_title: 'Nastavení dvoufaktorového ověření'
+    setup_description: 'Postupujte podle těchto kroků pro zapnutí dvoufaktorového ověření.'
+    setup_expired: 'Relace nastavení vypršela. Zkuste to prosím znovu.'
+    step1_scan: 'Krok 1: Naskenujte QR kód'
+    scan_description: 'Naskenujte tento QR kód autentizační aplikací (Google Authenticator, Authy apod.).'
+    qr_code_alt: 'QR kód dvoufaktorového ověření'
+    step2_manual: 'Krok 2: Nebo zadejte kód ručně'
+    manual_description: 'Pokud nemůžete naskenovat QR kód, zadejte tento tajný klíč do autentizační aplikace:'
+    copy: Kopírovat
+    copied: Zkopírováno!
+    step3_verify: 'Krok 3: Ověřte'
+    verify_description: 'Pro dokončení nastavení zadejte 6místný kód z autentizační aplikace.'
+    verification_code: 'Ověřovací kód'
+    verify_and_enable: 'Ověřit a zapnout'
+    invalid_code: 'Neplatný ověřovací kód. Zkuste to prosím znovu.'
+    too_many_attempts: 'Příliš mnoho pokusů. Zkuste to prosím později.'
+    recovery_codes_title: 'Záložní kódy'
+    recovery_codes_description: 'Uložte si tyto záložní kódy na bezpečném místě. Každý kód lze použít pouze jednou.'
+    recovery_codes_warning: 'Tyto kódy již nebudou znovu zobrazeny. Pokud ztratíte přístup k autentizační aplikaci a nebudete mít tyto kódy, nebudete se moci přihlásit do účtu.'
+    copy_codes: 'Kopírovat všechny kódy'
+    codes_copied: Zkopírováno!
+    done: Hotovo
+    verify_title: 'Dvoufaktorové ověření'
+    verify_prompt: 'Zadejte 6místný kód z autentizační aplikace.'
+    recovery_prompt: 'Zadejte jeden ze svých záložních kódů.'
+    recovery_code: 'Záložní kód'
+    verify: Ověřit
+    use_recovery_code: 'Použít záložní kód'
+    use_authenticator: 'Použít autentizační aplikaci'
+notification:
+    date: Datum
+    account:
+        reactivated_title: 'Účet obnoven'
+        reactivated_message: 'Váš účet byl obnoven. Všechny vaše zóny a služby jsou opět dostupné.'
+    title: Oznámení
+    empty: 'Žádná oznámení'
+    empty_hint: 'Zde se budou zobrazovat důležitá oznámení o vašem účtu.'
+    mark_read: 'Označit jako přečtené'
+    mark_all_read: 'Označit vše jako přečtené'
+    all_read: 'Všechna oznámení byla označena jako přečtená.'
+    security:
+        password_changed_title: 'Heslo změněno'
+        password_changed_message: 'Vaše heslo bylo změněno a všechny ostatní relace byly odhlášeny. Klíče API zůstávají aktivní – pokud jste tuto změnu neprovedli, zkontrolujte je.'
+        two_factor_enabled_title: 'Dvoufaktorové ověření zapnuto'
+        two_factor_enabled_message: 'Dvoufaktorové ověření bylo zapnuto pro váš účet.'
+        two_factor_disabled_title: 'Dvoufaktorové ověření vypnuto'
+        two_factor_disabled_message: 'Dvoufaktorové ověření bylo vypnuto pro váš účet.'
+        recovery_code_used_title: 'Použit záložní kód'
+        recovery_code_used_message: 'Pro přihlášení k vašemu účtu byl použit záložní kód. Zkontrolujte své záložní kódy.'
+        api_key_created_title: 'API klíč vytvořen'
+        api_key_created_message: 'Byl vytvořen nový API klíč „%name%".'
+        api_key_revoked_title: 'API klíč odvolán'
+        api_key_revoked_message: 'API klíč „%name%" byl odvolán.'
+    dns:
+        zone_sync_failed_title: 'Synchronizace zóny selhala'
+        zone_sync_failed_message: 'Synchronizace zóny „%domain%" selhala: %error%'
+        dnssec_enabled_title: 'DNSSEC zapnut'
+        dnssec_enabled_message: 'DNSSEC byl zapnut pro zónu „%domain%".'
+        dnssec_disabled_title: 'DNSSEC vypnut'
+        dnssec_disabled_message: 'DNSSEC byl vypnut pro zónu „%domain%".'
+security:
+    lockout:
+        notification_title: 'Podezřelá přihlašovací aktivita'
+        notification_message: 'Bylo zjištěno více neúspěšných pokusů o přihlášení z IP adresy %ip%. Váš účet byl dočasně uzamčen na 15 minut.'
+health:
+    zone_warnings: 'Varování stavu zón'
+    filter_all: Vše
+    severity_critical: Kritický
+    severity_high: Vysoký
+    severity_medium: Střední
+    severity_low: Nízký
+    col_domain: Doména
+    col_type: 'Typ problému'
+    col_severity: Závažnost
+    col_details: Podrobnosti
+    col_detected: Zjištěno
+    resolve: Vyřešit
+    resolve_confirm_title: "Označit problém jako vyřešený?"
+    resolve_confirm: "Problém bude označen jako vyřešený a odebrán ze seznamu. Pokud přetrvává, znovu se objeví po další automatické kontrole DNS."
+    problem_resolved: 'Problém byl označen jako vyřešený.'
+    problem_not_found: 'Problém nenalezen.'
+    no_problems: 'Nebyly nalezeny žádné nevyřešené problémy.'
+    technical_details: "Technické údaje"
+    problem_type:
+        zone_missing: "Zóna chybí v PowerDNS"
+        zone_error: "Chyba zóny"
+        soa_missing: "Chybí záznam SOA"
+        soa_low_refresh: "SOA refresh příliš nízký"
+        soa_low_expire: "SOA expire příliš nízký"
+        ns_missing: "Chybí záznamy NS"
+        ns_insufficient: "Příliš málo záznamů NS"
+        ns_unreachable: "NS server nedostupný"
+        dnssec_no_keys: "Chybí klíče DNSSEC"
+        dnssec_no_ksk: "Chybí DNSSEC KSK"
+        dnssec_no_zsk: "Chybí DNSSEC ZSK"
+        dnssec_check_error: "Chyba kontroly DNSSEC"
+        slave_no_transfer: "Sekundární zóna se nepřenáší"
+validator:
+    string:
+        too_long: 'Hodnota je příliš dlouhá.'
+    slug:
+        too_long: 'Slug je příliš dlouhý.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: Akce
+    all_actions: 'Všechny akce'
+    date_range: Období
+    date_all_time: 'Celé období'
+    date_today: Dnes
+    date_last_7: 'Posledních 7 dní'
+    date_last_30: 'Posledních 30 dní'
+    date_custom: 'Vlastní období'
+    date_from: Od
+    date_to: Do
+    apply_filters: Použít
+    search_placeholder: 'Hledat podle uživatele...'
+    col_date: Datum
+    col_user: Uživatel
+    col_action: Akce
+    col_entity: Objekt
+    col_ip: 'IP adresa'
+    col_details: Podrobnosti
+impersonation:
+    viewing_as: Impersonace
+    return: 'Zpět do administrace'

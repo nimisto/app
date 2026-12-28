@@ -1,0 +1,102 @@
+<form method="post" action="{{ path('admin_settings_update', { section: 'accounts' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_settings') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Registration #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_registration'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_registration_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:gap-4 sm:py-4">
+                    <div aria-hidden="true" class="text-sm/6 font-medium text-gray-900">{{ 'admin.settings.section_registration_options'|trans }}</div>
+                    <div class="mt-4 sm:col-span-2 sm:mt-0">
+                        <div class="max-w-lg space-y-6">
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="registration_enabled" type="checkbox" name="registration_enabled" value="1"
+                                               {% if settings['registration.enabled'] == '1' %}checked{% endif %}
+                                               aria-describedby="registration-enabled-description"
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-sm/6">
+                                    <label for="registration_enabled" class="font-medium text-gray-900">{{ 'admin.settings.registration_enabled'|trans }}</label>
+                                    <p id="registration-enabled-description" class="text-gray-500">{{ 'admin.settings.registration_enabled_desc'|trans }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="registration_email_verification" type="checkbox" name="registration_email_verification" value="1"
+                                               {% if settings['registration.email_verification'] == '1' %}checked{% endif %}
+                                               aria-describedby="email-verification-description"
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-sm/6">
+                                    <label for="registration_email_verification" class="font-medium text-gray-900">{{ 'admin.settings.email_verification'|trans }}</label>
+                                    <p id="email-verification-description" class="text-gray-500">{{ 'admin.settings.email_verification_desc'|trans }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="security_breached_password_check" type="checkbox" name="security_breached_password_check" value="1"
+                                               {% if settings['security.breached_password_check'] == '1' %}checked{% endif %}
+                                               aria-describedby="breached-password-check-description"
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-sm/6">
+                                    <label for="security_breached_password_check" class="font-medium text-gray-900">{{ 'admin.settings.breached_password_check'|trans }}</label>
+                                    <p id="breached-password-check-description" class="text-gray-500">{{ 'admin.settings.breached_password_check_desc'|trans }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        {# Zone Lifecycle #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_zone_lifecycle'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_zone_lifecycle_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="zone_delete_dns_after_days" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.zone_delete_dns_after_days'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="number" name="zone_delete_dns_after_days" id="zone_delete_dns_after_days" min="1" max="365" required value="{{ settings['zone.delete_dns_after_days'] }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-xs sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="zone_delete_data_after_days" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.zone_delete_data_after_days'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="number" name="zone_delete_data_after_days" id="zone_delete_data_after_days" min="0" max="365" required value="{{ settings['zone.delete_data_after_days'] }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-xs sm:text-sm/6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'admin/settings/_save_button.html.twig' %}
+</form>

@@ -1,0 +1,320 @@
+#!/bin/bash
+# Fake `docker` for tests/shell/update.sh: answers the calls update.sh makes,
+# from state kept in $FAKE_STATE, and appends every call to
+# $FAKE_STATE/calls.log. Like Compose it reads the working directory: the
+# services and the release marker ("# release: X") from compose.yml, the
+# app version from NIMISTO_VERSION in .env, which a container keeps from its creation.
+#
+# Containers are modelled one file each in $FAKE_STATE/c/ with the parts of
+# Docker's behaviour the script depends on: `up -d` keeps an existing
+# container unless --force-recreate is given, --remove-orphans removes
+# containers of services the compose file no longer has, `down` removes them
+# all, and every new container gets a new id. `logs` and `inspect` answer per
+# container, so an older container's marker or RestartCount stays its own.
+# One-off containers (`docker compose run`; the harness writes them as
+# c/0oneoff-*) are listed by `ps` like the real ones and survive `down`, `up`
+# and --remove-orphans.
+#
+# Scenario switches (unset = everything works):
+#   FAKE_DUMP_FAILS=1           mysqldump writes part of a dump, then fails
+#   FAKE_DUMP_SLOW=N            mysqldump pauses N seconds halfway
+#   FAKE_EDIT_ON_BUILD_FOR=X    `compose build` for release X first does what can
+#                               happen after the snapshot: a renewed TLS cert and
+#                               an operator edit to .env
+#   FAKE_BUILD_FAILS_FOR=X      `compose build` fails for release X
+#   FAKE_UP_FAILS_FOR=X         `compose up -d` fails for release X
+#   FAKE_DOWN_FAILS_FROM=N      the N-th and every later `compose down` fails
+#   FAKE_COMPOSE_NO_WAIT=1      Compose predates `up --wait`
+#   FAKE_PHP_RESTARTS_FOR=V     php of app version V fails its entrypoint:
+#                               RestartCount 1 from its 2nd inspect on
+#   FAKE_PHP_HANGS_FOR=V        php of app version V logs two lines, then nothing
+#   FAKE_PHP_SLOW_FOR=V         php of app version V is silent in its migrations,
+#                               as the real entrypoint is; with
+#                               FAKE_PHP_SLOW_READY_AFTER=N it warms the cache and
+#                               becomes ready on the N-th log read, else never
+#   FAKE_NGINX_RESTARTS_FOR=V   nginx of app version V is in a restart loop
+#   FAKE_IMPORT_SLOW=N          the database import takes N seconds
+#   FAKE_APP_UNREADABLE_FOR=V   in php of app version V the workers cannot read the application
+
+set -u
+S="${FAKE_STATE:?FAKE_STATE is not set}"
+mkdir -p "$S/c" "$S/n"
+echo "docker $*" >> "$S/calls.log"
+
+compose_release() { sed -n 's/^# release: //p' compose.yml 2>/dev/null | head -1; }
+compose_services() { sed -n 's/^  \([a-z][a-z0-9_-]*\):.*$/\1/p' compose.yml 2>/dev/null; }
+field() { sed -n "s/^$2=//p" "$S/c/$1" 2>/dev/null; }
+is_oneoff() { [ "$(field "$1" oneoff)" = "True" ]; }
+count() { local f="$S/n/$1"; echo $(( $(cat "$f" 2>/dev/null || echo 0) + 1 )) > "$f"; cat "$f"; }
+svc_of_id() {
+    local f
+    for f in "$S"/c/*; do
+        [ -e "$f" ] || continue
+        [ "$(sed -n 's/^id=//p' "$f")" = "$1" ] && { basename "$f"; return 0; }
+    done
+    return 1
+}
+
+create_container() {
+    local svc="$1" version seq mode=ok
+    version=$(sed -n 's/^NIMISTO_VERSION=//p' .env 2>/dev/null)
+    seq=$(count seq)
+    case "$svc" in
+        php)
+            [ "$version" = "${FAKE_PHP_RESTARTS_FOR:-}" ] && mode=restarts
+            [ "$version" = "${FAKE_PHP_HANGS_FOR:-}" ] && mode=hangs
+            [ "$version" = "${FAKE_PHP_SLOW_FOR:-}" ] && mode=slow
+            ;;
+        nginx)
+            [ "$version" = "${FAKE_NGINX_RESTARTS_FOR:-}" ] && mode=restarts
+            ;;
+    esac
+    printf 'id=fake%s%064d\nservice=%s\noneoff=False\nversion=%s\nrelease=%s\nmode=%s\n' \
+        "$svc" "$seq" "$svc" "$version" "$(compose_release)" "$mode" > "$S/c/$svc"
+}
+
+cmd="${1:-}"
+shift || true
+
+case "$cmd" in
+    compose)
+        sub="${1:-}"
+        shift || true
+        case "$sub" in
+            build|pull)
+                if [ "$(compose_release)" = "${FAKE_EDIT_ON_BUILD_FOR:-}" ]; then
+                    echo "renewed after the snapshot" >> certs/x.pem
+                    echo "OPERATOR_EDIT=after-snapshot" >> .env
+                fi
+                if [ "$(compose_release)" = "${FAKE_BUILD_FAILS_FOR:-}" ]; then
+                    echo "fake: failed to solve: process did not complete successfully" >&2
+                    exit 1
+                fi
+                ;;
+            down)
+                n=$(count downs)
+                if [ -n "${FAKE_DOWN_FAILS_FROM:-}" ] && [ "$n" -ge "$FAKE_DOWN_FAILS_FROM" ]; then
+                    echo "fake: Error response from daemon: cannot stop container: permission denied" >&2
+                    exit 1
+                fi
+                for f in "$S"/c/*; do
+                    [ -e "$f" ] || continue
+                    is_oneoff "$(basename "$f")" || rm -f "$f"
+                done
+                ;;
+            up)
+                force=""; orphans=""; wait_flag=""; svc=""
+                for a in "$@"; do
+                    case "$a" in
+                        --help)
+                            echo "Usage:  docker compose up [OPTIONS] [SERVICE...]"
+                            [ -n "${FAKE_COMPOSE_NO_WAIT:-}" ] || \
+                                echo "      --wait    Wait for services to be running|healthy."
+                            exit 0
+                            ;;
+                        --force-recreate) force=1 ;;
+                        --remove-orphans) orphans=1 ;;
+                        --wait) wait_flag=1 ;;
+                        -*) ;;
+                        *) svc="$a" ;;
+                    esac
+                done
+                if [ -n "$wait_flag" ] && [ -n "${FAKE_COMPOSE_NO_WAIT:-}" ]; then
+                    echo "unknown flag: --wait" >&2
+                    exit 1
+                fi
+                if [ -n "$svc" ]; then
+                    [ -e "$S/c/$svc" ] || create_container "$svc"
+                    exit 0
+                fi
+                if [ "$(compose_release)" = "${FAKE_UP_FAILS_FOR:-}" ]; then
+                    echo "fake: Error response from daemon: driver failed" >&2
+                    exit 1
+                fi
+                services=$(compose_services)
+                for s in $services; do
+                    if [ -e "$S/c/$s" ] && [ -z "$force" ]; then
+                        continue    # Compose: an existing container is "up to date"
+                    fi
+                    create_container "$s"
+                done
+                if [ -n "$orphans" ]; then
+                    for f in "$S"/c/*; do
+                        [ -e "$f" ] || continue
+                        is_oneoff "$(basename "$f")" && continue
+                        echo "$services" | grep -qx "$(basename "$f")" || rm -f "$f"
+                    done
+                fi
+                ;;
+            ps)
+                svc=""
+                for a in "$@"; do
+                    case "$a" in -*) ;; *) svc="$a" ;; esac
+                done
+                for f in "$S"/c/*; do
+                    [ -e "$f" ] || continue
+                    if [ -z "$svc" ] || [ "$(sed -n 's/^service=//p' "$f")" = "$svc" ]; then
+                        sed -n 's/^id=//p' "$f"
+                    fi
+                done
+                ;;
+            logs)
+                ;;
+            *)
+                echo "fake-docker: unexpected compose call: $sub $*" >&2
+                exit 3
+                ;;
+        esac
+        ;;
+    inspect)
+        fmt="${2:-}"
+        [ "${1:-}" = "-f" ] || { echo "fake-docker: unexpected inspect: $*" >&2; exit 3; }
+        shift 2
+        rc=0
+        for id in "$@"; do
+            key=$(svc_of_id "$id") || { echo "Error: No such object: $id" >&2; rc=1; continue; }
+            mode=$(field "$key" mode)
+            svc=$(field "$key" service)
+            case "$fmt" in
+                '{{.Id}} {{index .Config.Labels "com.docker.compose.oneoff"}} {{.State.Running}} {{.RestartCount}} {{.Name}}')
+                    if is_oneoff "$key"; then
+                        echo "$id True $(field "$key" running) 0 /nimisto-$svc-run-$key"
+                        continue
+                    fi
+                    n=$(count "inspect-$id")
+                    if [ "$svc" = php ] && [ "$mode" = restarts ] && [ "$n" -ge 2 ]; then
+                        echo "$id False true 1 /nimisto_php"
+                    elif [ "$svc" = nginx ] && [ "$mode" = restarts ]; then
+                        echo "$id False false 4 /nimisto_nginx"
+                    else
+                        echo "$id False true 0 /nimisto_$svc"
+                    fi
+                    ;;
+                '{{.State.Health.Status}}')
+                    echo "healthy"
+                    ;;
+                *)
+                    echo "fake-docker: unexpected inspect format: $fmt" >&2
+                    exit 3
+                    ;;
+            esac
+        done
+        exit "$rc"
+        ;;
+    logs)
+        tail_flag=""
+        id=""
+        for a in "$@"; do
+            case "$a" in --tail) tail_flag=1 ;; -*) ;; *) id="$a" ;; esac
+        done
+        key=$(svc_of_id "$id") || { echo "Error: No such container: $id" >&2; exit 1; }
+        mode=$(field "$key" mode)
+        svc=$(field "$key" service)
+        case "$svc:$mode" in
+            php:ok)
+                echo "[entrypoint] Waiting for MySQL..."
+                echo "[entrypoint] Running database migrations..."
+                echo "[entrypoint] Starting supervisor..."
+                ;;
+            php:restarts)
+                echo "[entrypoint] Running database migrations..."
+                echo "FAKE-MIGRATION-ERROR SQLSTATE[42S01]: Base table or view already exists"
+                ;;
+            php:hangs)
+                echo "[entrypoint] Waiting for MySQL..."
+                echo "[entrypoint] MySQL not ready, attempt 1/30..."
+                ;;
+            php:slow)
+                # Like the real entrypoint: nothing at all while migrating.
+                if [ -n "$tail_flag" ]; then
+                    k=$(cat "$S/n/logs-$id" 2>/dev/null || echo 0)
+                else
+                    k=$(count "logs-$id")
+                fi
+                echo "[entrypoint] Waiting for MySQL..."
+                echo "[entrypoint] MySQL is ready"
+                echo "[entrypoint] Running database migrations..."
+                if [ -n "${FAKE_PHP_SLOW_READY_AFTER:-}" ] && [ "$k" -ge "$FAKE_PHP_SLOW_READY_AFTER" ]; then
+                    echo "[entrypoint] Warming up cache..."
+                    echo "[entrypoint] Starting supervisor..."
+                fi
+                ;;
+            php:oneoff)
+                echo "[entrypoint] Starting supervisor..."
+                ;;
+            nginx:restarts)
+                echo "nginx: [emerg] unknown directive \"bogus\" in /etc/nginx/conf.d/default.conf:1"
+                ;;
+            *)
+                echo "$svc ready"
+                ;;
+        esac
+        ;;
+    exec)
+        # docker exec [-i] [-e VAR[=VALUE]]... CONTAINER COMMAND...
+        # `-e VAR` without a value takes VAR from this environment, as docker does.
+        pwd_value=""
+        while [ $# -gt 0 ]; do
+            case "$1" in
+                -i) shift ;;
+                -u) shift 2 ;;
+                -e)
+                    case "${2:-}" in
+                        MYSQL_PWD=*) pwd_value="${2#MYSQL_PWD=}" ;;
+                        MYSQL_PWD) pwd_value="${MYSQL_PWD:-}" ;;
+                    esac
+                    shift 2
+                    ;;
+                -*) echo "fake-docker: unexpected exec option: $1" >&2; exit 3 ;;
+                *) break ;;
+            esac
+        done
+        # update.sh's app_readable: `docker exec -u www-data <php container id> sh -c ...`.
+        if key=$(svc_of_id "${1:-}") && [ "$(field "$key" service)" = php ] && [ "${2:-}" = sh ]; then
+            [ "$(field "$key" version)" != "${FAKE_APP_UNREADABLE_FOR:-}" ] || exit 1
+            exit 0
+        fi
+        [ "${1:-}" = nimisto_mysql ] || { echo "fake-docker: unexpected container: ${1:-}" >&2; exit 3; }
+        shift
+        tool="${1:-}"
+        shift || true
+        case "$tool" in
+            mysqldump)
+                echo "$pwd_value" >> "$S/mysql.pwd"
+                echo "-- MySQL dump (fake), all databases"
+                if [ -n "${FAKE_DUMP_FAILS:-}" ]; then
+                    echo "fake: mysqldump: Got error: 2013: Lost connection" >&2
+                    exit 2
+                fi
+                [ -z "${FAKE_DUMP_SLOW:-}" ] || sleep "$FAKE_DUMP_SLOW"
+                echo "-- fake all-databases dump"
+                echo "-- Dump completed on 2026-09-29  0:00:00"
+                ;;
+            mysql)
+                echo "$pwd_value" >> "$S/mysql.pwd"
+                sql=""
+                prev=""
+                for a in "$@"; do
+                    [ "$prev" = "-e" ] && sql="$a"
+                    prev="$a"
+                done
+                if [ -n "$sql" ]; then
+                    echo "$sql" >> "$S/mysql-e.sql"
+                else
+                    echo "$*" > "$S/restore.args"
+                    [ -z "${FAKE_IMPORT_SLOW:-}" ] || sleep "$FAKE_IMPORT_SLOW"
+                    cat > "$S/restore.sql"
+                fi
+                ;;
+            *)
+                echo "fake-docker: unexpected exec: $tool $*" >&2
+                exit 3
+                ;;
+        esac
+        ;;
+    *)
+        echo "fake-docker: unexpected call: $cmd $*" >&2
+        exit 3
+        ;;
+esac
+exit 0

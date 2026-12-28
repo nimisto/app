@@ -1,0 +1,49 @@
+# Czech translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Zadejte prosím platný doménový název (např. example.com).'
+    hostname:
+        invalid: 'Zadejte prosím platný název hostitele.'
+        too_long: 'Název hostitele nesmí přesáhnout 253 znaků.'
+    ttl:
+        invalid: 'TTL musí být v rozmezí 0 až 2147483647.'
+        out_of_range: 'TTL musí být v rozmezí 60 sekund až 7 dní.'
+    caa_tag:
+        invalid: 'CAA tag musí být issue, issuewild nebo iodef.'
+    record:
+        invalid: 'DNS záznam je neplatný.'
+    email:
+        domain_not_found: 'Doména e-mailu neexistuje nebo nemůže přijímat poštu.'
+        already_exists: 'Tento e-mail je již zaregistrován.'
+    password:
+        too_short: 'Heslo musí mít alespoň 8 znaků.'
+        too_weak: 'Heslo musí obsahovat alespoň jedno písmeno a jednu číslici.'
+        min_length: 'Heslo musí mít alespoň 10 znaků.'
+        needs_lowercase: 'Heslo musí obsahovat alespoň jedno malé písmeno.'
+        needs_uppercase: 'Heslo musí obsahovat alespoň jedno velké písmeno.'
+        needs_digit: 'Heslo musí obsahovat alespoň jednu číslici.'
+        needs_special: 'Heslo musí obsahovat alespoň jeden speciální znak.'
+        too_common: 'Toto heslo je příliš běžné. Zvolte prosím jedinečnější heslo.'
+    ip_address:
+        invalid: 'Zadejte prosím platnou IP adresu.'
+        invalid_v4: 'Zadejte prosím platnou IPv4 adresu.'
+        invalid_v6: 'Zadejte prosím platnou IPv6 adresu.'
+    slug:
+        invalid: 'Slug může obsahovat pouze malá písmena, číslice a pomlčky.'
+        too_long: 'Slug nesmí přesáhnout %max% znaků.'
+    port:
+        invalid: 'Port musí být v rozmezí 1 až 65535.'
+    numeric:
+        required: 'Toto pole je povinné.'
+        must_be_positive: 'Hodnota musí být nula nebo kladné číslo.'
+        must_be_greater_than_zero: 'Hodnota musí být větší než nula.'
+        out_of_range: 'Hodnota je mimo povolený rozsah.'
+        invalid: 'Zadejte prosím platné číslo.'
+    string:
+        required: 'Toto pole je povinné.'
+        too_long: 'Hodnota nesmí přesáhnout %max% znaků.'
+        contains_html: 'HTML značky nejsou povoleny.'
+    fqdn:
+        invalid: 'Zadejte prosím platný plně kvalifikovaný doménový název.'
+        too_long: 'Doménový název nesmí přesáhnout 253 znaků.'

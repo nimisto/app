@@ -1,0 +1,17 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ 'email.welcome.subject'|trans({}, 'emails', locale) }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ 'email.welcome.heading'|trans({}, 'emails', locale) }}</h1>
+    <p class="email-text">{{ 'email.welcome.greeting'|trans({'%name%': name}, 'emails', locale) }}</p>
+    <p class="email-text">{{ 'email.welcome.body'|trans({}, 'emails', locale) }}</p>
+
+    <div class="email-button-wrapper">
+        <a href="{{ dashboard_url }}" class="email-button">{{ 'email.welcome.button'|trans({}, 'emails', locale) }}</a>
+    </div>
+
+    <p class="email-text-small">{{ 'email.welcome.footer'|trans({}, 'emails', locale) }}</p>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.welcome.reason'|trans({'%email%': recipient_email}, 'emails', locale) }}{% endblock %}

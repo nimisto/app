@@ -1,0 +1,84 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'notification.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'notification.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'notification.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+    {% if notifications is not empty %}
+        <form method="post" action="{{ path('notification_read_all') }}" class="inline">
+            <input type="hidden" name="_token" value="{{ csrf_token('notification_read_all') }}">
+            {% from 'components/button.html.twig' import button %}
+            {{ button('notification.mark_all_read'|trans, 'secondary', 'default', { type: 'submit' }) }}
+        </form>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+{% if notifications is empty and page <= 1 %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'bell',
+        message: 'notification.empty'|trans,
+        hint: 'notification.empty_hint'|trans,
+        centered: true,
+    } %}
+{% else %}
+<div class="space-y-4">
+    <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead>
+            <tr>
+                <th scope="col" class="whitespace-nowrap w-6 py-2.5 pl-3 pr-1"></th>
+                <th scope="col" class="whitespace-nowrap py-2.5 pl-2 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'notification.title'|trans }}</th>
+                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-right text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'notification.date'|trans }}</th>
+                <th scope="col" class="whitespace-nowrap w-10 py-2.5 pl-3 pr-3"></th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for notification in notifications %}
+            {% set is_unread = notification.read_at is null %}
+            <tr class="{{ is_unread ? 'bg-nimisto-50/30' : '' }} hover:bg-gray-50/50">
+                <td class="py-3 pl-3 pr-1">
+                    {% if is_unread %}
+                        <span class="block size-2 rounded-full bg-nimisto-500"></span>
+                    {% endif %}
+                </td>
+                <td class="py-3 pl-2 pr-3 text-sm">
+                    <div class="{{ is_unread ? 'font-medium text-gray-900' : 'text-gray-600' }}">{{ notification.title }}</div>
+                    <div class="mt-0.5 text-xs {{ is_unread ? 'text-gray-500' : 'text-gray-400' }}">{{ notification.message }}</div>
+                </td>
+                <td class="whitespace-nowrap px-3 py-3 text-right text-xs text-gray-400">
+                    {{ notification.created_at|user_time(null, app.user.timezone) }}
+                </td>
+                <td class="py-3 pl-3 pr-3 text-right">
+                    {% if is_unread %}
+                        <form method="post" action="{{ path('notification_read', { publicId: public_id('notification', notification.id) }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('notification_read_' ~ public_id('notification', notification.id)) }}">
+                            <button type="submit" title="{{ 'notification.mark_read'|trans }}" class="rounded p-1 text-gray-300 hover:text-nimisto-600 hover:bg-gray-100">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                            </button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    {% include 'components/pagination.html.twig' with {
+        current_page: page,
+        total_pages: total_pages,
+        total_records: total_records,
+        route: 'notification_list',
+    } %}
+</div>
+{% endif %}
+{% endblock %}

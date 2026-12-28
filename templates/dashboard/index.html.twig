@@ -1,0 +1,237 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'dashboard.title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'dashboard.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'dashboard.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    {# Action items banner – only shown if there are items needing attention #}
+    {% if action_items.suspended_users > 0 %}
+    <div class="rounded-lg bg-amber-50 px-6 py-4">
+        <div class="flex items-start gap-3">
+            <svg class="mt-0.5 size-5 shrink-0 text-amber-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-amber-800">{{ 'dashboard.admin.attention_needed'|trans }}</p>
+                <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                    {% if action_items.suspended_users > 0 %}
+                        <a href="{{ path('admin_user_list', {status: 'suspended'}) }}" class="text-sm text-amber-700 underline decoration-amber-300 hover:text-amber-900">
+                            {{ 'dashboard.admin.suspended_users'|trans({'%count%': action_items.suspended_users}) }}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Four numbers: the totals and what this month added #}
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {{ _self.kpi('dashboard.admin.active_users'|trans, totals.active_users, 'dashboard.admin.of_total'|trans({'%total%': totals.total_users}), 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z') }}
+        {{ _self.kpi_month('dashboard.admin.new_users'|trans, totals.new_users_this_month, totals.new_users_last_month, 'M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z') }}
+        {{ _self.kpi('dashboard.admin.active_zones'|trans, totals.active_zones, 'dashboard.admin.of_total'|trans({'%total%': totals.total_zones}), 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418') }}
+        {{ _self.kpi_month('dashboard.admin.new_zones'|trans, totals.new_zones_this_month, totals.new_zones_last_month, 'M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z') }}
+    </div>
+
+    {# Charts data #}
+    <script nonce="{{ csp_nonce() }}">window.__userGrowthData={{ user_growth|raw }};</script>
+
+    {# User growth takes two thirds, the latest accounts the rest; both cards are equally tall #}
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+
+        <div class="flex flex-col rounded-lg bg-white shadow-sm ring-1 ring-gray-950/5 xl:col-span-2">
+            <div class="border-b border-gray-100 px-6 py-4">
+                <h2 class="text-sm font-semibold text-gray-900">{{ 'dashboard.admin.user_growth_chart'|trans }}</h2>
+            </div>
+            <div class="flex flex-1 flex-col px-6 py-4" x-data="barChart(window.__userGrowthData, 'count')" x-init="render()">
+                <div class="flex h-56 grow items-stretch gap-2" x-ref="chart"></div>
+            </div>
+        </div>
+
+        {# Recent signups #}
+        <div class="rounded-lg bg-white shadow-sm ring-1 ring-gray-950/5">
+            <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+                <h2 class="text-sm font-semibold text-gray-900">{{ 'dashboard.admin.recent_signups'|trans }}</h2>
+                <a href="{{ path('admin_user_list') }}" class="text-xs text-gray-400 hover:text-gray-600">{{ 'common.view_all'|trans }}</a>
+            </div>
+            <div class="pb-2">
+                {% if recent_signups is empty %}
+                    <p class="px-6 py-8 text-center text-sm text-gray-400">{{ 'common.no_results'|trans }}</p>
+                {% else %}
+                    <ul>
+                        {% for user in recent_signups %}
+                        <li class="px-6">
+                            <div class="py-3 {{ not loop.last ? 'border-b border-gray-100' : '' }}">
+                                <div class="flex items-center justify-between">
+                                    <div class="min-w-0">
+                                        {# null when the stored uuid cannot be routed: show the name, never lose the page #}
+                                        {% set edit_url = admin_user_url(user.uuid) %}
+                                        {% if edit_url %}
+                                            <a href="{{ edit_url }}" class="block text-sm font-medium text-gray-900 hover:text-nimisto-600">{{ user.name }}</a>
+                                        {% else %}
+                                            <span class="block text-sm font-medium text-gray-900">{{ user.name }}</span>
+                                        {% endif %}
+                                        <p class="truncate text-xs text-gray-400">{{ user.email }}</p>
+                                    </div>
+                                    <div class="ml-3 shrink-0 text-right">
+                                        <p class="text-xs text-gray-400">{{ user.created_at|user_date(app.user.timezone) }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    {% if is_granted('ROLE_ADMIN') %}
+    {# System & infrastructure – operator-only #}
+    <div>
+        <div class="mb-4">
+            <h2 class="text-base font-semibold text-gray-900">{{ 'admin.dashboard.system.title'|trans }}</h2>
+            <p class="mt-0.5 text-sm text-gray-500">{{ 'admin.dashboard.system.subtitle'|trans }}</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+            {# Deployment #}
+            <div class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
+                <h3 class="text-sm font-semibold text-gray-900">{{ 'admin.dashboard.system.deployment'|trans }}</h3>
+                <dl class="mt-3 divide-y divide-gray-100">
+                    <div class="flex justify-between py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.dashboard.system.version'|trans }}</dt>
+                        <dd class="font-mono font-medium text-gray-900">{{ system.version ? 'v' ~ system.version : '–' }}</dd>
+                    </div>
+                    <div class="flex items-center justify-between py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.dashboard.system.environment'|trans }}</dt>
+                        <dd>
+                            {% if system.environment == 'prod' %}
+                                <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">{{ 'admin.dashboard.system.env_production'|trans }}</span>
+                            {% else %}
+                                <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">{{ 'admin.dashboard.system.env_development'|trans }}</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.dashboard.system.domain'|trans }}</dt>
+                        <dd class="truncate font-mono font-medium text-gray-900">{{ system.domain ?: '–' }}</dd>
+                    </div>
+                    <div class="flex justify-between py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.dashboard.system.locales'|trans }}</dt>
+                        <dd class="font-medium text-gray-900">{{ 'admin.dashboard.system.locales_count'|trans({'%count%': system.locales}) }}</dd>
+                    </div>
+                </dl>
+            </div>
+
+            {# Network binding #}
+            {% set nb = system.network %}
+            <div class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
+                <h3 class="text-sm font-semibold text-gray-900">{{ 'admin.settings.section_network'|trans }}</h3>
+                <dl class="mt-3 divide-y divide-gray-100">
+                    <div class="flex justify-between gap-4 py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.settings.network_dns'|trans }}</dt>
+                        <dd class="text-right">
+                            {% if nb.dns.all_interfaces %}
+                                <span class="text-gray-900">{{ 'admin.settings.network_all_interfaces'|trans }}</span><span class="font-mono text-gray-400"> :53</span>
+                            {% else %}
+                                {% for addr in nb.dns.addresses %}
+                                    <div class="font-mono font-medium text-gray-900">{{ addr }}<span class="text-gray-400">:53</span></div>
+                                {% endfor %}
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.settings.network_panel'|trans }}</dt>
+                        <dd class="text-right">
+                            {% if nb.panel.all_interfaces %}
+                                <span class="text-gray-900">{{ 'admin.settings.network_all_interfaces'|trans }}</span><span class="font-mono text-gray-400"> :80, :443</span>
+                            {% else %}
+                                {% for addr in nb.panel.addresses %}
+                                    <div class="font-mono font-medium text-gray-900">{{ addr }}<span class="text-gray-400">:80, :443</span></div>
+                                {% endfor %}
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 py-2 text-sm">
+                        <dt class="text-gray-500">{{ 'admin.settings.network_status'|trans }}</dt>
+                        <dd>
+                            {% if nb.separated %}
+                                <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">{{ 'admin.dashboard.system.net_separated'|trans }}</span>
+                            {% else %}
+                                <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">{{ 'admin.dashboard.system.net_shared'|trans }}</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+                <p class="mt-3 text-xs text-gray-400">{{ 'admin.settings.network_hint'|trans }}</p>
+            </div>
+
+            {# Health #}
+            <div class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-950/5 lg:col-span-2 xl:col-span-1">
+                <h3 class="text-sm font-semibold text-gray-900">{{ 'admin.dashboard.system.health'|trans }}</h3>
+                {% set sys_health_rows = [
+                    { key: 'ns', label: 'nav.admin_ns_servers'|trans },
+                    { key: 'dns', label: 'nav.admin_problems'|trans },
+                ] %}
+                <dl class="mt-3 divide-y divide-gray-100">
+                    {% for row in sys_health_rows %}
+                        {% set item = health_overview[row.key] %}
+                        <div class="flex items-center justify-between py-2 text-sm">
+                            <dt class="flex items-center gap-2 text-gray-500">
+                                <span class="size-2 shrink-0 rounded-full {{ item.problems > 0 ? 'bg-red-500' : 'bg-green-500' }}"></span>
+                                {{ row.label }}
+                            </dt>
+                            <dd>
+                                <a href="{{ path(item.route) }}" class="font-medium hover:underline {{ item.problems > 0 ? 'text-red-600' : 'text-green-600' }}">
+                                    {% if item.problems > 0 %}
+                                        {{ 'admin.dashboard.system.health_problems'|trans({'%count%': item.problems}) }}
+                                    {% else %}
+                                        {{ 'admin.dashboard.system.health_ok'|trans }}
+                                    {% endif %}
+                                </a>
+                            </dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            </div>
+
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% macro kpi(label, value, note, icon, note_class = 'text-gray-400') %}
+    <div class="rounded-lg bg-white shadow-sm ring-1 ring-gray-950/5 p-6">
+        <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-medium text-gray-500">{{ label }}</p>
+            <div class="shrink-0 rounded-md bg-nimisto-50 p-1.5">
+                <svg class="size-4 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ icon }}" /></svg>
+            </div>
+        </div>
+        <p class="mt-2 text-2xl font-semibold text-gray-900">{{ value }}</p>
+        <p class="mt-1 text-xs {{ note_class }}">{{ note }}</p>
+    </div>
+{% endmacro %}
+
+{# The number of this month against the last one: a percentage when there is something to compare with #}
+{% macro kpi_month(label, current, previous, icon) %}
+    {% if previous > 0 %}
+        {% set change = ((current - previous) / previous * 100)|round %}
+        {{ _self.kpi(label, current, (change >= 0 ? '+' : '') ~ change ~ '% ' ~ 'dashboard.admin.vs_last_month'|trans, icon, change >= 0 ? 'text-green-600' : 'text-red-600') }}
+    {% else %}
+        {{ _self.kpi(label, current, 'dashboard.admin.vs_last_month'|trans ~ ': ' ~ previous, icon) }}
+    {% endif %}
+{% endmacro %}

@@ -1,0 +1,317 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.api_keys.title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'settings.api_keys.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'nav.api_keys'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+{% if keys is not empty and has_api_access|default(false) %}
+    {% from 'components/button.html.twig' import button %}
+    {{ button('settings.api_keys.create'|trans, 'primary', 'default', { command: 'show-modal', commandfor: 'create-api-key-dialog' }) }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% set created_key = app.session.get('_created_api_key') %}
+{% if created_key %}
+    {% do app.session.remove('_created_api_key') %}
+{% endif %}
+
+<div class="space-y-4"
+     x-data="{ showKeyModal: {{ created_key ? 'true' : 'false' }}, createdKey: '{{ created_key|default('')|e('js') }}', acknowledged: false, copied: false }">
+
+    {# Keys the account already holds stay listed even without the feature:
+       they are the user's own credentials and revoking one is always allowed
+       (only creation is gated). Hiding the table would leave the account unable
+       to see or revoke a key that starts working again once the feature
+       returns. The notice replaces the create action, not the list. #}
+    {% if keys is not empty and not has_api_access|default(false) %}
+        <div class="rounded-md bg-yellow-50 p-4">
+            <div class="flex items-start gap-3">
+                <svg class="size-5 shrink-0 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+                <p class="text-sm text-yellow-700">{{ 'settings.api_keys.feature_required'|trans }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if keys is empty and not has_api_access|default(false) %}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'key',
+            message: 'settings.api_keys.empty'|trans,
+            hint: 'settings.api_keys.feature_required'|trans,
+            centered: true,
+        } %}
+    {% elseif keys is empty %}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'key',
+            message: 'settings.api_keys.empty'|trans,
+            hint: 'settings.api_keys.empty_hint'|trans,
+            action_label: 'settings.api_keys.create'|trans,
+            action_command: 'show-modal',
+            action_commandfor: 'create-api-key-dialog',
+            centered: true,
+        } %}
+    {% else %}
+        <div class="mt-2 flow-root">
+            <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+                <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.name'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.key_prefix'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.permissions'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.last_used'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.created'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_keys.expires'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                    <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            {% for key in keys %}
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm">
+                                    <div class="font-medium text-gray-900">{{ key.name }}</div>
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    <span class="font-mono">{{ key.key_prefix }}...</span>
+                                </td>
+                                <td class="px-3 py-3 text-sm">
+                                    <div class="flex flex-wrap gap-1">
+                                        {% for perm in key.permissions|default([]) %}
+                                            <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">{{ perm }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    {{ key.last_used_at ? key.last_used_at|user_date(app.user.timezone) : ('settings.api_keys.never_used'|trans) }}
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    {{ key.created_at|user_date(app.user.timezone) }}
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    {{ key.expires_at ? key.expires_at|user_date('UTC') : ('settings.api_keys.no_expiration_set'|trans) }}
+                                </td>
+                                <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                    <button type="button"
+                                            @click="$dispatch('open-modal', 'revoke-key-{{ public_id('api_key', key.id) }}')"
+                                            class="text-red-600 hover:text-red-900">
+                                        {{ 'settings.api_keys.revoke'|trans }}
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {% for key in keys %}
+            {% include 'components/confirm_dialog.html.twig' with {
+                id: 'revoke-key-' ~ public_id('api_key', key.id),
+                title: 'settings.api_keys.confirm_revoke_title'|trans,
+                message: 'settings.api_keys.confirm_revoke'|trans({ '%name%': key.name }),
+                action_url: path('api_key_revoke', { publicId: public_id('api_key', key.id) }),
+                action_label: 'settings.api_keys.revoke'|trans,
+                csrf_token_id: 'revoke-key-' ~ public_id('api_key', key.id),
+            } %}
+        {% endfor %}
+    {% endif %}
+
+    {# Key reveal modal #}
+    <div x-show="showKeyModal"
+         x-cloak
+         class="fixed inset-0 z-50"
+         style="display: none;">
+        <div x-show="showKeyModal"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-gray-500/75"
+             @click="if (acknowledged) { showKeyModal = false }"></div>
+        <div class="fixed inset-0 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div x-show="showKeyModal"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     class="relative w-full max-w-lg rounded-lg bg-white shadow-xl">
+            <div class="p-6">
+                <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-green-100">
+                    <svg class="size-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-3 text-center sm:mt-5">
+                    <h3 class="text-base font-semibold text-gray-900">{{ 'settings.api_keys.key_created'|trans }}</h3>
+                    <p class="mt-2 text-sm text-gray-500">{{ 'settings.api_keys.key_created_description'|trans }}</p>
+                </div>
+                <div class="mt-5">
+                    <div class="flex items-center gap-2">
+                        <code class="flex-1 rounded-md bg-gray-50 px-3 py-2 text-xs font-mono break-all select-all ring-1 ring-gray-200"
+                              x-text="createdKey"></code>
+                        <button type="button"
+                                @click="navigator.clipboard.writeText(createdKey); copied = true; setTimeout(() => copied = false, 2000)"
+                                :title="copied ? '{{ 'settings.api_keys.copied'|trans|e('js') }}' : '{{ 'settings.api_keys.copy_key'|trans|e('js') }}'"
+                                :aria-label="copied ? '{{ 'settings.api_keys.copied'|trans|e('js') }}' : '{{ 'settings.api_keys.copy_key'|trans|e('js') }}'"
+                                class="inline-flex shrink-0 items-center justify-center rounded-md bg-white p-2 text-gray-700 shadow-sm ring-1 ring-gray-300 hover:bg-gray-50">
+                            <svg x-show="!copied" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+                            </svg>
+                            <svg x-show="copied" x-cloak class="size-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mt-4 flex gap-3">
+                        <div class="flex h-6 shrink-0 items-center">
+                            <div class="group grid size-4 grid-cols-1">
+                                <input id="key_saved_confirmation" type="checkbox" x-model="acknowledged"
+                                       aria-describedby="key-saved-description"
+                                       class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-green-600 checked:bg-green-600 indeterminate:border-green-600 indeterminate:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                                <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25">
+                                    <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                    <path d="M3 7H11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-indeterminate:opacity-100" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-sm/6">
+                            <label for="key_saved_confirmation" class="text-gray-600 cursor-pointer">{{ 'settings.api_keys.key_saved_confirmation'|trans }}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-center">
+                    <button type="button"
+                            @click="if (acknowledged) { showKeyModal = false }"
+                            :class="acknowledged ? 'bg-green-600 text-white shadow-xs hover:bg-green-500' : 'bg-gray-100 text-gray-400 cursor-not-allowed'"
+                            class="inline-flex justify-center rounded-md px-4 py-2 text-sm font-semibold">
+                        {{ 'common.confirm'|trans }}
+                    </button>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if has_api_access|default(false) %}
+{# Create API Key Modal #}
+<dialog id="create-api-key-dialog" aria-labelledby="create-api-key-title" class="modal">
+    <div tabindex="0" class="flex min-h-full items-end justify-center p-4 text-center focus:outline-none sm:items-center sm:p-0">
+        <div data-modal-panel class="relative w-full max-w-2xl rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl sm:my-8 sm:p-6">
+            <form method="post" action="{{ path('api_key_create') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('api_key_create') }}">
+
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 id="create-api-key-title" class="text-base font-semibold text-gray-900">{{ 'settings.api_keys.create'|trans }}</h3>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'settings.api_keys.create_description'|trans }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 sm:mt-6 space-y-5">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">{{ 'settings.api_keys.name'|trans }}<span class="text-red-500 ml-0.5">*</span></label>
+                            <div class="mt-2">
+                                <input type="text" id="name" name="name" required maxlength="255"
+                                       value="{{ form_name|default('') }}"
+                                       placeholder="{{ 'settings.api_keys.name_placeholder'|trans }}"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+                            </div>
+                            {% if errors.name is defined %}
+                                <p class="mt-1 text-sm text-red-600">{{ errors.name|trans }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <label for="expires_at" class="block text-sm font-medium text-gray-700">{{ 'settings.api_keys.expiration'|trans }}</label>
+                            <div class="mt-2">
+                                <input type="hidden" name="expires_at" value="{{ form_expires_at|default('') }}">
+                                <input type="text" id="expires_at" value="{{ form_expires_at|default('') ? form_expires_at|format_date : '' }}"
+                                       class="datepicker block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+                            </div>
+                            {% if errors.expires_at is defined %}
+                                <p class="mt-2 text-sm text-red-600">{{ errors.expires_at|trans }}</p>
+                            {% endif %}
+                            <p class="mt-1 text-xs text-gray-500">{{ 'settings.api_keys.no_expiration'|trans }}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">
+                            {{ 'settings.api_keys.permissions'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                        </label>
+                        <p class="text-xs text-gray-500 mb-3">{{ 'settings.api_keys.permissions_description'|trans }}</p>
+                        <fieldset>
+                            <legend class="sr-only">{{ 'settings.api_keys.permissions'|trans }}</legend>
+                            <div class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+                                {% for perm in permissions %}
+                                    <div class="flex gap-3">
+                                        <div class="flex h-6 shrink-0 items-center">
+                                            <div class="group grid size-4 grid-cols-1">
+                                                <input id="perm_{{ perm|replace({'.': '_', ':': '_'}) }}" type="checkbox" name="permissions[]" value="{{ perm }}"
+                                                       aria-describedby="perm-{{ perm|replace({'.': '_', ':': '_'}) }}-description"
+                                                       {% if perm in (form_permissions|default([])) %}checked{% endif %}
+                                                       class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 indeterminate:border-nimisto-600 indeterminate:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto">
+                                                <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-gray-950/25">
+                                                    <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                                    <path d="M3 7H11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-indeterminate:opacity-100" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm/6">
+                                            <label for="perm_{{ perm|replace({'.': '_', ':': '_'}) }}" class="block font-medium text-gray-900 cursor-pointer">{{ ('settings.api_keys.perm.' ~ perm|replace({'.': '_', ':': '_'}))|trans }}</label>
+                                            <span id="perm-{{ perm|replace({'.': '_', ':': '_'}) }}-description" class="block text-xs text-gray-500">{{ ('settings.api_keys.perm.' ~ perm|replace({'.': '_', ':': '_'}) ~ '_description')|trans }}</span>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                        {% if errors.permissions is defined %}
+                            <p class="mt-2 text-sm text-red-600">{{ errors.permissions|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mt-5 sm:mt-6 flex justify-center gap-3">
+                    <button type="button" command="close" commandfor="create-api-key-dialog"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <button type="submit"
+                            class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                        {{ 'settings.api_keys.create'|trans }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</dialog>
+{% endif %}
+{% endblock %}

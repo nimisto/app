@@ -1,0 +1,203 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'dnssec.title'|trans }} – {{ zone.domain_name }}{% endblock %}
+{% block page_title %}{{ 'dnssec.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: zone.domain_name, url: path('zone_show', { publicId: public_id('zone', zone.id) }) },
+            { label: 'dnssec.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-10 sm:space-y-10">
+    {# Status section #}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'dnssec.status'|trans }}</h2>
+        <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'dnssec.status_description'|trans }}</p>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+            {# Current status #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.current_status'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    {% if dnssec.enabled %}
+                        <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">{{ 'dnssec.enabled'|trans }}</span>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'dnssec.enabled_description'|trans }}</p>
+                    {% else %}
+                        <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">{{ 'dnssec.disabled'|trans }}</span>
+                        <p class="mt-2 text-sm text-gray-500">{{ 'dnssec.disabled_description'|trans }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% if rollover.ksk == 'awaiting_ds' %}
+    {# KSK rotation waits for the registrar #}
+    <div class="rounded-md bg-yellow-50 p-4">
+        <h3 class="text-sm font-medium text-yellow-800">{{ 'dnssec.rollover.title'|trans }}</h3>
+        <p class="mt-2 text-sm text-yellow-700">{{ 'dnssec.rollover.description'|trans }}</p>
+        <form method="post" class="mt-4" action="{{ path('dnssec_ksk_complete', { publicId: public_id('zone', zone.id) }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+            <input type="hidden" name="_token" value="{{ csrf_token('dnssec_rotate_' ~ public_id('zone', zone.id)) }}">
+            {% from 'components/button.html.twig' import submit_button %}
+            {{ submit_button('dnssec.rollover.confirm'|trans, 'primary', 'default') }}
+        </form>
+    </div>
+    {% endif %}
+
+    {# DS records – one section per registrar DS record (read-only) #}
+    {% for ds in registrar.ds %}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900 flex items-center gap-x-2">{{ 'dnssec.ds_record_label'|trans }} {{ loop.index }}{% if ds.digest_type == 2 %}<span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">{{ 'dnssec.recommended'|trans }}</span>{% endif %}</h2>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.ds_key_tag'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ ds.key_tag }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.algorithm'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ ds.algorithm }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.ds_digest_type'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ ds.digest_type }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.ds_digest'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ ds.digest }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.full_record'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ ds.raw }}</code>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {# DNSKEY (KSK) – the public key some registrars require instead of the DS record #}
+    {% if registrar.dnskey %}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'dnssec.dnskey'|trans }}</h2>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.dnskey_flags'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ registrar.dnskey.flags }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.dnskey_protocol'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ registrar.dnskey.protocol }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.algorithm'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ registrar.dnskey.algorithm }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.dnskey_public_key'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ registrar.dnskey.public_key }}</code>
+                </div>
+            </div>
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'dnssec.full_record'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <code class="font-mono text-sm text-gray-900 break-all select-all">{{ registrar.dnskey.raw }}</code>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Key rotation section #}
+    {% if dnssec.enabled %}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'dnssec.key_rotation'|trans }}</h2>
+        <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'dnssec.key_rotation_description'|trans }}</p>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+            {# KSK Rotation #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                    {{ 'dnssec.ksk'|trans }}
+                    <p class="mt-1 font-normal text-gray-500">{{ 'dnssec.ksk_description'|trans }}</p>
+                </div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    {% if rollover.ksk == 'none' %}
+                    <form method="post" action="{{ path('dnssec_rotate', { publicId: public_id('zone', zone.id), keyType: 'ksk' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+                        <input type="hidden" name="_token" value="{{ csrf_token('dnssec_rotate_' ~ public_id('zone', zone.id)) }}">
+                        {% from 'components/button.html.twig' import submit_button %}
+                        {{ submit_button('dnssec.rotate_ksk'|trans, 'secondary', 'default') }}
+                    </form>
+                    {% else %}
+                    <p class="text-sm text-gray-500 sm:pt-1.5">{{ (rollover.ksk == 'awaiting_ds' ? 'dnssec.rollover.awaiting' : 'dnssec.rollover.retiring')|trans }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# ZSK Rotation #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                    {{ 'dnssec.zsk'|trans }}
+                    <p class="mt-1 font-normal text-gray-500">{{ 'dnssec.zsk_description'|trans }}</p>
+                </div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    {% if rollover.zsk == 'none' %}
+                    <form method="post" action="{{ path('dnssec_rotate', { publicId: public_id('zone', zone.id), keyType: 'zsk' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+                        <input type="hidden" name="_token" value="{{ csrf_token('dnssec_rotate_' ~ public_id('zone', zone.id)) }}">
+                        {% from 'components/button.html.twig' import submit_button %}
+                        {{ submit_button('dnssec.rotate_zsk'|trans, 'secondary', 'default') }}
+                    </form>
+                    {% else %}
+                    <p class="text-sm text-gray-500 sm:pt-1.5">{{ 'dnssec.rollover.retiring'|trans }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{# Enable/Disable action – placed below all sections, like the settings pages #}
+<div class="mt-6 flex items-center justify-end gap-x-6">
+    {% from 'components/button.html.twig' import submit_button %}
+    {% if dnssec.enabled %}
+        <form method="post" action="{{ path('dnssec_disable', { publicId: public_id('zone', zone.id) }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+            <input type="hidden" name="_token" value="{{ csrf_token('dnssec_disable_' ~ public_id('zone', zone.id)) }}">
+            {{ submit_button('dnssec.disable_action'|trans, 'destructive', 'default') }}
+        </form>
+    {% elseif can_enable %}
+        <form method="post" action="{{ path('dnssec_enable', { publicId: public_id('zone', zone.id) }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+            <input type="hidden" name="_token" value="{{ csrf_token('dnssec_enable_' ~ public_id('zone', zone.id)) }}">
+            {{ submit_button('dnssec.enable_action'|trans, 'primary', 'default') }}
+        </form>
+    {% else %}
+        <p class="text-sm text-gray-500">{{ 'dnssec.error.feature_required'|trans }}</p>
+    {% endif %}
+</div>
+{% endblock %}

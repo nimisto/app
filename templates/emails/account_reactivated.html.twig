@@ -1,0 +1,15 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ 'email.account_reactivated.subject'|trans({}, 'emails', locale) }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ 'email.account_reactivated.heading'|trans({}, 'emails', locale) }}</h1>
+    <p class="email-text">{{ 'email.account_reactivated.greeting'|trans({'%name%': name}, 'emails', locale) }}</p>
+    <p class="email-text">{{ 'email.account_reactivated.body'|trans({}, 'emails', locale) }}</p>
+
+    <div class="email-button-wrapper">
+        <a href="{{ login_url }}" class="email-button">{{ 'email.account_reactivated.action'|trans({}, 'emails', locale) }}</a>
+    </div>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.account_reactivated.reason'|trans({'%email%': recipient_email}, 'emails', locale) }}{% endblock %}

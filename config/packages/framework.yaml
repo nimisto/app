@@ -1,0 +1,25 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    csrf_protection: true
+    assets:
+        # Every asset() URL carries its file's content hash (`?v=<8 hex>`), so a
+        # changed file gets a new URL on its own; nginx serves /assets `immutable`
+        # for 30 days. See docs/architecture/03-development-guide.md "Asset URLs and caching".
+        version_strategy: App\Asset\FileVersionStrategy
+
+    session:
+        handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+        gc_maxlifetime: 86400
+
+when@test:
+    framework:
+        test: true
+        validation:
+            # Skip the Have I Been Pwned network call during tests.
+            not_compromised_password:
+                enabled: false
+        session:
+            storage_factory_id: session.storage.factory.mock_file

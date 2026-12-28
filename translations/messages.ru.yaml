@@ -1,0 +1,1334 @@
+# Russian translations – UI labels, headings, buttons, flash messages, navigatio
+
+nav:
+    dashboard: Панель управления
+    dns: DNS
+    zones: DNS зоны
+    settings: Настройки
+    account: Аккаунт
+    profile: Профиль
+    api_keys: API-ключи
+    webhooks: Вебхуки
+    api_logs: API логи
+    monitoring: Мониторинг
+    ns_aliases: NS алиасы
+    security: Безопасность
+    integrations: Интеграции
+    notifications: Уведомления
+    admin: Администрирование
+    admin_users_access: Пользователи
+    admin_dns: DNS
+    admin_system: Система
+    admin_users: Пользователи
+    admin_ns_groups: NS группы
+    admin_ns_servers: NS серверы
+    admin_blacklist: Чёрный список DNS
+    admin_problems: "Проблемы DNS"
+    admin_audit_log: Журнал аудита
+    admin_api_logs: API логи
+    admin_analytics: Аналитика
+    admin_settings: Системные настройки
+    admin_user_groups: Группы пользователей
+    activity: Активность
+
+common:
+    save: Сохранить
+    saving: Сохранение...
+    validation_failed: Не удалось сохранить. Исправьте отмеченные поля и попробуйте снова.
+    save_and_close: Сохранить и закрыть
+    cancel: Отмена
+    close: Закрыть
+    delete: Удалить
+    deleting: Удаление...
+    edit: Редактировать
+    create: Создать
+    creating: Создание...
+    resolving: Решение...
+    loading: Загрузка...
+    confirm: Вы уверены?
+    actions: Действия
+    search: Поиск...
+    view_all: Все
+    no_results: Ничего не найдено.
+    try_different_filters: Попробуйте изменить параметры поиска или фильтров.
+    clear_all_filters: Сбросить все фильтры
+    per_page: на странице
+    showing_results: "Показано %from%–%to% из %total%"
+    previous: Назад
+    next: Далее
+    pagination: Навигация по страницам
+    type_to_confirm: 'Введите "%text%" для подтверждения:'
+    name: Имя
+    notes: Заметки
+    view: Просмотр
+    dismiss: Закрыть
+    toast_success: Успешно
+    toast_error: Ошибка
+    toast_warning: Внимание
+    toast_info: Информация
+    all_statuses: Все статусы
+    all_types: Все типы
+    all_roles: Все роли
+    all_user_groups: Все группы
+    none: Нет
+    sort: Сортировка
+    sort_newest: Сначала новые
+    sort_oldest: Сначала старые
+    sort_name_asc: Имя А–Я
+    sort_name_desc: Имя Я–А
+    sort_pattern_asc: Шаблон А–Я
+    sort_pattern_desc: Шаблон Я–А
+    clear_all: Сбросить
+    remove: Удалить
+    back_to_dashboard: На главную
+    status: Статус
+    open_menu: Открыть меню
+    filter: Фильтр
+    clear: Сбросить
+    copy: Копировать
+    copied: Скопировано!
+    csrf_error: Недействительный токен безопасности. Попробуйте ещё раз.
+    rate_limit_exceeded: Слишком много запросов. Попробуйте позже.
+
+search:
+    placeholder: 'Поиск зон, страниц...'
+    type_zone: Зона
+    type_page: Страница
+    hint_navigate: навигация
+    hint_open: открыть
+
+auth:
+    account_suspended: Ваш аккаунт приостановлен. Обратитесь в поддержку.
+    account_deleted: Этот аккаунт удалён.
+    login: Войти
+    register: Создать аккаунт
+    logout: Выйти
+    forgot_password: Забыли пароль?
+    email: Эл. почта
+    email_placeholder: you@example.com
+    password: Пароль
+    password_confirm: Подтверждение пароля
+    password_toggle: Показать или скрыть пароль
+    new_password: Новый пароль
+    name: Полное имя
+    remember_me: Запомнить меня
+    login_title: Вход в аккаунт
+    login_subtitle: Введите данные для входа в аккаунт
+    register_title: Создание аккаунта
+    register_subtitle: Заполните данные для регистрации
+    forgot_title: Забыли пароль?
+    forgot_subtitle: Введите email и мы отправим ссылку для сброса пароля
+    reset_title: Сброс пароля
+    reset_subtitle: Введите новый пароль
+    reset_password: Сбросить пароль
+    send_reset_link: Отправить ссылку
+    tagline: Управление DNS – просто и удобно
+    description: Управляйте DNS-зонами с помощью мощной и удобной панели управления. Создано для разработчиков и команд
+    back_to_login: Вернуться к входу
+    no_account: Нет аккаунта?
+    have_account: Уже есть аккаунт?
+    registration_success: Аккаунт успешно создан. Теперь вы можете войти.
+    registration_verify_email: Аккаунт создан. Проверьте вашу почту для подтверждения email.
+    email_verified: Ваш email подтверждён. Теперь вы можете войти.
+    verification_token_invalid: Ссылка для подтверждения недействительна или истекла.
+    reset_link_sent: Если аккаунт с таким email существует, мы отправили ссылку для сброса пароля.
+    password_reset_success: Пароль успешно сброшен. Теперь вы можете войти.
+    reset_token_invalid: Ссылка для сброса пароля недействительна или истекла.
+    invalid_csrf: Недействительный токен безопасности. Попробуйте ещё раз.
+    email_required: Email обязателен.
+    email_invalid: Введите корректный email.
+    email_already_exists: Аккаунт с таким email уже существует.
+    name_required: Имя обязательно.
+    password_required: Пароль обязателен.
+    password_min_length: Пароль должен быть не менее 10 символов.
+    passwords_do_not_match: Пароли не совпадают.
+    account_cancelled: Ваш аккаунт отменён.
+    register_success_title: Аккаунт создан
+    register_success_message: Ваш аккаунт успешно создан. Теперь вы можете войти.
+    register_success_verify_message: Ваш аккаунт создан. Пожалуйста, проверьте почту и перейдите по ссылке для подтверждения email-адреса.
+    didnt_receive_email: Не получили письмо?
+    resend_link: Отправить повторно
+    resend_verification_title: Повторная отправка письма
+    resend_verification_subtitle: Введите ваш email-адрес, и мы отправим новую ссылку для подтверждения.
+    resend_verification_button: Отправить письмо
+    resend_verification_sent: Если аккаунт с таким email существует и требует подтверждения, мы отправили новую ссылку.
+    resend_verification_sent_success: Письмо подтверждения отправлено.
+    resend_rate_limit: Подождите минуту перед повторной отправкой письма.
+    registration_disabled_title: Регистрация закрыта
+    registration_disabled_message: Регистрация новых аккаунтов временно отключена. Для получения доступа обратитесь к администратору.
+    resend_available_in: 'Повторная отправка через '
+    seconds_short: с
+    sending: Отправка...
+    verification_required_title: Подтвердите ваш email
+    verification_required_message: 'Для доступа к аккаунту, пожалуйста, подтвердите ваш email-адрес, перейдя по ссылке, которую мы отправили на:'
+    check_spam_folder: Проверьте папку «Спам», если не видите письмо.
+
+status:
+    active: Активен
+    inactive: Неактивен
+    suspended: Приостановлен
+    pending: Ожидание
+    expired: Истёк
+    failed: Ошибка
+    completed: Завершён
+    pending_delete: Ожидает удаления
+    processing: В обработке
+
+error:
+    back_home: На главную
+    generic_title: Ошибка
+    generic_message: Что-то пошло не так. Попробуйте позже.
+    quota_exceeded: 'Вы достигли лимита: %limit% %resource%. Чтобы увеличить его, обратитесь к администратору.'
+    403_title: Доступ запрещён
+    403_message: У вас нет прав для доступа к этой странице.
+    404_title: Страница не найдена
+    404_message: Запрашиваемая страница не существует или была перемещена.
+    429_title: Слишком много запросов
+    429_message: Вы отправили слишком много запросов. Подождите немного и попробуйте снова.
+    500_title: Ошибка сервера
+    500_message: Произошла внутренняя ошибка. Наша команда уже уведомлена.
+    503_title: Сервис недоступен
+    503_message: Сервис временно недоступен. Попробуйте позже.
+    maintenance_title: Техническое обслуживание
+    maintenance_message: Мы проводим плановое техническое обслуживание для улучшения сервиса. Пожалуйста, загляните позже.
+    try_again: Попробовать снова
+    unexpected_with_ref: 'Что-то пошло не так. Код ошибки: %ref%. Обратитесь в поддержку, если ошибка повторяется.'
+    unauthorized: 'Войдите в систему, чтобы продолжить.'
+    dns_server_unavailable: 'DNS-сервер временно недоступен. Попробуйте ещё раз через минуту.'
+    network: 'Ошибка сети. Проверьте подключение и попробуйте ещё раз.'
+
+dashboard:
+    title: Панель управления
+    welcome: 'С возвращением, %name%'
+    welcome_message: "Вот что происходит с вашими DNS-зонами."
+    total_zones: Всего зон
+    total_records: Всего записей
+    queries_this_month: Запросов за месяц
+    admin:
+        attention_needed: Требуют внимания
+        suspended_users: 'Заблокировано: %count%'
+        active_users: Активные пользователи
+        new_users: Новые пользователи за месяц
+        active_zones: Активные зоны
+        new_zones: Новые зоны за месяц
+        vs_last_month: к прошлому месяцу
+        of_total: 'из %total% всего'
+        user_growth_chart: Рост пользователей
+        recent_signups: Последние регистрации
+        no_chart_data: Пока недостаточно данных для отображения графика.
+
+zone:
+    title: DNS зоны
+    add: Добавить зону
+    create_title: Добавить зону
+    created: 'Зона "%name%" успешно создана.'
+    deleted: Зона удалена.
+    not_found: Зона не найдена.
+    confirm_delete: 'Вы уверены, что хотите удалить зону "%name%"? Это действие нельзя отменить.'
+    confirm_delete_title: Удаление зоны
+    empty: DNS зон пока нет
+    empty_hint: Начните с добавления вашей первой DNS зоны
+    empty_action: Добавьте первую зону
+    creation_unavailable: Создание зон временно недоступно. Пожалуйста, попробуйте позже.
+    creation_unavailable_hint: Создание зон временно недоступно. Пожалуйста, попробуйте позже
+    ns_group: NS группа
+    ns_group_change:
+        action: 'Сменить NS группу'
+        title: 'Смена NS группы'
+        description: 'Выберите группу серверов имён, которая будет обслуживать %name%.'
+        registrar_notice: 'После смены обновите серверы имён у регистратора. Прежние серверы имён продолжат отвечать ещё %days% дн.'
+        axfr_notice: 'Адреса источника передачи изменятся. Разрешите эти адреса в списке allow-transfer на вашем первичном DNS-сервере до подтверждения:'
+        acknowledge: 'Я разрешил новые адреса источника передачи на своём первичном DNS-сервере.'
+        success: 'NS группа изменена.'
+        queued: 'NS группа изменена. Серверы имён обновляются и синхронизируются в ближайшее время.'
+        failed: 'Не удалось сменить NS группу. Попробуйте ещё раз.'
+        invalid: 'Эту NS группу нельзя использовать для этой зоны.'
+    field:
+        domain: Домен
+        domain_placeholder: "напр.: example.com"
+        type: Тип
+        status: Статус
+        created: Создано
+        updated: Обновлено
+        user: Пользователь
+    form:
+        details: Данные зоны
+        details_description: Введите доменное имя и выберите NS группу для зоны
+        ns_group_hint: 'Серверы имён, которые будут обслуживать эту зону.'
+        ns_group_hint_slave: 'Ваш первичный DNS-сервер должен разрешать зонные передачи (AXFR) с адресов источника этой группы:'
+        ns_group_axfr_unknown: 'Для этой группы пока не задан адрес источника передачи. Обратитесь в поддержку перед созданием зоны.'
+        reverse_hint: 'Нужна обратная зона (PTR)? Создайте её по IP-адресу.'
+        reverse_link: Создать обратную зону
+    type_master: Первичная
+    type_master_description: Первичная зона, в которой вы управляете DNS-записями напрямую
+    type_slave: Вторичная
+    type_slave_description: Вторичная зона, синхронизирующая записи с первичного сервера
+    master_ip: IP первичного сервера
+    master_ip_placeholder: "напр.: 192.168.1.1"
+    read_only: Только чтение
+    read_only_hint: Записи управляются первичным сервером и не редактируются здесь.
+    slave_sync_pending: 'Идёт синхронизация с первичным сервером'
+    slave_sync_pending_hint: 'Записи появятся после первого трансфера зоны с первичного сервера. Обновите страницу через несколько секунд; запустить трансфер можно и вручную через меню «Действия».'
+    slave_no_transfer_title: "Зонная передача не получена"
+    slave_no_transfer_message: "В этой вторичной зоне пока нет записей. Если она остаётся пустой, ваш первичный DNS-сервер отклоняет зонную передачу (AXFR) в адрес Nimisto."
+    slave_no_transfer_action: "Добавьте эти адреса Nimisto в список allow-transfer на вашем первичном DNS-сервере:"
+    retransfer:
+        action: Ретрансфер
+        success: Ретрансфер зоны успешно инициирован.
+        failed: Не удалось инициировать ретрансфер зоны. Попробуйте ещё раз.
+    import:
+        title: Импорт зоны
+        source: Данные зоны
+        source_description: Загрузите файл зоны BIND или вставьте содержимое зоны ниже
+        file: Загрузить файл зоны
+        upload_file: Загрузить файл
+        or_drag: или перетащите
+        file_types: Файлы зон BIND (.zone, .txt, .bind)
+        paste: Вставить содержимое зоны
+        paste_placeholder: "$TTL 3600\n@ IN SOA ns1.example.ru. admin.example.ru. ..."
+        paste_hint: Можно вставить содержимое зоны в формате BIND вместо загрузки файла
+        options: Параметры импорта
+        options_description: При необходимости укажите доменное имя вместо определённого из файла зоны
+        domain_override: Переопределить доменное имя
+        domain_override_placeholder: "напр.: example.com (оставьте пустым для автоопределения)"
+        domain_override_hint: Оставьте пустым для автоопределения доменного имени из файла зоны
+        ns_group_hint: Выберите группу NS серверов для этой зоны
+        submit: Импортировать зону
+        success: 'Зона успешно импортирована с %count% запис(ью/ями).'
+        partial_errors: 'Не удалось импортировать %count% запис(ь/ей).'
+        file_too_large: Загруженный файл слишком большой. Максимальный размер – 2 МБ.
+        invalid_file_type: 'Недопустимый тип файла. Допустимые типы: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: Загрузите файл зоны или вставьте содержимое зоны.
+            domain_required: Не удалось определить доменное имя. Укажите доменное имя.
+    export:
+        title: Экспорт зоны
+        download: Экспорт
+        confirm_message: 'Скачать файл зоны %name%? Файл будет содержать все DNS записи в формате BIND.'
+        failed: Не удалось экспортировать зону. Попробуйте ещё раз.
+    error:
+        name_required: Доменное имя обязательно.
+        name_invalid: Введите корректное доменное имя.
+        already_exists: У вас уже есть зона с таким доменным именем.
+        domain_conflict: Этот домен пересекается с уже существующей зоной и не может быть добавлен. Если домен ваш, обратитесь в поддержку.
+        exists_on_server: 'Эта зона уже существует на DNS-сервере "%server%". Возможно, она управляется другим экземпляром панели.'
+        creation_failed: Не удалось создать зону. Попробуйте ещё раз.
+        deletion_failed: Не удалось удалить зону. Попробуйте ещё раз.
+        master_ip_invalid: Введите корректный IP-адрес первичного сервера.
+        ns_group_unavailable: 'Эта NS группа недоступна для вашей учётной записи.'
+        domain_blacklisted: Это доменное имя зарезервировано или заблокировано и не может быть добавлено.
+        zone_suspended: Эта зона приостановлена и не может быть изменена.
+        slave_zones_not_available: 'Вторичные зоны недоступны для вашей учётной записи.'
+    sync:
+        pending: Ожидает синхронизации
+        pending_short: Ожидание
+        syncing: Синхронизация с DNS серверами...
+        syncing_short: Синхр.
+        synced: Синхронизировано
+        failed: Ошибка синхронизации
+        failed_short: Ошибка
+    nameservers: NS-серверы
+    propagation:
+        check: Проверить
+        recheck: Проверить снова
+        checking: Проверка...
+        synced: Синхронизирован
+        missing: Отсутствует
+        error: Ошибка
+        pending: Ожидание
+        title: Распространение DNS
+        description: Проверьте, распространилась ли ваша DNS-зона на все серверы имён. Это позволяет убедиться, что все NS-серверы получили и обслуживают текущую версию данных вашей зоны
+        check_action: Проверить распространение
+        reason:
+            not_found: Зона не найдена на этом сервере
+            unauthorized: Ошибка авторизации API – проверьте API-ключ сервера
+            unreachable: Сервер недоступен – истёк таймаут или соединение отклонено
+            server_error: Ошибка сервера (HTTP %code%)
+            api_error: Ошибка API (HTTP %code%)
+    bulk:
+        selected: выбрано
+        delete: Удалить выбранные
+        none_selected: Не выбрано ни одной зоны для удаления.
+        deleted: 'Успешно удалено зон: %count%.'
+        confirm_title: Удаление выбранных зон
+        confirm_message: 'Вы уверены, что хотите удалить %count% выбранных зон? Это действие нельзя отменить.'
+    suspended_warning_title: Зона приостановлена
+    suspended_warning_message: Эта зона приостановлена. DNS-разрешение по-прежнему работает, но вы не можете изменять записи и настройки. Обратитесь в поддержку для восстановления полного доступа.
+    pending_delete_warning_title: Зона ожидает удаления
+    pending_delete_warning_message: Эта зона запланирована к удалению. DNS удалён с серверов. Обратитесь в поддержку для восстановления зоны.
+    suspended_cannot_edit: Эта зона приостановлена и не может быть изменена.
+    sync_pending_warning_title: 'Записи DNS обновляются'
+    sync_pending_warning_message: 'Ваши изменения поставлены в очередь на синхронизацию с DNS серверами. Показанные ниже записи отражают их текущее состояние и обновятся автоматически после завершения синхронизации.'
+    sync_failed_warning_title: Ошибка синхронизации
+    sync_failed_warning_message: Не удалось синхронизировать эту зону с DNS серверами. Система автоматически повторит попытку
+    clone:
+        title: Клонирование зоны
+        action: Клонировать
+        description: 'Создать копию зоны "%name%" со всеми записями под новым доменным именем.'
+        new_domain: Новое доменное имя
+        success: 'Зона успешно клонирована как "%name%".'
+        partial: 'Зона "%name%" создана, но DNS-записи не удалось скопировать. Добавьте записи вручную.'
+        invalid_domain: Введите корректное доменное имя.
+
+record:
+    title: Записи
+    add: Добавить запись
+    edit: Редактировать запись
+    create_title: Добавить запись
+    edit_title: Редактировать запись
+    created: Запись успешно создана.
+    updated: Запись успешно обновлена.
+    deleted: Запись удалена.
+    confirm_delete_title: Удаление записи
+    confirm_delete: 'Вы уверены, что хотите удалить запись %type% "%name%"?'
+    empty: DNS записей пока нет.
+    details: Данные записи
+    details_description: 'Настройте DNS запись для %zone%.'
+    filter:
+        all: Все
+        select_type: Выберите тип записи
+    field:
+        type: Тип
+        name: Имя
+        name_placeholder: '@ или поддомен'
+        content: Содержание
+        ttl: TTL
+        address: Адрес
+        address_placeholder: "напр.: 192.168.1.1"
+        hostname: Имя хоста
+        hostname_placeholder: "напр.: example.com."
+        priority: Приоритет
+        mail_server: Почтовый сервер
+        mail_server_placeholder: "напр.: mail.example.com."
+        value: Значение
+        txt_placeholder: "напр.: v=spf1 include:example.com ~all"
+        weight: Вес
+        port: Порт
+        target: Цель
+        flags: Флаги
+        caa_tag: Тег
+        caa_value: Значение
+        caa_value_placeholder: "напр.: letsencrypt.org"
+        keytag: Метка ключа
+        algorithm: Алгоритм
+        digest_type: Тип дайджеста
+        digest: Дайджест
+        tlsa_usage: Использование
+        tlsa_selector: Селектор
+        tlsa_matching_type: Тип сопоставления
+        certificate: Данные сертификата
+    ttl_preset:
+        5m: 5м
+        1h: 1ч
+        1d: 1д
+    error:
+        name_required: Имя записи обязательно.
+        ttl_invalid: TTL должен быть от 0 до 2147483647.
+        type_invalid: Недопустимый тип записи.
+        ipv4_invalid: Введите корректный IPv4-адрес.
+        ipv6_invalid: Введите корректный IPv6-адрес.
+        private_ip_not_allowed: Приватные и зарезервированные IP-адреса запрещены.
+        hostname_required: Имя хоста обязательно.
+        hostname_invalid: Введите корректное имя хоста.
+        null_mx_priority: Null MX (.) требует приоритет 0.
+        priority_invalid: Приоритет должен быть от 0 до 65535.
+        value_required: Значение обязательно.
+        txt_too_long: Значение TXT записи не должно превышать 4096 символов.
+        txt_invalid_chars: Значение TXT записи содержит недопустимые управляющие символы.
+        weight_invalid: Вес должен быть от 0 до 65535.
+        port_invalid: Порт должен быть от 0 до 65535.
+        flags_invalid: Флаги должны быть от 0 до 255.
+        caa_tag_invalid: Тег должен быть issue, issuewild или iodef.
+        caa_value_invalid: Значение CAA не должно содержать пробелов и кавычек.
+        hex_invalid: Значение должно быть шестнадцатеричной строкой.
+        keytag_invalid: Key tag должен быть от 0 до 65535.
+        algorithm_invalid: Алгоритм должен быть от 0 до 255.
+        digest_type_invalid: Тип дайджеста должен быть от 0 до 255.
+        usage_invalid: Использование должно быть от 0 до 3.
+        selector_invalid: Селектор должен быть 0 или 1.
+        matching_type_invalid: Тип сопоставления должен быть от 0 до 2.
+        cname_conflict: Запись CNAME не может сосуществовать с другими записями на том же имени.
+        duplicate: "Такая запись уже есть."
+        cname_at_apex: Запись CNAME не может быть создана на вершине зоны.
+        alias_with_dnssec: 'Записи ALIAS не работают в зоне с DNSSEC. Используйте записи A и AAAA или выключите DNSSEC.'
+        ns_at_apex_not_allowed: NS-записи в корне зоны управляются группой NS-серверов. Чтобы делегировать поддомен, укажите имя, отличное от @.
+        not_found: Запись не найдена.
+        creation_failed: Не удалось создать запись. Попробуйте ещё раз.
+        update_failed: Не удалось обновить запись. Попробуйте ещё раз.
+        deletion_failed: Не удалось удалить запись. Попробуйте ещё раз.
+        fetch_failed: Не удалось загрузить DNS записи.
+    bulk:
+        delete: Удалить выбранные
+        none_selected: Не выбрано ни одной записи для удаления.
+        deleted: 'Успешно удалено записей: %count%.'
+        confirm_title: Удаление выбранных записей
+        confirm_message: 'Вы уверены, что хотите удалить %count% выбранных записей? Это действие нельзя отменить.'
+
+reverse:
+    create_title: Создание обратной зоны
+    add: Обратная зона
+    form_title: Обратная DNS-зона
+    form_description: Создайте обратную DNS-зону для PTR-записей. Введите IP-адрес для генерации зоны
+    ip_address: IP-адрес
+    ip_placeholder: "напр.: 192.168.1.1"
+    create_action: Создать обратную зону
+    form_prefix: Размер зоны
+    prefix_auto: Автоматически
+    prefix_hint: 'Какую часть диапазона адресов охватывает зона. Автоматический выбор: /24 для IPv4 и /48 для IPv6. Для IPv4 доступны /8, /16 и /24, для IPv6 – от /32 до /64 с шагом 4.'
+    forward_hint: 'Нужна зона для доменного имени?'
+    forward_link: Добавить зону
+    created: Обратная DNS-зона успешно создана.
+    error:
+        ip_required: Выберите или введите корректный IP-адрес.
+        prefix_invalid: 'Этот размер зоны нельзя использовать с указанным IP-адресом.'
+
+dnssec:
+    title: DNSSEC
+    status: Статус
+    status_description: DNSSEC добавляет криптографические подписи к DNS-записям, позволяя проверить подлинность данных DNS
+    current_status: Текущий статус
+    enabled: Включён
+    disabled: Выключен
+    enabled_description: DNSSEC активен. Добавьте DS-записи у регистратора для завершения цепочки доверия
+    disabled_description: DNSSEC не включён. Включите его для добавления криптографических подписей к DNS-записям
+    enable_action: Включить DNSSEC
+    disable_action: Выключить DNSSEC
+    enabled_success: DNSSEC успешно включён для этой зоны.
+    disabled_success: DNSSEC успешно выключен для этой зоны.
+    ds_records: DS-записи
+    ds_records_description: Добавьте эти DS-записи у вашего регистратора для установки цепочки доверия DNSSEC
+    ds_record_label: DS-запись
+    recommended: Рекомендуется
+    full_record: Полная запись
+    ds_key_tag: Тег ключа (Key Tag)
+    ds_digest_type: Тип дайджеста
+    ds_digest: Дайджест
+    dnskey: DNSKEY (KSK)
+    dnskey_description: Открытый ключ подписи ключей (KSK). Некоторые регистраторы запрашивают DNSKEY вместо DS-записи для построения цепочки доверия
+    dnskey_flags: Флаги
+    dnskey_protocol: Протокол
+    dnskey_public_key: Открытый ключ
+    algorithm: Алгоритм
+    key_rotation: Ротация ключей
+    key_rotation_description: 'Некоторое время после ротации зону подписывают оба ключа, поэтому она всё время остаётся действительной. Затем старый ключ удаляется автоматически'
+    ksk: Key Signing Key (KSK)
+    ksk_description: Подписывает набор записей DNSKEY. После ротации обновите DS-записи у регистратора
+    zsk: Zone Signing Key (ZSK)
+    zsk_description: Подписывает все остальные записи зоны. Обновление у регистратора не требуется
+    rotate_ksk: Ротация KSK
+    rotate_zsk: Ротация ZSK
+    ksk_rotated: 'Новый KSK создан. Теперь замените DS-запись у регистратора.'
+    zsk_rotated: 'Новый ZSK создан. Старый ключ будет удалён автоматически через 7 дней.'
+    ksk_completed: 'Ротация завершена. Старый KSK будет удалён автоматически через 7 дней.'
+    rollover:
+        title: 'Замените DS-запись у регистратора'
+        description: 'Новый KSK создан и подписывает зону вместе со старым. Укажите у регистратора DS-запись, показанную ниже, вместо прежней. Подтверждайте только после того, как регистратор её опубликует: через 7 дней старый ключ будет удалён, и без новой DS-записи домен перестанет открываться.'
+        confirm: 'Новая DS-запись опубликована'
+        awaiting: 'Ожидается новая DS-запись у регистратора'
+        retiring: 'Старый ключ ещё подписывает зону и будет удалён автоматически. После этого можно выполнить новую ротацию.'
+    error:
+        fetch_failed: Не удалось загрузить статус DNSSEC.
+        feature_required: 'DNSSEC недоступен для вашей учётной записи.'
+        enable_failed: Не удалось включить DNSSEC. Попробуйте ещё раз.
+        disable_failed: Не удалось выключить DNSSEC. Попробуйте ещё раз.
+        rotate_failed: Не удалось выполнить ротацию ключа. Попробуйте ещё раз.
+        alias_records: 'В зоне есть записи ALIAS, их нельзя подписать. Сначала замените их записями A и AAAA.'
+        rotation_in_progress: 'Предыдущая ротация этого ключа ещё не завершена.'
+        no_rotation: 'Нет ротации KSK, ожидающей подтверждения.'
+
+admin:
+    ns_group:
+        title: NS группы
+        create: Создать NS группу
+        create_title: Создание NS группы
+        edit_title: Редактирование NS группы
+        details: Данные группы
+        details_description: Настройте название, идентификатор и параметры отображения NS группы
+        slug: Идентификатор
+        slug_placeholder: "напр.: ru, eu, global"
+        description: Описание
+        sort_order: Порядок сортировки
+        is_active: Активна
+        is_active_label: Активная группа
+        is_active_description: Включить эту группу для назначения зон
+        options: Параметры
+        servers: Серверы
+        status: Статус
+        assign_servers: Назначение серверов
+        assign_servers_description: Выберите NS серверы, входящие в эту группу
+        created: NS группа успешно создана.
+        updated: NS группа успешно обновлена.
+        deleted: NS группа удалена.
+        delete_has_zones: "Невозможно удалить группу: к ней привязаны зоны."
+        delete_has_moves: "Зоны, переведённые в другую группу, ещё удаляются с её серверов. Повторите после переходного периода."
+        reconcile_title: Пересинхронизация зон
+        reconcile_description: 'Применить текущий состав серверов группы ко всем её существующим зонам: перестроить NS-записи, (пере)создать зоны на серверах группы и удалить зоны с серверов, которые из группы вышли. Запускайте после изменения серверов в этой группе.'
+        reconcile_button: Пересинхронизировать зоны
+        reconciled: 'Пересинхронизация завершена: %synced% синхронизировано, удалено зон-сирот: %pruned%, ошибок: %failed%.'
+        confirm_delete_title: Удаление NS группы
+        confirm_delete: 'Вы уверены, что хотите удалить группу "%name%"? Это действие нельзя отменить.'
+        empty: NS группы пока не созданы
+        empty_hint: Создайте NS группы для организации DNS серверов по регионам или назначению
+        name_required: Название группы обязательно.
+        slug_required: Идентификатор обязателен.
+        slug_invalid: Идентификатор может содержать только строчные латинские буквы, цифры и дефисы.
+        slug_exists: Группа с таким идентификатором уже существует.
+        admin_email: Email администратора
+        admin_email_placeholder: admin@example.com
+        admin_email_hint: Используется как RNAME в SOA-записях зон этой группы
+        admin_email_invalid: Введите корректный email-адрес.
+        master_server_ip: IPv4 первичного сервера
+        master_server_ip_placeholder: "напр.: 203.0.113.1"
+        master_server_ip_hint: Публичный IPv4 первичного сервера PowerDNS панели. Вторичные серверы группы будут использовать этот IP для AXFR-трансфера зон
+        master_server_ip_invalid: Введите корректный IPv4-адрес.
+        master_server_ipv6: IPv6 первичного сервера
+        master_server_ipv6_placeholder: "напр.: 2001:db8::1"
+        master_server_ipv6_hint: Необязательно. Публичный IPv6 первичного сервера PowerDNS панели, чтобы вторичные серверы могли выполнять AXFR и по IPv6
+        master_server_ipv6_invalid: Введите корректный IPv6-адрес.
+        default_ttl: TTL по умолчанию (секунды)
+        default_ttl_hint: TTL по умолчанию для новых DNS-записей в зонах этой группы
+        default_ttl_invalid: TTL должен быть от 0 до 2147483647.
+        user_groups_title: Ограничения по группам пользователей
+        user_groups_description: Выберите, какие группы пользователей могут использовать эту NS группу. По умолчанию доступна всем
+        user_groups: Группы пользователей
+        all_user_groups: Все группы пользователей
+        all_user_groups_description: Эта NS группа доступна всем группам пользователей
+    ns_server:
+        title: NS серверы
+        create: Создать NS сервер
+        create_title: Создание NS сервера
+        edit_title: Редактирование NS сервера
+        details: Данные сервера
+        details_description: Настройте идентификацию и сетевые параметры NS сервера
+        hostname: Имя хоста
+        hostname_placeholder: "напр.: ns1.example.com"
+        ip_address: IP-адрес
+        ipv4_address: IPv4-адрес
+        ip_placeholder: "напр.: 10.0.1.5"
+        ipv6_address: IPv6-адрес
+        ipv6_placeholder: "напр.: 2001:db8::5"
+        ipv6_hint: Необязательно. IPv6-адрес сервера (glue-запись AAAA). Оставьте пустым для серверов только с IPv4
+        location: Расположение
+        location_placeholder: "напр.: Франкфурт, Германия"
+        sort_order: Порядок
+        sort_order_hint: Позиция сервера в списках NS его групп, по возрастанию (серверы с одинаковым значением сортируются по hostname). Первый сервер группы публикуется как первичный NS в SOA-записи всех зон этой группы. Изменение значения запускает пересинхронизацию этих зон
+        sort_order_invalid: 'Укажите целое число от 0 до %max%'
+        is_active: Активен
+        is_active_label: Активный сервер
+        is_active_description: Включить этот сервер для управления зонами и DNS-операций
+        is_master: Первичный сервер
+        is_master_label: Первичный сервер (панель)
+        is_master_description: На этом сервере работает первичный PowerDNS вместе с панелью. Его hostname будет в NS-записях, но вторичные зоны на нём не создаются. Его IP используется как источник AXFR для вторичных серверов. Необязательно – запись первичного сервера нужна только чтобы дополнительно опубликовать сервер панели как публичный NS; для одного лишь AXFR достаточно поля «IPv4 первичного сервера» в настройках группы. Параметры PowerDNS API берутся из конфигурации панели
+        name_placeholder: "напр.: Франкфурт 1"
+        api_settings: Настройки PowerDNS API
+        api_settings_description: Параметры подключения к PowerDNS API на этом сервере
+        api_settings_master_note: Для первичного сервера (панели) подключение к PowerDNS API берётся из конфигурации панели, поэтому эти поля можно оставить пустыми
+        api_url: URL API
+        api_url_placeholder: "напр.: https://203.0.113.10:8443"
+        api_key: API-ключ
+        test_connection: Проверить подключение
+        test_success: Подключение успешно
+        test_failed: Ошибка подключения
+        status: Статус
+        created: NS сервер успешно создан.
+        updated: NS сервер успешно обновлён.
+        deleted: NS сервер удалён.
+        confirm_delete_title: Удаление NS сервера
+        confirm_delete: 'Вы уверены, что хотите удалить сервер "%name%"? Это действие нельзя отменить.'
+        empty: NS серверы пока не созданы
+        empty_hint: Добавьте PowerDNS серверы для включения управления DNS
+        axfr_title: Трансферы зон (AXFR)
+        axfr_description: IP-адреса, которым разрешено запрашивать трансфер зон с первичного сервера PowerDNS. Определяются автоматически из активных вторичных серверов.
+        axfr_ips: Разрешённые IP
+        axfr_no_slaves: Нет активных вторичных серверов. Только localhost (127.0.0.1) может запрашивать трансфер зон.
+        axfr_synced: Конфигурация PowerDNS актуальна.
+        axfr_syncing: Конфигурация обновлена. PowerDNS перезагрузится автоматически в течение нескольких секунд.
+        axfr_unavailable: Общий volume не подключён. Конфигурация AXFR управляется через переменную окружения PDNS_AXFR_IPS.
+        name_required: Название сервера обязательно.
+        hostname_required: Имя хоста обязательно.
+        hostname_exists: Сервер с таким именем хоста уже существует.
+        hostname_locked: 'Сервер уже обслуживает зоны, поэтому его имя хоста – это публичный NS, на который делегируют домены у регистраторов. Переименование на месте сломает делегирование. Добавьте новый сервер, дайте зонам мигрировать и затем удалите этот.'
+        ip_required: IP-адрес обязателен.
+        ip_invalid: Некорректный IPv4-адрес.
+        ipv6_invalid: Некорректный IPv6-адрес.
+        api_url_required: URL API обязателен.
+        api_url_invalid: Некорректный URL API.
+        api_url_not_encrypted: "По этому адресу API-ключ уйдёт без шифрования. Укажите https:// или частный адрес."
+        api_tls_pin: "Отпечаток сертификата"
+        api_tls_pin_hint: "Его выводит установщик вторичного DNS-сервера. Оставьте пустым, если сертификат выдан удостоверяющим центром."
+        api_tls_pin_invalid: "Это не отпечаток сертификата."
+        api_tls_pin_needs_https: "Для отпечатка сертификата нужен адрес https://."
+        api_key_required: API-ключ обязателен.
+        api_key_keep: Оставьте пустым, чтобы сохранить текущий ключ. При смене URL API ключ нужно ввести снова.
+        health: Состояние
+        health_ok: Онлайн
+        health_error: Недоступен
+        health_unknown: Не проверялся
+        health_never_checked: Не проверялся
+        health_checked_at: 'Проверено %time%'
+    dashboard:
+        system:
+            title: Система и инфраструктура
+            subtitle: Сведения о развёртывании, привязка к сети хоста и состояние DNS.
+            deployment: Развёртывание
+            version: Версия
+            environment: Окружение
+            env_production: Продакшн
+            env_development: Разработка
+            domain: Домен
+            locales: Локали
+            locales_count: '%count% включено'
+            net_separated: Раздельные IP
+            net_shared: Общий IP
+            health: Состояние
+            health_ok: OK
+            health_problems: 'проблем: %count%'
+
+    settings:
+        tab_general: 'Основные'
+        tab_localization: 'Локализация'
+        tab_email: 'Эл. почта'
+        tab_accounts: 'Учётные записи'
+        tab_appearance: 'Внешний вид'
+        title: Системные настройки
+        section_maintenance: Режим обслуживания
+        section_maintenance_desc: Управление доступом к панели во время технического обслуживания.
+        maintenance_mode: Состояние системы
+        maintenance_mode_label: Включить режим обслуживания
+        maintenance_mode_desc: При включении все пользователи, кроме администраторов, будут видеть страницу обслуживания. Администраторы продолжат работать в обычном режиме.
+        section_general: Общие
+        section_general_desc: Идентификация сайта и контактная информация.
+        section_network: Привязка к сети
+        network_dns: DNS-сервер
+        network_panel: Панель / веб
+        network_status: Статус
+        network_all_interfaces: Все интерфейсы
+        network_hint: Чтобы привязать DNS-сервер к отдельному IP, запустите на сервере deploy/configure-network.sh. Панель не может перезапускать контейнеры, поэтому применить это отсюда нельзя.
+        section_languages: Языки
+        section_languages_desc: Выберите, какие языки интерфейса доступны пользователям.
+        enabled_languages: Доступные языки
+        enabled_languages_desc: Пользователи смогут выбирать только из включённых языков в настройках профиля и на публичном сайте.
+        primary_language: Основной язык
+        primary_language_desc: Главный язык этой установки. Используется по умолчанию для новых посетителей и как запасной язык.
+        site_domain: Домен сайта
+        site_domain_desc: 'Доменное имя, на котором развёрнута эта установка (например, dns.example.com). Используется для генерации абсолютных URL и ссылок в письмах.'
+        section_email: Электронная почта
+        section_email_desc: Настройка SMTP-сервера для отправки писем.
+        section_registration: Регистрация
+        section_registration_desc: Управление регистрацией пользователей и верификацией.
+        section_registration_options: Параметры
+        section_zone_lifecycle: Жизненный цикл зон
+        section_zone_lifecycle_desc: Автоматическая очистка приостановленных DNS-зон.
+        section_appearance: Внешний вид
+        section_appearance_desc: Настройка внешнего вида панели управления.
+        site_name: Название сайта
+        support_email: Email поддержки
+        website_url: URL сайта
+        website_url_hint: URL основного сайта (используется в ссылках в письмах)
+        company_name: Название компании
+        company_name_hint: Юридическое название компании для подвала писем
+        company_address: Адрес компании
+        company_address_hint: Физический адрес для подвала писем
+        items_per_page: Элементов на странице
+        items_per_page_desc: Количество элементов в таблицах и списках (10-100).
+        date_format: Формат даты
+        date_format_hint: Отображение дат в интерфейсе
+        mailer_from_address: Email отправителя
+        mailer_from_name: Имя отправителя
+        mailer_host: SMTP сервер
+        mailer_port: Порт SMTP
+        mailer_encryption: Шифрование
+        mailer_username: Имя пользователя
+        mailer_password: Пароль
+        mailer_password_hint: Пусто – оставить пароль этого сервера
+        mailer_encryption_tls: STARTTLS
+        mailer_encryption_ssl: SSL/TLS (явный)
+        mailer_encryption_none: Без шифрования
+        mailer_verify_peer: Проверка TLS-сертификата
+        mailer_verify_peer_label: Проверять TLS-сертификат почтового сервера
+        mailer_verify_peer_desc: Проверяет TLS-сертификат и имя хоста SMTP-сервера. Отключайте только для самоподписанного сертификата или несовпадения имени на почтовом сервере, которым вы управляете.
+        mailer_test: Проверить подключение
+        mailer_test_success: SMTP подключение успешно.
+        registration_enabled: Регистрация включена
+        registration_enabled_desc: Посетители могут сами создавать аккаунты. Если выключено, пользователей создаёт только администратор.
+        email_verification: Требовать подтверждение email
+        email_verification_desc: Пользователи должны подтвердить email перед доступом к панели.
+        breached_password_check: Проверять пароли по известным утечкам
+        breached_password_check_desc: 'Новые пароли сверяются с базой Have I Been Pwned. Сервер отправляет на api.pwnedpasswords.com только первые пять символов хеша пароля.'
+        zone_delete_dns_after_days: Удалить DNS с серверов через (дней)
+        zone_delete_data_after_days: Удалить данные зоны через (дней)
+        updated: Системные настройки обновлены.
+        site_name_too_long: Название сайта не может превышать 100 символов.
+        support_email_invalid: Некорректный email адрес поддержки.
+        alerts_email: E-mail для алертов
+        alerts_email_hint: 'Куда отправляются системные оповещения (недоступность NS-серверов, проверка DNS). Если пусто, используется e-mail поддержки.'
+        alerts_email_invalid: Неверный адрес e-mail для алертов.
+        website_url_invalid: Некорректный URL веб-сайта.
+        mailer_from_invalid: Некорректный email адрес отправителя.
+        mailer_port_invalid: SMTP порт должен быть от 1 до 65535.
+        items_per_page_invalid: Количество элементов на странице должно быть от 5 до 100.
+        delete_dns_days_invalid: Дни до удаления DNS должны быть от 1 до 365.
+        delete_data_days_invalid: Дни до удаления данных должны быть от 0 до 365.
+        delete_data_before_dns: Срок удаления данных не может быть меньше срока удаления DNS. Данные должны удаляться после удаления DNS с серверов.
+
+    blacklist:
+        title: Чёрный список DNS
+        add_pattern: Добавить шаблоны
+        add_description: Используйте glob-шаблоны (напр. *.example.com) для блокировки регистрации доменов
+        pattern: Шаблон
+        pattern_placeholder: "напр.: *.example.com"
+        patterns: Шаблоны
+        patterns_placeholder: |
+            *.example.ru
+            заблокированный-домен.ru
+            *.спам.ru
+        patterns_hint: Один шаблон на строку. Поддерживаются подстановочные знаки (* и ?)
+        reason: Причина
+        reason_placeholder: "напр.: Зарезервированный домен"
+        reason_hint: Необязательно. Будет применено ко всем шаблонам
+        empty: Шаблонов чёрного списка пока нет
+        empty_hint: Добавьте шаблоны для блокировки регистрации доменов
+        created: Шаблон добавлен в чёрный список.
+        created_bulk: "{1} Добавлен 1 шаблон.|]1,4] Добавлено %count% шаблона.|]4,Inf[ Добавлено %count% шаблонов."
+        deleted: Шаблон удалён из чёрного списка.
+        pattern_required: Необходимо указать хотя бы один шаблон.
+        duplicate: Этот шаблон уже существует в чёрном списке.
+        duplicates_skipped: "{1} Пропущен 1 дубликат.|]1,4] Пропущено %count% дубликата.|]4,Inf[ Пропущено %count% дубликатов."
+        col_created: Создан
+        confirm_delete_title: Удалить шаблон из чёрного списка
+        confirm_delete: "Вы уверены, что хотите удалить шаблон %pattern%? Домены, соответствующие этому шаблону, больше не будут блокироваться."
+
+
+
+    impersonation:
+        action: Войти как пользователь
+        confirm_title: Вход от имени пользователя
+        confirm_message: 'Вы собираетесь войти как %name% (%email%). Вы увидите панель точно так, как её видит этот пользователь. Чтобы вернуться в свою учётную запись администратора, используйте баннер имперсонации вверху страницы.'
+        confirm_button: Войти как пользователь
+        banner: 'Вы работаете от имени %name% (%email%).'
+        exit: Выйти из режима
+        viewing_as: Имперсонация
+        return: Вернуться в админку
+
+    users:
+        title: Пользователи
+        create: Создать пользователя
+        create_title: Создание пользователя
+        edit_title: Редактирование пользователя
+        details: Данные пользователя
+        details_description: Настройте имя, email и пароль пользователя
+        role: Роль
+        role_user: Пользователь
+        role_admin: Администратор
+        status: Статус
+        created: Пользователь успешно создан.
+        created_at: Создан
+        updated: Пользователь успешно обновлён.
+        suspended: Пользователь приостановлен.
+        resumed: Пользователь разблокирован.
+        deleted: Пользователь удалён.
+        cannot_modify_self: Вы не можете заблокировать или удалить собственную учётную запись.
+        last_admin: Невозможно удалить последнего администратора. В системе должен оставаться хотя бы один администратор.
+        already_deleted: Этот пользователь уже удалён.
+        not_found: Пользователь не найден.
+        empty: Пользователей пока нет.
+        empty_hint: Создайте первую учётную запись или дождитесь регистрации пользователей.
+        password_hint: Оставьте пустым, чтобы сохранить текущий пароль
+        suspend: Приостановить
+        resume: Восстановить
+        suspend_reason: Причина блокировки
+        suspend_reason_placeholder: Укажите причину блокировки...
+        suspension_info: Информация о блокировке
+        suspended_at: Заблокирован
+        no_reason: Причина не указана.
+        resume_user: Разблокировать
+        confirm_suspend_title: Приостановка пользователя
+        confirm_suspend: 'Вы уверены, что хотите приостановить пользователя "%name%"? Пользователь потеряет доступ к своему аккаунту.'
+        confirm_resume_title: Разблокировать пользователя
+        confirm_resume: 'Вы уверены, что хотите разблокировать этого пользователя? Его зоны будут активированы.'
+        confirm_reset_2fa_title: Сброс двухфакторной аутентификации
+        confirm_reset_2fa: 'Вы уверены, что хотите сбросить двухфакторную аутентификацию для пользователя "%name%"? Ему нужно будет настроить её заново.'
+        two_factor: Двухфакторная аутентификация
+        2fa_enabled: Включена
+        2fa_not_enabled: Двухфакторная аутентификация не включена для этого пользователя.
+        reset_2fa: Сбросить 2FA
+        2fa_reset_success: Двухфакторная аутентификация сброшена для этого пользователя.
+        confirm_delete_title: Удаление пользователя
+        confirm_delete: 'Вы уверены, что хотите удалить пользователя "%name%"? Это действие нельзя отменить.'
+        confirm_role_change_title: Изменение роли пользователя
+        confirm_role_change: 'Вы собираетесь изменить роль пользователя "%name%". Это повлияет на его права доступа. Продолжить?'
+        invalid_role: Недопустимая роль.
+        user_group: Группа
+        no_user_group: Без группы
+        user_group_hint: Определяет лимиты, функции и группы NS. Пользователь без группы не ограничен
+        resend_verification: Повторить подтверждение
+        confirm_resend_verification_title: Отправить письмо подтверждения
+        confirm_resend_verification: 'Отправить письмо подтверждения на "%email%"?'
+        verification_sent: Письмо подтверждения отправлено.
+        verification_failed: Не удалось отправить письмо подтверждения.
+        not_pending: Пользователь не требует подтверждения email.
+
+    user_group:
+        title: Группы пользователей
+        create: Создать группу
+        create_title: Создание группы пользователей
+        edit_title: Редактирование группы пользователей
+        details: Данные группы
+        details_description: Настройте название, идентификатор и параметры отображения
+        name: Название
+        slug: Идентификатор
+        slug_hint: Только строчные буквы, цифры и дефисы. Используется в URL (например, ?group=partners)
+        description: Описание
+        sort_order: Порядок сортировки
+        is_default: Группа по умолчанию
+        is_default_label: Сделать группой по умолчанию
+        is_default_hint: Новые пользователи попадают в эту группу, если ссылка для регистрации не указывает другую
+        allows_registration: Ссылка для регистрации
+        allows_registration_label: Посетители могут вступать по ссылке
+        allows_registration_hint: "При включённой регистрации в группу попадёт любой, кто откроет /register?group=<slug>. Группе по умолчанию ссылка не нужна"
+        is_active: Активна
+        is_active_label: Группа активна
+        is_active_hint: Неактивные группы не могут быть назначены новым пользователям
+        limits: Лимиты и функции
+        limits_description: Что доступно пользователям этой группы. Пустой лимит означает «без ограничений»
+        max_domains: Макс. зон
+        max_records: Макс. записей
+        max_records_hint: Считаются записи во всех зонах пользователя
+        api_rate_limit: Запросов к API в минуту
+        api_rate_limit_hint: Инструменты Infrastructure-as-Code тратят по запросу на запись при каждом прогоне
+        unlimited: Без ограничений
+        limit_invalid: Введите целое число от 1 до 1 000 000 000 или оставьте поле пустым, чтобы снять ограничение.
+        features: Функции
+        features_hint: Группа, для которой выбраны все функции, получит и те, что появятся в следующих версиях
+        features_unknown: Неизвестная функция. Можно включать только перечисленные.
+        feature:
+            dnssec: DNSSEC
+            slave_zones: Вторичные зоны
+            api_access: Доступ к API и вебхуки
+            ns_aliases: Собственные NS-алиасы
+        options: Настройки
+        options_description: Настройте поведение группы
+        users: Пользователи
+        default: По умолчанию
+        empty: Группы пользователей пока не созданы.
+        empty_hint: Создайте группу, чтобы задать её участникам свои лимиты и функции
+        users_assigned: "%count% пользователей в этой группе."
+        users_title: Пользователи
+        users_description: Пользователи, входящие в эту группу
+        users_count: Пользователей в группе
+        no_users: В этой группе нет пользователей.
+        view_all_users: Показать всех
+        danger_zone: Опасная зона
+        danger_zone_description: Удалить эту группу пользователей
+        created: Группа пользователей успешно создана.
+        updated: Группа пользователей успешно обновлена.
+        deleted: Группа пользователей успешно удалена.
+        delete_failed: Не удалось удалить группу пользователей.
+        not_found: Группа пользователей не найдена.
+        cannot_delete_with_users: "Невозможно удалить: в группе есть пользователи."
+        cannot_delete_default: Невозможно удалить группу по умолчанию.
+        cannot_deactivate_with_users: "Невозможно деактивировать: %count% пользователей в этой группе."
+        confirm_delete_title: Удаление группы пользователей
+        confirm_delete: 'Вы уверены, что хотите удалить группу "%name%"? Это действие необратимо.'
+        name_required: Название группы обязательно.
+        slug_required: Идентификатор обязателен.
+        slug_invalid: Идентификатор должен содержать только строчные буквы, цифры и дефисы.
+        slug_exists: Группа с таким идентификатором уже существует.
+
+settings:
+    title: Настройки
+    profile_title: Профиль
+    security_title: Безопасность
+    integrations_title: Интеграции
+    api_keys:
+        title: API-ключи
+        create: Создать API-ключ
+        create_description: Сгенерируйте новый API-ключ для программного доступа к вашему аккаунту
+        name: Название
+        name_placeholder: "напр.: Продакшн API"
+        permissions: Права доступа
+        permissions_description: Выберите операции, которые этот ключ может выполнять
+        expiration: Срок действия
+        expiration_placeholder: ГГГГ-ММ-ДД
+        no_expiration: Оставьте пустым для бессрочного ключа.
+        key_created: API-ключ создан
+        key_created_description: Скопируйте этот ключ сейчас. Вы не сможете увидеть его снова
+        key_saved_confirmation: Я сохранил этот ключ в безопасном месте.
+        copy_key: Копировать
+        copied: Скопировано!
+        key_prefix: Ключ
+        created: Создан
+        last_used: Последнее использование
+        never_used: Никогда
+        expires: Истекает
+        no_expiration_set: Бессрочно
+        revoke: Отозвать
+        revoked: API-ключ отозван.
+        confirm_revoke_title: Отзыв API-ключа
+        confirm_revoke: 'Вы уверены, что хотите отозвать API-ключ "%name%"? Приложения, использующие этот ключ, немедленно потеряют доступ.'
+        empty: API-ключей пока нет
+        empty_hint: Создайте API-ключи для программного доступа к DNS API
+        empty_description: Создайте API-ключ для начала работы с API
+        name_required: Название ключа обязательно.
+        name_too_long: Название ключа должно быть не более 255 символов.
+        permissions_required: Выберите хотя бы одно разрешение.
+        expiration_invalid: Неверный формат даты истечения.
+        expiration_past: Дата истечения должна быть в будущем.
+        feature_required: 'Доступ к API недоступен для вашей учётной записи.'
+        perm:
+            zones_read: Чтение зон
+            zones_read_description: Просмотр списка зон и их данных
+            zones_write: Запись зон
+            zones_write_description: Создание, изменение и удаление зон
+            records_read: Чтение записей
+            records_read_description: Просмотр DNS-записей в зонах
+            records_write: Запись записей
+            records_write_description: Создание, изменение и удаление DNS-записей
+            webhooks_read: Чтение вебхуков
+            webhooks_read_description: Просмотр списка вебхуков, деталей и истории доставки
+            webhooks_write: Управление вебхуками
+            webhooks_write_description: Создание, изменение, удаление и тестирование вебхуков
+            admin: Полный административный доступ
+            admin_description: Предоставляет полный административный доступ к API, включая административные эндпоинты
+    webhooks:
+        title: "Вебхуки"
+        create: "Создать вебхук"
+        created: "Вебхук успешно создан."
+        deleted: "Вебхук удалён."
+        activated: "Вебхук активирован."
+        deactivated: "Вебхук деактивирован."
+        secret_regenerated: "Секрет вебхука обновлён."
+        test_sent: "Тестовое событие поставлено в очередь."
+        empty: "Вебхуки не настроены."
+        empty_hint: "Создайте вебхук для получения HTTP-уведомлений о событиях."
+        no_description: "Без описания"
+        description_col: "Описание"
+        url_col: "URL"
+        events_col: "События"
+        status_col: "Статус"
+        last_triggered_col: "Последний запуск"
+        created_col: "Создан"
+        events_count: "событий"
+        url_label: "URL эндпоинта"
+        url_required: "URL обязателен."
+        url_invalid: "Введите корректный URL."
+        url_private: "Локальные/приватные URL не разрешены."
+        description_label: "Описание"
+        description_placeholder: "Мой вебхук"
+        events_label: "События"
+        events_required: "Выберите хотя бы одно событие."
+        limit_reached: "Достигнут лимит вебхуков."
+        feature_required: 'Вебхуки недоступны для вашей учётной записи.'
+        details: "Детали вебхука"
+        configuration: "Конфигурация"
+        secret_prefix_label: "Секрет"
+        secret_title: "Секрет вебхука"
+        secret_warning: "Этот секрет показывается только один раз. Скопируйте его сейчас – вы больше не сможете его увидеть."
+        secret_acknowledge: "Я скопировал секрет"
+        failure_count: "Последовательных неудач"
+        activate: "Активировать"
+        deactivate: "Деактивировать"
+        send_test: "Отправить тест"
+        send_test_title: "Отправить тестовое событие?"
+        send_test_confirm: "На этот адрес будет отправлено искусственное тестовое событие. Реальные данные не передаются."
+        regenerate_secret: "Обновить секрет"
+        regenerate_title: "Обновить секрет вебхука?"
+        regenerate_confirm: "Вы уверены? Старый секрет перестанет работать немедленно."
+        delete_title: "Удалить вебхук?"
+        delete_confirm: "Удалить этот вебхук? Вся история доставки будет потеряна."
+        activate_title: "Активировать вебхук?"
+        activate_confirm: "Возобновить отправку событий на этот адрес? Доставка возобновится сразу."
+        deactivate_title: "Деактивировать вебхук?"
+        deactivate_confirm: "Приостановить отправку событий на этот адрес? Вы сможете снова включить вебхук позже."
+        configuration_desc: "URL, секрет для подписи и список событий, на которые подписан вебхук."
+        delivery_log_desc: "Последние попытки доставки на этот адрес."
+        delivery_log: "Журнал доставки"
+        delivery_log_hint: "Всего доставок: %count%"
+        event_type: "Событие"
+        delivery_status: "Статус"
+        attempts: "Попытки"
+        http_status: "HTTP статус"
+        timestamp: "Время"
+        no_deliveries: "Доставок пока нет."
+    profile_info: Информация профиля
+    profile_info_description: Обновите имя, язык и часовой пояс
+    profile_updated: Профиль успешно обновлён.
+    language: Язык
+    language_en: Английский
+    language_ru: Русский
+    language_de: Немецкий
+    language_tr: Турецкий
+    language_es: Испанский
+    language_cs: Чешский
+    language_pl: Польский
+    language_fr: Французский
+    language_it: Итальянский
+    timezone: Часовой пояс
+    invalid_language: Недопустимый выбор языка.
+    invalid_timezone: Недопустимый выбор часового пояса.
+    name_required: Имя обязательно.
+    email_change_contact_support: Для изменения email-адреса обратитесь в поддержку.
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: Подключите вторичный DNS-сервер в ISPmanager к Nimisto. ISPmanager остаётся первичным сервером и передаёт каждую зону в Nimisto; добавьте указанный ниже эндпоинт как вторичный сервер имён, используя логин и секрет интеграции.
+        endpoint_label: URL эндпоинта
+        endpoint_needs_domain: "Для API нужен домен. Адрес появится здесь, когда панель будет работать на домене."
+        axfr_ip_label: "Адреса источника AXFR"
+        axfr_ip_hint: "Разрешите зонную передачу (AXFR) с этих адресов на вашем первичном DNS-сервере. Без этого вторичные зоны останутся пустыми."
+        enable_label: Включить доступ ISPmanager
+        login_label: Логин интеграции
+        login_hint: Создаётся автоматически и вводится в ISPmanager.
+        login_pending: Логин создаётся при генерации секрета.
+        secret_label: Секрет интеграции
+        secret_hint: Пароль, который ISPmanager использует с логином интеграции. Показывается один раз при создании и хранится в виде хеша, поэтому сохраните копию.
+        secret_none: Секрет ещё не создан.
+        ip_label: Разрешённый IP-адрес (необязательно)
+        ip_hint: Если указан, эндпоинт принимает подключения только с этого IP-адреса. Оставьте пустым, чтобы разрешить любой адрес.
+        generate_secret: Создать секрет
+        regenerate_secret: Создать новый секрет
+        regenerate_confirm_title: Создать новый секрет?
+        regenerate_confirm_message: Будет создан новый секрет интеграции, а текущий перестанет действовать. Потребуется обновить секрет в ISPmanager.
+        secret_modal_title: Секрет интеграции создан
+        secret_modal_description: Скопируйте секрет сейчас. В целях безопасности он больше не будет показан.
+        secret_saved_confirmation: Я скопировал секрет интеграции
+        copy_secret: Скопировать секрет
+        copied: Скопировано
+        saved: Настройки интеграции сохранены.
+        secret_generated: Создан новый секрет интеграции.
+        invalid_ip: Введите корректный IP-адрес.
+    delete_account:
+        title: Удаление аккаунта
+        description: Безвозвратное удаление аккаунта и всех связанных данных
+        warning: Это действие необратимо. Все ваши DNS-зоны будут удалены, данные аккаунта деактивированы.
+        button: Удалить мой аккаунт
+        confirm_title: Удалить аккаунт?
+        confirm_message: Это безвозвратно удалит ваш аккаунт и все DNS-зоны. Введите ваш email для подтверждения.
+        admin_cannot_delete: Аккаунт администратора не может быть удалён самостоятельно.
+    ns_aliases:
+        title: Собственные NS алиасы
+        description: Привяжите свои хостнеймы NS-серверов к серверам Nimisto. Новые зоны будут использовать ваши хостнеймы в NS-записях
+        feature_required: 'Собственные NS-алиасы недоступны для вашей учётной записи.'
+        feature_required_hint: 'Чтобы получить доступ, обратитесь к администратору.'
+        no_servers: Нет доступных NS-серверов.
+        no_servers_hint: NS-серверы появятся здесь после настройки вашего аккаунта
+        alias_placeholder: например, ns1.yourdomain.com
+        soa_email_title: "Контактный email в SOA"
+        soa_email_label: "Контактный email"
+        soa_email_help: "Email, публикуемый в SOA-записи ваших зон. Укажите свой, чтобы white-label был полным – иначе используется контакт по умолчанию. Изменение применяется к существующим зонам."
+        soa_email_placeholder: "например, hostmaster@yourdomain.com"
+        soa_email_invalid: "Введите корректный адрес email."
+        saved: NS алиасы сохранены.
+        instructions_title: Инструкция по настройке
+        instructions: 'Создайте CNAME-записи у вашего регистратора, указывающие каждый алиас на соответствующий сервер Nimisto.'
+        instructions_detail: 'Добавьте следующие CNAME-записи у вашего регистратора:'
+        existing_zones_note: 'По умолчанию изменения алиасов применяются только к новым зонам. Чтобы обновить текущие зоны, нажмите «Применить к существующим зонам».'
+        reapply: Применить к существующим зонам
+        reapply_confirm_title: Применить алиасы к существующим зонам?
+        reapply_confirm_message: 'NS-записи всех ваших существующих зон будут перестроены с использованием ваших имён хостов (всего %count%). Изменения применятся в течение нескольких минут.'
+        reapply_queued: 'Обновление запущено для ваших существующих зон (всего %count%). Изменения применятся в течение нескольких минут.'
+        reapply_none: Нет существующих зон для обновления.
+    activity:
+        title: Журнал активности
+        empty: Активность пока не зарегистрирована.
+        empty_hint: Ваша активность в аккаунте будет отображаться здесь после начала работы с панелью
+        my_activity: Моя активность
+        all_users: Все пользователи
+    api_logs:
+        title: Журнал API-запросов
+        empty: API-запросы пока не зарегистрированы.
+        empty_hint: Логи API-запросов появятся здесь после начала использования API
+        all_methods: Все методы
+        method: Метод
+        col_method: Метод
+        col_endpoint: Эндпоинт
+        col_status: Статус
+        col_duration: Время
+        request_body: Тело запроса
+        details_title: "Детали запроса"
+        my_requests: Мои запросы
+        all_users: Все пользователи
+    change_password: Изменить пароль
+    change_password_description: Используйте надёжный пароль длиной не менее 8 символов
+    current_password: Текущий пароль
+    new_password: Новый пароль
+    confirm_password: Подтверждение нового пароля
+    current_password_required: Текущий пароль обязателен.
+    current_password_wrong: Текущий пароль неверен.
+    password_changed: Пароль успешно изменён.
+    confirm_password_change_title: Изменение пароля
+    confirm_password_change_message: После смены пароля вы будете разлогинены. Для продолжения работы войдите с новым паролем.
+
+two_factor:
+    title: Двухфакторная аутентификация
+    description: Добавьте дополнительный уровень защиты аккаунта с помощью одноразовых паролей (TOTP)
+    status: Статус
+    status_enabled: Включена
+    status_disabled: Отключена
+    about: О функции
+    manage: Управление
+    enable: Включить двухфакторную аутентификацию
+    disable: Отключить
+    disable_full: Отключить двухфакторную аутентификацию
+    confirm_disable_title: Отключить двухфакторную аутентификацию
+    confirm_disable: Вы уверены, что хотите отключить двухфакторную аутентификацию? Ваш аккаунт станет менее защищённым.
+    disabled: Двухфакторная аутентификация отключена.
+    not_enabled_description: Двухфакторная аутентификация не включена. Включите её для дополнительной защиты аккаунта
+    recovery_codes: Резервные коды
+    recovery_codes_info: "%count% неиспользованных кодов. Используйте их для входа, если потеряете доступ к приложению-аутентификатору."
+    regenerate_codes: Сгенерировать новые
+    confirm_regenerate: "Старые резервные коды сразу перестанут работать. Чтобы создать новый набор, введите пароль."
+    setup_title: Настройка двухфакторной аутентификации
+    setup_description: Следуйте этим шагам для включения двухфакторной аутентификации
+    setup_expired: Сессия настройки истекла. Попробуйте снова.
+    step1_scan: "Шаг 1: Отсканируйте QR-код"
+    scan_description: Отсканируйте этот QR-код приложением-аутентификатором (Google Authenticator, Authy и др.)
+    qr_code_alt: QR-код двухфакторной аутентификации
+    step2_manual: "Шаг 2: Или введите код вручную"
+    manual_description: "Если не удаётся отсканировать QR-код, введите этот секретный ключ в приложение-аутентификатор:"
+    copy: Копировать
+    copied: Скопировано!
+    step3_verify: "Шаг 3: Подтвердите"
+    verify_description: Введите 6-значный код из приложения-аутентификатора для завершения настройки
+    verification_code: Код подтверждения
+    verify_and_enable: Подтвердить и включить
+    invalid_code: Неверный код подтверждения. Попробуйте снова.
+    too_many_attempts: Слишком много попыток. Попробуйте позже.
+    recovery_codes_title: Резервные коды
+    recovery_codes_description: Сохраните эти резервные коды в безопасном месте. Каждый код можно использовать только один раз
+    recovery_codes_warning: "Эти коды больше не будут показаны. Если вы потеряете доступ к приложению-аутентификатору и у вас не будет этих кодов, вы не сможете войти в аккаунт."
+    copy_codes: Копировать все коды
+    codes_copied: Скопировано!
+    done: Готово
+    verify_title: Двухфакторная проверка
+    verify_prompt: Введите 6-значный код из приложения-аутентификатора.
+    recovery_prompt: Введите один из резервных кодов.
+    recovery_code: Резервный код
+    verify: Подтвердить
+    use_recovery_code: Использовать резервный код
+    use_authenticator: Использовать приложение-аутентификатор
+
+notification:
+    date: Дата
+    account:
+        reactivated_title: Аккаунт восстановлен
+        reactivated_message: Ваш аккаунт восстановлен. Все ваши зоны снова активны.
+    title: Уведомления
+    empty: Уведомлений нет
+    empty_hint: Здесь будут появляться важные уведомления о вашем аккаунте
+    mark_read: Отметить прочитанным
+    mark_all_read: Отметить все прочитанными
+    all_read: Все уведомления отмечены как прочитанные.
+    security:
+        password_changed_title: Пароль изменён
+        password_changed_message: 'Пароль изменён, все другие сессии завершены. API-ключи продолжают действовать – проверьте их, если изменение совершили не вы.'
+        two_factor_enabled_title: Двухфакторная аутентификация включена
+        two_factor_enabled_message: Двухфакторная аутентификация активирована для вашего аккаунта.
+        two_factor_disabled_title: Двухфакторная аутентификация отключена
+        two_factor_disabled_message: Двухфакторная аутентификация отключена для вашего аккаунта.
+        recovery_code_used_title: Использован код восстановления
+        recovery_code_used_message: Код восстановления был использован для входа в ваш аккаунт.
+        api_key_created_title: API-ключ создан
+        api_key_created_message: 'Создан новый API-ключ «%name%».'
+        api_key_revoked_title: API-ключ отозван
+        api_key_revoked_message: 'API-ключ «%name%» был отозван.'
+
+    dns:
+        zone_sync_failed_title: Ошибка синхронизации зоны
+        zone_sync_failed_message: 'Синхронизация зоны %domain% не удалась: %error%'
+        dnssec_enabled_title: DNSSEC включён
+        dnssec_enabled_message: 'DNSSEC активирован для %domain%.'
+        dnssec_disabled_title: DNSSEC отключён
+        dnssec_disabled_message: 'DNSSEC отключён для %domain%.'
+    admin:
+        powerdns_unreachable_title: PowerDNS недоступен
+        powerdns_unreachable_message: 'Сервер PowerDNS недоступен. DNS-операции заблокированы.'
+        ns_server_down_title: 'NS-сервер недоступен'
+        ns_server_down_message: 'PowerDNS на %name% (%hostname%) недоступен: %error%'
+        ns_server_recovered_title: 'NS-сервер восстановлен'
+        ns_server_recovered_message: 'PowerDNS на %name% (%hostname%) снова доступен.'
+        dns_problems_title: 'Проверка DNS выявила проблемы'
+        dns_problems_message: 'Обнаружено проблем DNS при плановой проверке: %count%.'
+        zone_sync_failed_title: Ошибка синхронизации зоны
+        zone_sync_failed_message: 'Синхронизация зоны %domain% не удалась: %error%'
+        zone_missing_pdns_title: Зона отсутствует в PowerDNS
+        zone_missing_pdns_message: 'Зона %domain% есть в базе данных, но отсутствует в PowerDNS.'
+        dnssec_invalid_title: Цепочка DNSSEC невалидна
+        dnssec_invalid_message: 'Цепочка DNSSEC невалидна для зоны %domain%.'
+        new_registration_title: Новая регистрация
+        new_registration_message: '%user% (%email%) зарегистрировался.'
+        email_verified_title: Email подтверждён
+        email_verified_message: '%user% (%email%) подтвердил email.'
+        zone_pending_delete_title: Зона помечена на удаление
+        zone_pending_delete_message: 'Зона %domain% помечена на удаление (блокировка 30+ дней).'
+        zone_purged_title: Зона удалена
+        zone_purged_message: 'Зона %domain% удалена из базы данных.'
+
+security:
+    lockout:
+        notification_title: Подозрительная активность при входе
+        notification_message: 'Обнаружены множественные неудачные попытки входа с IP-адреса %ip%. Ваш аккаунт временно заблокирован на 15 минут.'
+
+health:
+    zone_warnings: Предупреждения о состоянии зоны
+    filter_all: Все
+    severity_critical: Критический
+    severity_high: Высокий
+    severity_medium: Средний
+    severity_low: Низкий
+    col_domain: Домен
+    col_type: Тип проблемы
+    col_severity: Серьёзность
+    col_details: Подробности
+    col_detected: Обнаружено
+    resolve: Решить
+    resolve_confirm_title: "Решить проблему?"
+    resolve_confirm: "Проблема будет помечена как решённая и убрана из списка. Если она всё ещё актуальна, она снова появится после следующей автоматической проверки DNS."
+    problem_resolved: Проблема отмечена как решённая.
+    problem_not_found: Проблема не найдена.
+    no_problems: Нерешённых проблем не обнаружено.
+    no_problems_hint: Проблемы со здоровьем доменов и DNS появятся здесь по мере обнаружения.
+    technical_details: "Технические данные"
+    problem_type:
+        zone_missing: "Зона отсутствует в PowerDNS"
+        zone_error: "Ошибка зоны"
+        soa_missing: "Отсутствует запись SOA"
+        soa_low_refresh: "Слишком низкий SOA refresh"
+        soa_low_expire: "Слишком низкий SOA expire"
+        ns_missing: "Отсутствуют записи NS"
+        ns_insufficient: "Слишком мало записей NS"
+        ns_unreachable: "NS-сервер недоступен"
+        dnssec_no_keys: "Отсутствуют ключи DNSSEC"
+        dnssec_no_ksk: "Отсутствует KSK DNSSEC"
+        dnssec_no_zsk: "Отсутствует ZSK DNSSEC"
+        dnssec_check_error: "Ошибка проверки DNSSEC"
+        slave_no_transfer: "Вторичная зона не передаётся"
+
+validator:
+    string:
+        too_long: 'Значение слишком длинное.'
+    slug:
+        too_long: 'Slug слишком длинный.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: Действие
+    all_actions: 'Все действия'
+    date_range: Период
+    date_all_time: 'За всё время'
+    date_today: Сегодня
+    date_last_7: 'Последние 7 дней'
+    date_last_30: 'Последние 30 дней'
+    date_custom: 'Произвольный период'
+    date_from: От
+    date_to: До
+    apply_filters: Применить
+    search_placeholder: 'Поиск по пользователю...'
+    col_date: Дата
+    col_user: Пользователь
+    col_action: Действие
+    col_entity: Объект
+    col_ip: IP-адрес
+    col_details: Подробности
+impersonation:
+    viewing_as: Имперсонация
+    return: 'Вернуться в админку'

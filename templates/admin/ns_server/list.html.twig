@@ -1,0 +1,178 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'admin.ns_server.title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'admin.ns_server.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'admin.ns_server.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+{% if servers is not empty %}
+    {% from 'components/button.html.twig' import button_link %}
+    {{ button_link('admin.ns_server.create_title'|trans, path('admin_ns_server_create'), 'primary', 'default') }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if servers is empty %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'globe',
+        message: 'admin.ns_server.empty'|trans,
+        hint: 'admin.ns_server.empty_hint'|trans,
+        action_label: 'admin.ns_server.create'|trans,
+        action_url: path('admin_ns_server_create'),
+        centered: true,
+    } %}
+{% else %}
+    <div class="mt-2 flow-root">
+        <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+            <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.sort_order'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'common.name'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.hostname'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.ip_address'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.location'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_group.status'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.health'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        {% for server in servers %}
+                        <tr class="hover:bg-gray-50/50">
+                            <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm tabular-nums text-gray-500">{{ server.sort_order|default(0) }}</td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm font-medium text-gray-900">
+                                <a href="{{ path('admin_ns_server_edit', { publicId: public_id('ns_server', server.id) }) }}" class="hover:text-nimisto-600">{{ server.name }}</a>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ server.hostname }}</td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                {{ server.ip_address }}
+                                {% if server.ipv6_address|default('') %}
+                                    <span class="block text-xs text-gray-400">{{ server.ipv6_address }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ server.location|default('–') }}</td>
+                            <td class="whitespace-nowrap px-3 py-3">
+                                {% if server.is_active %}
+                                    {% include 'components/badge.html.twig' with { status: 'active' } %}
+                                {% else %}
+                                    {% include 'components/badge.html.twig' with { label: 'status.suspended'|trans, variant: 'neutral' } %}
+                                {% endif %}
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-3">
+                                {% if not server.is_active %}
+                                    <span class="text-sm text-gray-400">{{ '–' }}</span>
+                                {% else %}
+                                    {% set health_checked = server.health_checked_at
+                                        ? 'admin.ns_server.health_checked_at'|trans({ '%time%': server.health_checked_at|date('Y-m-d H:i') ~ ' UTC' })
+                                        : 'admin.ns_server.health_never_checked'|trans %}
+                                    {% if server.health_status == 'ok' %}
+                                        <span title="{{ health_checked }}">{% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_ok'|trans, variant: 'success' } %}</span>
+                                    {% elseif server.health_status == 'error' %}
+                                        <span title="{{ server.health_error ?: health_checked }}">{% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_error'|trans, variant: 'danger' } %}</span>
+                                    {% else %}
+                                        <span title="{{ health_checked }}">{% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_unknown'|trans, variant: 'neutral' } %}</span>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                            <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                {% set server_pid = public_id('ns_server', server.id) %}
+                                <div class="flex justify-end">
+                                    <button type="button"
+                                            popovertarget="ns-server-menu-{{ server_pid }}"
+                                            style="anchor-name: --ns-server-anchor-{{ server_pid }}"
+                                            class="flex items-center rounded-full text-gray-400 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                        <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                        <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM11.5 15.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="ns-server-menu-{{ server_pid }}"
+                                     popover x-data
+                                     style="position-anchor: --ns-server-anchor-{{ server_pid }}; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0 0;"
+                                     class="w-56 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+                                    <a href="{{ path('admin_ns_server_edit', { publicId: server_pid }) }}"
+                                       class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                        {{ 'common.edit'|trans }}
+                                    </a>
+                                    <div class="my-1 border-t border-gray-100"></div>
+                                    <button type="button"
+                                            popovertarget="ns-server-menu-{{ server_pid }}" popovertargetaction="hide"
+                                            @click="$dispatch('open-modal', 'delete-server-{{ server_pid }}')"
+                                            class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                        {{ 'common.delete'|trans }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% for server in servers %}
+        {% include 'components/confirm_dialog.html.twig' with {
+            id: 'delete-server-' ~ public_id('ns_server', server.id),
+            title: 'admin.ns_server.confirm_delete_title'|trans,
+            message: 'admin.ns_server.confirm_delete'|trans({ '%name%': server.name }),
+            confirm_text: server.hostname,
+            action_url: path('admin_ns_server_delete', { publicId: public_id('ns_server', server.id) }),
+            action_label: 'common.delete'|trans,
+            csrf_token_id: 'delete-server-' ~ public_id('ns_server', server.id),
+        } %}
+    {% endfor %}
+
+    <div class="mt-8 rounded-lg border border-gray-200 bg-white p-5">
+        <h3 class="text-sm font-medium text-gray-900">{{ 'admin.ns_server.axfr_title'|trans }}</h3>
+        <p class="mt-1 text-sm text-gray-500">{{ 'admin.ns_server.axfr_description'|trans }}</p>
+
+        <div class="mt-4">
+            {% if axfr_ips is not empty %}
+                <div class="flex items-baseline gap-2">
+                    <span class="text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_server.axfr_ips'|trans }}:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for ip in axfr_ips %}
+                            <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">{{ ip }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-sm text-gray-500">{{ 'admin.ns_server.axfr_no_slaves'|trans }}</p>
+            {% endif %}
+        </div>
+
+        <div class="mt-3">
+            {% if axfr_status == 'synced' %}
+                <span class="inline-flex items-center gap-1 text-xs text-green-700">
+                    <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                    {{ 'admin.ns_server.axfr_synced'|trans }}
+                </span>
+            {% elseif axfr_status == 'pending' %}
+                <span class="inline-flex items-center gap-1 text-xs text-amber-600">
+                    <svg class="size-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                    {{ 'admin.ns_server.axfr_syncing'|trans }}
+                </span>
+            {% else %}
+                <span class="inline-flex items-center gap-1 text-xs text-gray-400">
+                    <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+                    {{ 'admin.ns_server.axfr_unavailable'|trans }}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

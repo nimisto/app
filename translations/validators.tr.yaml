@@ -1,0 +1,49 @@
+# Turkish translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Lütfen geçerli bir alan adı girin (örn. example.com).'
+    hostname:
+        invalid: 'Lütfen geçerli bir sunucu adı girin.'
+        too_long: 'Sunucu adı 253 karakterden uzun olamaz.'
+    ttl:
+        invalid: 'TTL 0 ile 2147483647 arasında olmalıdır.'
+        out_of_range: 'TTL 60 saniye ile 7 gün arasında olmalıdır.'
+    caa_tag:
+        invalid: 'CAA etiketi issue, issuewild veya iodef olmalıdır.'
+    record:
+        invalid: 'DNS kaydı geçersiz.'
+    email:
+        domain_not_found: 'E-posta alan adı mevcut değil veya posta alamıyor.'
+        already_exists: 'Bu e-posta adresi zaten kayıtlı.'
+    password:
+        too_short: 'Şifre en az 8 karakter uzunluğunda olmalıdır.'
+        too_weak: 'Şifre en az bir harf ve bir rakam içermelidir.'
+        min_length: 'Şifre en az 10 karakter uzunluğunda olmalıdır.'
+        needs_lowercase: 'Şifre en az bir küçük harf içermelidir.'
+        needs_uppercase: 'Şifre en az bir büyük harf içermelidir.'
+        needs_digit: 'Şifre en az bir rakam içermelidir.'
+        needs_special: 'Şifre en az bir özel karakter içermelidir.'
+        too_common: 'Bu şifre çok yaygın. Lütfen daha özgün bir şifre seçin.'
+    ip_address:
+        invalid: 'Lütfen geçerli bir IP adresi girin.'
+        invalid_v4: 'Lütfen geçerli bir IPv4 adresi girin.'
+        invalid_v6: 'Lütfen geçerli bir IPv6 adresi girin.'
+    slug:
+        invalid: 'Slug sadece küçük harfler, rakamlar ve tire içerebilir.'
+        too_long: 'Slug %max% karakterden uzun olamaz.'
+    port:
+        invalid: 'Port 1 ile 65535 arasında olmalıdır.'
+    numeric:
+        required: 'Bu alan gereklidir.'
+        must_be_positive: 'Değer sıfır veya pozitif olmalıdır.'
+        must_be_greater_than_zero: 'Değer sıfırdan büyük olmalıdır.'
+        out_of_range: 'Değer izin verilen aralığın dışında.'
+        invalid: 'Lütfen geçerli bir sayı girin.'
+    string:
+        required: 'Bu alan gereklidir.'
+        too_long: 'Değer %max% karakterden uzun olamaz.'
+        contains_html: 'HTML etiketlerine izin verilmez.'
+    fqdn:
+        invalid: 'Lütfen geçerli bir tam alan adı girin.'
+        too_long: 'Alan adı 253 karakterden uzun olamaz.'

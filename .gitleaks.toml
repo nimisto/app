@@ -1,0 +1,15 @@
+# Secret scan: gitleaks dir . --redact
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of source strings, not secrets"
+paths = ['''translations/\.translation-state\.yaml$''']
+
+[[allowlists]]
+description = "Placeholders of the documentation and of the test environment"
+regexTarget = "line"
+regexes = [
+    '''X-API-Key: YOUR_API_KEY''',
+    '''id="0123456789abcdef0123456789abcdef0123456789abcdef"''',
+]

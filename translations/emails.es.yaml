@@ -1,0 +1,71 @@
+email:
+    common:
+        alert_reason: "Recibe este mensaje porque su dirección está configurada como destinataria de las alertas del sistema."
+        rights: 'Todos los derechos reservados.'
+        reference: Ref
+        reason_default: 'Este correo electrónico fue enviado a %email% como parte de la actividad de su cuenta.'
+    welcome:
+        subject: 'Bienvenido a Nimisto'
+        heading: ¡Bienvenido!
+        greeting: 'Hola %name%,'
+        body: 'Su correo electrónico ha sido verificado y su cuenta ya está activa. Puede comenzar a gestionar sus zonas DNS de inmediato.'
+        button: 'Ir al panel'
+        footer: 'Gracias por elegir nuestro servicio.'
+        reason: 'Este correo electrónico fue enviado a %email% porque su cuenta fue verificada correctamente.'
+    verification:
+        subject: 'Verifique su dirección de correo electrónico'
+        heading: 'Verifique su correo electrónico'
+        greeting: 'Hola %name%,'
+        body: 'Verifique su dirección de correo electrónico haciendo clic en el botón de abajo.'
+        action: 'Verificar correo electrónico'
+        link_hint: 'O copie y pegue este enlace en su navegador:'
+        reason: 'Este correo electrónico fue enviado a %email% porque creó una cuenta y necesita verificar su dirección de correo electrónico.'
+    password_reset:
+        subject: 'Restablecer su contraseña'
+        heading: 'Restablecer su contraseña'
+        greeting: 'Hola %name%,'
+        body: 'Recibe este correo porque hemos recibido una solicitud de restablecimiento de contraseña para su cuenta.'
+        action: 'Restablecer contraseña'
+        link_hint: 'O copie y pegue este enlace en su navegador:'
+        expiry: 'Este enlace expirará en 1 hora.'
+        ignore: 'Si no solicitó un restablecimiento de contraseña, no es necesario realizar ninguna acción.'
+        reason: 'Este correo electrónico fue enviado a %email% porque se solicitó un restablecimiento de contraseña para su cuenta.'
+    account_suspended:
+        subject: 'Su cuenta ha sido suspendida'
+        heading: 'Cuenta suspendida'
+        greeting: 'Hola %name%,'
+        body: 'Su cuenta ha sido suspendida por falta de pago. Sus zonas DNS ya no están siendo servidas.'
+        contact: 'Contacte con soporte o realice un pago para reactivar su cuenta.'
+        action: 'Contactar con soporte'
+        reason: 'Este correo electrónico fue enviado a %email% porque su cuenta ha sido suspendida.'
+    account_reactivated:
+        subject: 'Su cuenta ha sido reactivada'
+        heading: 'Cuenta reactivada'
+        greeting: 'Hola %name%,'
+        body: 'Su cuenta ha sido reactivada. Todas sus zonas DNS están activas y siendo servidas nuevamente.'
+        action: 'Iniciar sesión en su cuenta'
+        reason: 'Este correo electrónico fue enviado a %email% porque su cuenta ha sido reactivada.'
+
+    zones_removed:
+        subject: "Sus zonas DNS han sido eliminadas"
+        heading: Zonas DNS eliminadas
+        greeting: "Hola, %name%:"
+        body: "Se han eliminado de nuestros servidores de nombres %count% zona(s) DNS vinculada(s) a su cuenta."
+        data_note: "Los datos restantes de las zonas se borrarán más adelante. Si esto no era lo previsto, contacte con soporte."
+        action: Abrir panel de control
+        reason: "Este correo se envió a %email% porque se eliminaron zonas DNS de su cuenta."
+
+    ns_server_health:
+        subject: "Servidor NS inaccesible: %count% servidor(es) PowerDNS caído(s)"
+        heading: "PowerDNS del servidor NS inaccesible"
+        intro: "La comprobación automática del %date% no pudo acceder a la API de PowerDNS en %count% servidor(es) NS activo(s). Los servidores afectados se enumeran abajo."
+        failures: "%count% comprobación(es) fallida(s) consecutiva(s)"
+        how_to: "Compruebe el estado del servidor en el panel de administración en Servidores NS, o ejecute la prueba de conexión manual en el servidor afectado."
+    system_alert:
+        checked_at: "Comprobado el %date%."
+    dns_health:
+        subject: "Comprobación DNS: %count% problema(s) encontrado(s)"
+        heading: "La comprobación DNS encontró problemas"
+        intro: "La comprobación DNS automática del %date% informó de %count% problema(s). Detalles abajo; diagnóstico completo en la página Problemas del panel."
+        powerdns_unreachable_label: "PowerDNS inaccesible"
+        zone_problems_label: "Problemas de consistencia de zonas"

@@ -1,0 +1,49 @@
+# French translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Veuillez saisir un nom de domaine valide (ex. : example.com).'
+    hostname:
+        invalid: "Veuillez saisir un nom d'hôte valide."
+        too_long: "Le nom d'hôte ne peut pas dépasser 253 caractères."
+    ttl:
+        invalid: 'Le TTL doit être compris entre 0 et 2147483647.'
+        out_of_range: 'Le TTL doit être compris entre 60 secondes et 7 jours.'
+    caa_tag:
+        invalid: 'Le tag CAA doit être issue, issuewild ou iodef.'
+    record:
+        invalid: "L'enregistrement DNS est invalide."
+    email:
+        domain_not_found: "Le domaine de l'adresse e-mail n'existe pas ou ne peut pas recevoir de courrier."
+        already_exists: 'Cette adresse e-mail est déjà enregistrée.'
+    password:
+        too_short: 'Le mot de passe doit contenir au moins 8 caractères.'
+        too_weak: 'Le mot de passe doit contenir au moins une lettre et un chiffre.'
+        min_length: 'Le mot de passe doit contenir au moins 10 caractères.'
+        needs_lowercase: 'Le mot de passe doit contenir au moins une lettre minuscule.'
+        needs_uppercase: 'Le mot de passe doit contenir au moins une lettre majuscule.'
+        needs_digit: 'Le mot de passe doit contenir au moins un chiffre.'
+        needs_special: 'Le mot de passe doit contenir au moins un caractère spécial.'
+        too_common: 'Ce mot de passe est trop courant. Veuillez choisir un mot de passe plus unique.'
+    ip_address:
+        invalid: 'Veuillez saisir une adresse IP valide.'
+        invalid_v4: 'Veuillez saisir une adresse IPv4 valide.'
+        invalid_v6: 'Veuillez saisir une adresse IPv6 valide.'
+    slug:
+        invalid: 'Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets.'
+        too_long: 'Le slug ne peut pas dépasser %max% caractères.'
+    port:
+        invalid: 'Le port doit être compris entre 1 et 65535.'
+    numeric:
+        required: 'Ce champ est obligatoire.'
+        must_be_positive: 'La valeur doit être zéro ou positive.'
+        must_be_greater_than_zero: 'La valeur doit être supérieure à zéro.'
+        out_of_range: 'La valeur est en dehors de la plage autorisée.'
+        invalid: 'Veuillez saisir un nombre valide.'
+    string:
+        required: 'Ce champ est obligatoire.'
+        too_long: 'La valeur ne peut pas dépasser %max% caractères.'
+        contains_html: 'Les balises HTML ne sont pas autorisées.'
+    fqdn:
+        invalid: 'Veuillez saisir un nom de domaine pleinement qualifié valide.'
+        too_long: 'Le nom de domaine ne peut pas dépasser 253 caractères.'

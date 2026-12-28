@@ -1,0 +1,896 @@
+nav:
+    dashboard: 'Kontrol Paneli'
+    dns: DNS
+    zones: 'DNS Bölgeleri'
+    settings: Ayarlar
+    account: Hesap
+    profile: Profil
+    api_keys: 'API Anahtarları'
+    webhooks: "Webhook'lar"
+    api_logs: 'API Günlükleri'
+    monitoring: İzleme
+    ns_aliases: 'NS Takma Adları'
+    security: Güvenlik
+    integrations: Entegrasyonlar
+    notifications: Bildirimler
+    admin: Yönetim
+    admin_users_access: 'Kullanıcılar ve Erişim'
+    admin_dns: DNS
+    admin_system: Sistem
+    admin_users: Kullanıcılar
+    admin_ns_groups: 'NS Grupları ve Sunucular'
+    admin_ns_servers: 'NS Sunucuları'
+    admin_blacklist: 'DNS Kara Listesi'
+    admin_problems: "DNS Sorunları"
+    admin_audit_log: 'Denetim Günlüğü'
+    admin_api_logs: 'API Günlükleri'
+    admin_analytics: Analitik
+    admin_settings: 'Sistem Ayarları'
+    admin_user_groups: 'Kullanıcı Grupları'
+    activity: Etkinlik
+common:
+    save: Kaydet
+    saving: Kaydediliyor...
+    validation_failed: Kaydedilemedi. Lütfen işaretli alanları düzeltip tekrar deneyin.
+    save_and_close: 'Kaydet ve kapat'
+    cancel: İptal
+    close: Kapat
+    delete: Sil
+    deleting: Siliniyor...
+    create: Oluştur
+    creating: Oluşturuluyor...
+    resolving: Çözümleniyor...
+    edit: Düzenle
+    loading: Yükleniyor...
+    confirm: 'Emin misiniz?'
+    actions: İşlemler
+    search: Ara...
+    view_all: 'Tümünü görüntüle'
+    no_results: 'Sonuç bulunamadı.'
+    try_different_filters: 'Arama veya filtre kriterlerinizi değiştirmeyi deneyin.'
+    clear_all_filters: 'Tüm filtreleri temizle'
+    per_page: 'sayfa başına'
+    showing_results: '%from%–%to% arası gösteriliyor, toplam %total%'
+    previous: Önceki
+    next: Sonraki
+    pagination: Sayfalama
+    type_to_confirm: 'Onaylamak için "%text%" yazın:'
+    name: Ad
+    notes: Notlar
+    view: Görüntüle
+    dismiss: Kapat
+    toast_success: Başarılı
+    toast_error: Hata
+    toast_warning: Uyarı
+    toast_info: Bilgi
+    all_statuses: 'Tüm durumlar'
+    all_types: 'Tüm türler'
+    all_roles: 'Tüm roller'
+    all_user_groups: 'Tüm kullanıcı grupları'
+    none: Yok
+    sort: Sıralama
+    sort_newest: 'En yeni'
+    sort_oldest: 'En eski'
+    sort_name_asc: 'Ad A–Z'
+    sort_name_desc: 'Ad Z–A'
+    sort_pattern_asc: 'Desen A–Z'
+    sort_pattern_desc: 'Desen Z–A'
+    clear_all: 'Tümünü temizle'
+    remove: Kaldır
+    back_to_dashboard: 'Kontrol paneline dön'
+    status: Durum
+    open_menu: 'Menüyü aç'
+    filter: Filtre
+    clear: Temizle
+    copy: Kopyala
+    copied: Kopyalandı!
+    csrf_error: 'Geçersiz güvenlik jetonu. Lütfen tekrar deneyin.'
+    rate_limit_exceeded: 'Çok fazla istek. Lütfen daha sonra tekrar deneyin.'
+search:
+    placeholder: 'Bölge, sayfa ara...'
+    type_zone: Bölge
+    type_page: Sayfa
+    hint_navigate: gezin
+    hint_open: aç
+auth:
+    account_suspended: 'Hesabınız askıya alınmış.'
+    account_deleted: 'Bu hesap silinmiş.'
+    login: 'Giriş yap'
+    register: 'Hesap oluştur'
+    logout: 'Çıkış yap'
+    forgot_password: 'Şifrenizi mi unuttunuz?'
+    email: E-posta
+    email_placeholder: siz@example.com
+    password: Şifre
+    password_confirm: 'Şifreyi onaylayın'
+    password_toggle: 'Parolayı göster veya gizle'
+    new_password: 'Yeni şifre'
+    name: 'Ad Soyad'
+    remember_me: 'Beni hatırla'
+    login_title: 'Hesabınıza giriş yapın'
+    login_subtitle: 'Hesabınıza erişmek için kimlik bilgilerinizi girin'
+    register_title: 'Hesabınızı oluşturun'
+    register_subtitle: 'Başlamak için bilgilerinizi doldurun'
+    forgot_title: 'Şifrenizi mi unuttunuz?'
+    forgot_subtitle: 'E-posta adresinizi girin, size bir sıfırlama bağlantısı gönderelim'
+    reset_title: 'Şifrenizi sıfırlayın'
+    reset_subtitle: 'Aşağıya yeni şifrenizi girin'
+    reset_password: 'Şifreyi sıfırla'
+    send_reset_link: 'Sıfırlama bağlantısı gönder'
+    tagline: 'DNS yönetimi artık çok kolay'
+    description: 'DNS bölgelerinizi güçlü ve kullanımı kolay bir kontrol paneli ile yönetin. Geliştiriciler ve ekipler için tasarlandı.'
+    back_to_login: 'Giriş sayfasına dön'
+    no_account: 'Hesabınız yok mu?'
+    have_account: 'Zaten bir hesabınız var mı?'
+    registration_success: 'Hesap başarıyla oluşturuldu. Artık giriş yapabilirsiniz.'
+    registration_verify_email: 'Hesap oluşturuldu. Lütfen e-posta adresinizi doğrulamak için gelen kutunuzu kontrol edin.'
+    email_verified: 'E-posta adresiniz doğrulandı. Artık giriş yapabilirsiniz.'
+    verification_token_invalid: 'Bu doğrulama bağlantısı geçersiz veya süresi dolmuş.'
+    reset_link_sent: 'Bu e-posta adresine ait bir hesap varsa şifre sıfırlama bağlantısı gönderdik.'
+    password_reset_success: 'Şifreniz sıfırlandı. Artık giriş yapabilirsiniz.'
+    reset_token_invalid: 'Bu sıfırlama bağlantısı geçersiz veya süresi dolmuş.'
+    invalid_csrf: 'Geçersiz güvenlik jetonu. Lütfen tekrar deneyin.'
+    email_required: 'E-posta adresi gereklidir.'
+    email_invalid: 'Lütfen geçerli bir e-posta adresi girin.'
+    email_already_exists: 'Bu e-posta adresine ait bir hesap zaten mevcut.'
+    name_required: 'Ad gereklidir.'
+    password_required: 'Şifre gereklidir.'
+    password_min_length: 'Şifre en az 10 karakter olmalıdır.'
+    passwords_do_not_match: 'Şifreler eşleşmiyor.'
+    account_cancelled: 'Hesabınız iptal edilmiş.'
+    register_success_title: 'Hesap oluşturuldu'
+    register_success_message: 'Hesabınız başarıyla oluşturuldu. Artık giriş yapabilirsiniz.'
+    register_success_verify_message: 'Hesabınız oluşturuldu. Lütfen gelen kutunuzu kontrol edin ve e-posta adresinizi doğrulamak için doğrulama bağlantısına tıklayın.'
+    didnt_receive_email: 'E-postayı almadınız mı?'
+    resend_link: 'Doğrulama bağlantısını tekrar gönder'
+    resend_verification_title: 'Doğrulama e-postasını tekrar gönder'
+    resend_verification_subtitle: 'E-posta adresinizi girin, size yeni bir doğrulama bağlantısı gönderelim.'
+    resend_verification_button: 'Doğrulama e-postasını tekrar gönder'
+    resend_verification_sent: 'Bu e-posta adresine ait bir hesap varsa ve doğrulama gerekiyorsa, yeni bir doğrulama bağlantısı gönderdik.'
+    resend_verification_sent_success: 'Doğrulama e-postası başarıyla gönderildi.'
+    resend_rate_limit: 'Lütfen başka bir doğrulama e-postası istemeden önce bir dakika bekleyin.'
+    resend_available_in: 'Tekrar gönderme şu süre sonra kullanılabilir: '
+    seconds_short: sn
+    sending: Gönderiliyor...
+    verification_required_title: 'E-postanızı doğrulayın'
+    verification_required_message: 'Hesabınıza erişmek için lütfen gönderdiğimiz bağlantıya tıklayarak e-posta adresinizi doğrulayın:'
+    check_spam_folder: 'E-postayı göremiyorsanız spam klasörünüzü kontrol edin.'
+    registration_disabled_title: 'Kayıt kapatıldı'
+    registration_disabled_message: 'Yeni hesap kaydı şu anda devre dışıdır. Erişim için lütfen yöneticiyle iletişime geçin.'
+status:
+    active: Aktif
+    inactive: Pasif
+    suspended: 'Askıya alınmış'
+    pending: Beklemede
+    expired: 'Süresi dolmuş'
+    failed: Başarısız
+    completed: Tamamlandı
+    pending_delete: 'Silinmeyi bekliyor'
+    processing: İşleniyor
+
+error:
+    back_home: 'Kontrol Paneline Dön'
+    generic_title: Hata
+    generic_message: 'Bir hata oluştu. Lütfen daha sonra tekrar deneyin.'
+    quota_exceeded: '%resource% için %limit% sınırına ulaştınız. Sınırı artırmak için yöneticinize başvurun.'
+    403_title: 'Erişim Engellendi'
+    403_message: 'Bu sayfaya erişim izniniz yok.'
+    404_title: 'Sayfa Bulunamadı'
+    404_message: 'Aradığınız sayfa mevcut değil veya taşınmış.'
+    429_title: 'Çok Fazla İstek'
+    429_message: 'Çok fazla istek gönderdiniz. Lütfen bir süre bekleyip tekrar deneyin.'
+    500_title: 'Sunucu Hatası'
+    500_message: 'Dahili bir hata oluştu. Ekibimiz bilgilendirildi.'
+    503_title: 'Hizmet Kullanılamıyor'
+    503_message: 'Hizmet geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.'
+    maintenance_title: 'Bakım Çalışması'
+    maintenance_message: 'Hizmeti iyileştirmek için planlı bakım çalışması yapıyoruz. Lütfen kısa süre sonra tekrar kontrol edin.'
+    try_again: 'Tekrar Dene'
+    unexpected_with_ref: 'Bir hata oluştu. Hata kodu: %ref%. Sorun devam ederse desteğe başvurun.'
+    unauthorized: 'Devam etmek için giriş yapın.'
+    dns_server_unavailable: 'DNS sunucusu geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin.'
+    network: 'Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.'
+dashboard:
+    title: 'Kontrol Paneli'
+    welcome: 'Tekrar hoş geldiniz, %name%'
+    welcome_message: 'DNS bölgelerinizle ilgili son durum.'
+    total_zones: 'Toplam bölge'
+    total_records: 'Toplam kayıt'
+    queries_this_month: 'Bu ayki sorgular'
+    admin:
+        attention_needed: 'Dikkatinizi gerektiren öğeler'
+        suspended_users: '%count% askıya alınmış kullanıcı'
+        active_users: 'Aktif kullanıcılar'
+        new_users: 'Bu ay yeni kullanıcılar'
+        active_zones: 'Aktif bölgeler'
+        new_zones: 'Bu ay yeni bölgeler'
+        vs_last_month: 'geçen aya göre'
+        of_total: 'toplam %total% içinden'
+        user_growth_chart: 'Kullanıcı artışı'
+        recent_signups: 'Son kayıtlar'
+        no_chart_data: 'Grafiği görüntülemek için henüz yeterli veri yok.'
+zone:
+    title: 'DNS Bölgeleri'
+    add: 'Bölge Ekle'
+    create_title: 'Bölge Ekle'
+    created: '"%name%" bölgesi başarıyla oluşturuldu.'
+    deleted: 'Bölge silindi.'
+    not_found: 'Bölge bulunamadı.'
+    confirm_delete: '"%name%" bölgesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.'
+    confirm_delete_title: 'Bölgeyi sil'
+    empty: 'Henüz DNS bölgesi yok'
+    empty_hint: 'İlk DNS bölgenizi ekleyerek başlayın'
+    empty_action: 'İlk bölgenizi ekleyin'
+    creation_unavailable: 'Bölge oluşturma geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.'
+    creation_unavailable_hint: 'Bölge oluşturma geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin'
+    ns_group: 'NS Grubu'
+    ns_group_change:
+        action: 'NS grubunu değiştir'
+        title: 'NS grubunu değiştir'
+        description: '%name% alanına hizmet verecek ad sunucusu grubunu seçin.'
+        registrar_notice: 'Değişiklikten sonra kayıt kuruluşunuzdaki ad sunucularını güncelleyin. Önceki ad sunucuları %days% gün daha yanıt vermeyi sürdürür.'
+        axfr_notice: 'Aktarım kaynak adresleri değişiyor. Onaylamadan önce bu adreslere birincil DNS sunucunuzdaki allow-transfer listesinde izin verin:'
+        acknowledge: 'Yeni aktarım kaynak adreslerine birincil DNS sunucumda izin verdim.'
+        success: 'NS grubu değiştirildi.'
+        queued: 'NS grubu değiştirildi. Ad sunucuları güncelleniyor ve kısa süre içinde eşitlenecek.'
+        failed: 'NS grubu değiştirilemedi. Lütfen tekrar deneyin.'
+        invalid: 'Bu NS grubu bu bölge için kullanılamaz.'
+    field:
+        domain: 'Alan adı'
+        domain_placeholder: 'örn. example.com'
+        type: Tür
+        status: Durum
+        created: Oluşturulma
+        updated: Güncellenme
+        user: Kullanıcı
+    form:
+        details: 'Bölge bilgileri'
+        details_description: 'Bölge için alan adını girin ve bir NS grubu seçin.'
+        ns_group_hint: 'Bu bölgeye hizmet verecek ad sunucuları.'
+        ns_group_hint_slave: 'Birincil DNS sunucunuz, bu grubun kaynak adreslerinden bölge aktarımına (AXFR) izin vermelidir:'
+        ns_group_axfr_unknown: 'Bu grup için henüz bir aktarım kaynak adresi tanımlanmadı. Bölgeyi oluşturmadan önce destek ekibiyle iletişime geçin.'
+        reverse_hint: 'Ters (PTR) bölgeye mi ihtiyacınız var? Bir IP adresinden oluşturun.'
+        reverse_link: 'Ters bölge oluştur'
+    type_master: 'Birincil'
+    type_master_description: 'Birincil kayıtlar sizin tarafınızdan yönetilen bölge.'
+    type_slave: 'İkincil'
+    type_slave_description: 'Kayıtlar harici birincil sunucudan otomatik olarak senkronize edilir.'
+    master_ip: 'Birincil sunucu IP'
+    master_ip_placeholder: 'örn. 192.168.1.1'
+    read_only: 'Salt okunur'
+    read_only_hint: 'Kayıtlar birincil sunucu tarafından yönetilir ve burada düzenlenemez.'
+    slave_sync_pending: 'Birincil sunucudan eşitleniyor'
+    slave_sync_pending_hint: 'Kayıtlar, birincil sunucudan ilk bölge aktarımından sonra görünür. Sayfayı birkaç saniye içinde yenileyin; aktarımı İşlemler menüsünden de başlatabilirsiniz.'
+    slave_no_transfer_title: "Bölge aktarımı alınmadı"
+    slave_no_transfer_message: "Bu ikincil bölgede henüz kayıt yok. Boş kalırsa, birincil DNS sunucunuz Nimisto'e bölge aktarımını (AXFR) reddediyordur."
+    slave_no_transfer_action: "Birincil DNS sunucunuzdaki allow-transfer listesine bu Nimisto adreslerini ekleyin:"
+    retransfer:
+        action: 'Yeniden Aktar'
+        success: 'Bölge yeniden aktarımı başarıyla başlatıldı.'
+        failed: 'Bölge yeniden aktarımı başlatılamadı. Lütfen tekrar deneyin.'
+    import:
+        title: 'Bölge İçe Aktar'
+        source: 'Bölge verileri'
+        source_description: 'Bir BIND bölge dosyası yükleyin veya bölge içeriğini aşağıya yapıştırın.'
+        file: 'Bölge dosyası yükle'
+        upload_file: 'Dosya yükleyin'
+        or_drag: 'veya sürükleyip bırakın'
+        file_types: 'BIND bölge dosyaları (.zone, .txt, .bind)'
+        paste: 'Bölge içeriğini yapıştır'
+        paste_placeholder: |-
+            ; Örnek BIND bölge dosyası
+            $TTL 3600
+            @ IN SOA ns1.example.com. admin.example.com. ...
+        paste_hint: 'Dosya yüklemek yerine BIND formatında bölge içeriğini yapıştırabilirsiniz'
+        options: 'İçe aktarma seçenekleri'
+        options_description: 'İsteğe bağlı olarak bölge dosyasından algılanan alan adını geçersiz kılabilirsiniz.'
+        domain_override: 'Alan adı geçersiz kılma'
+        domain_override_placeholder: 'örn. example.com (otomatik algılama için boş bırakın)'
+        domain_override_hint: 'Bölge dosyasından alan adının otomatik algılanması için boş bırakın'
+        ns_group_hint: 'Bu bölge için hangi NS grubunun kullanılacağını seçin'
+        submit: 'Bölgeyi İçe Aktar'
+        success: 'Bölge %count% kayıt ile başarıyla içe aktarıldı.'
+        partial_errors: '%count% kayıt içe aktarılamadı.'
+        file_too_large: "Yüklenen dosya çok büyük. İzin verilen maksimum boyut 2 MB'dir."
+        invalid_file_type: 'Geçersiz dosya türü. İzin verilen türler: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: 'Lütfen bir bölge dosyası yükleyin veya bölge içeriği yapıştırın.'
+            domain_required: 'Alan adı algılanamadı. Lütfen bir alan adı belirtin.'
+    export:
+        title: 'Bölgeyi Dışa Aktar'
+        download: 'Dışa Aktar'
+        confirm_message: '%name% için bölge dosyası indirilsin mi? Dosya, tüm DNS kayıtlarını BIND formatında içerecektir.'
+        failed: 'Bölge dışa aktarılamadı. Lütfen tekrar deneyin.'
+    error:
+        name_required: 'Alan adı gereklidir.'
+        name_invalid: 'Lütfen geçerli bir alan adı girin.'
+        already_exists: 'Bu alan adına sahip bir bölgeniz zaten var.'
+        domain_conflict: 'Bu alan adı mevcut bir bölgeyle çakışıyor ve eklenemiyor. Size aitse destek ekibiyle iletişime geçin.'
+        exists_on_server: 'Bu bölge "%server%" DNS sunucusunda zaten mevcut. Başka bir panel örneği tarafından yönetiliyor olabilir.'
+        creation_failed: 'Bölge oluşturulamadı. Lütfen tekrar deneyin.'
+        deletion_failed: 'Bölge silinemedi. Lütfen tekrar deneyin.'
+        master_ip_invalid: 'Lütfen geçerli bir birincil sunucu IP adresi girin.'
+        ns_group_unavailable: 'Bu NS grubu hesabınız için kullanılabilir değil.'
+        domain_blacklisted: 'Bu alan adı ayrılmış veya kara listede olduğu için eklenemez.'
+        zone_suspended: 'Bu bölge askıya alınmış ve düzenlenemez.'
+        slave_zones_not_available: 'İkincil bölgeler hesabınız için etkin değil.'
+    sync:
+        pending: 'Senkronizasyon bekliyor'
+        pending_short: Bekliyor
+        syncing: 'DNS sunucularına senkronize ediliyor...'
+        syncing_short: 'Senkronize ediliyor'
+        synced: 'Senkronize edildi'
+        failed: 'Senkronizasyon başarısız'
+        failed_short: Başarısız
+    nameservers: 'Ad sunucuları'
+    propagation:
+        check: 'Yayılımı Kontrol Et'
+        recheck: 'Tekrar kontrol et'
+        checking: 'Kontrol ediliyor...'
+        synced: Senkronize
+        missing: Eksik
+        error: Hata
+        pending: Beklemede
+        title: 'DNS Yayılımı'
+        description: 'DNS bölgenizin tüm ad sunucularına yayılıp yayılmadığını kontrol edin. Bu, tüm NS sunucularının bölge verilerinizin güncel sürümünü alıp sunduğunu doğrular'
+        check_action: 'Yayılımı kontrol et'
+        reason:
+            not_found: Bu sunucuda bölge bulunamadı
+            unauthorized: API kimlik doğrulaması başarısız – sunucunun API anahtarını kontrol edin
+            unreachable: Sunucuya ulaşılamıyor – zaman aşımı veya bağlantı reddedildi
+            server_error: Sunucu hatası (HTTP %code%)
+            api_error: API hatası (HTTP %code%)
+    bulk:
+        selected: seçili
+        delete: 'Seçilenleri sil'
+        none_selected: 'Silmek için bölge seçilmedi.'
+        deleted: '%count% bölge başarıyla silindi.'
+        confirm_title: 'Seçili bölgeleri sil'
+        confirm_message: '%count% seçili bölgeyi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.'
+    suspended_warning_title: 'Bölge askıya alındı'
+    suspended_warning_message: 'Bu bölge askıya alınmıştır. DNS çözümlemesi hâlâ aktif, ancak kayıtları veya ayarları değiştiremezsiniz. Tam erişimi geri kazanmak için lütfen destek ekibiyle iletişime geçin.'
+    pending_delete_warning_title: 'Bölge silinmeyi bekliyor'
+    pending_delete_warning_message: 'Bu bölge silinmek üzere planlanmıştır. DNS sunuculardan kaldırılmıştır. Bu bölgeyi geri yüklemek için destek ekibiyle iletişime geçin.'
+    suspended_cannot_edit: 'Bu bölge askıya alınmış ve düzenlenemez.'
+    sync_pending_warning_title: 'DNS kayıtları güncelleniyor'
+    sync_pending_warning_message: 'Değişiklikleriniz DNS sunucularıyla senkronizasyon için sıraya alındı. Aşağıda gösterilen kayıtlar bunların mevcut durumunu yansıtır ve senkronizasyon tamamlandığında otomatik olarak güncellenir.'
+    sync_failed_warning_title: 'DNS senkronizasyonu başarısız'
+    sync_failed_warning_message: 'Bu bölge DNS sunucularıyla senkronize edilemedi. Ekibimiz otomatik olarak tekrar deneyecektir'
+    clone:
+        title: 'Bölgeyi Kopyala'
+        action: Kopyala
+        description: '"%name%" bölgesinin tüm kayıtlarıyla birlikte yeni bir alan adı altında kopyasını oluşturun.'
+        new_domain: 'Yeni alan adı'
+        success: 'Bölge "%name%" olarak başarıyla kopyalandı.'
+        partial: '"%name%" bölgesi oluşturuldu, ancak DNS kayıtları kopyalanamadı. Lütfen kayıtları manuel olarak ekleyin.'
+        invalid_domain: 'Lütfen geçerli bir alan adı girin.'
+record:
+    title: Kayıtlar
+    add: 'Kayıt Ekle'
+    edit: 'Kaydı Düzenle'
+    create_title: 'Kayıt Ekle'
+    edit_title: 'Kaydı Düzenle'
+    created: 'Kayıt başarıyla oluşturuldu.'
+    updated: 'Kayıt başarıyla güncellendi.'
+    deleted: 'Kayıt silindi.'
+    confirm_delete_title: 'Kaydı sil'
+    confirm_delete: '"%name%" adlı %type% kaydını silmek istediğinizden emin misiniz?'
+    empty: 'Henüz DNS kaydı yok.'
+    details: 'Kayıt bilgileri'
+    details_description: '%zone% için DNS kaydını yapılandırın.'
+    filter:
+        all: Tümü
+        select_type: 'Kayıt türü seçin'
+    field:
+        type: Tür
+        name: Ad
+        name_placeholder: '@ veya alt alan adı'
+        content: İçerik
+        ttl: TTL
+        address: Adres
+        address_placeholder: 'örn. 192.168.1.1'
+        hostname: 'Sunucu adı'
+        hostname_placeholder: 'örn. example.com.'
+        priority: Öncelik
+        mail_server: 'Posta sunucusu'
+        mail_server_placeholder: 'örn. mail.example.com.'
+        value: Değer
+        txt_placeholder: 'örn. v=spf1 include:example.com ~all'
+        weight: Ağırlık
+        port: 'Bağlantı noktası'
+        target: Hedef
+        flags: Bayraklar
+        caa_tag: Etiket
+        caa_value: Değer
+        caa_value_placeholder: 'örn. letsencrypt.org'
+        keytag: 'Anahtar Etiketi'
+        algorithm: Algoritma
+        digest_type: 'Özet Türü'
+        digest: Özet
+        tlsa_usage: Kullanım
+        tlsa_selector: Seçici
+        tlsa_matching_type: 'Eşleşme Türü'
+        certificate: 'Sertifika Verisi'
+    ttl_preset:
+        5m: 5dk
+        1h: 1sa
+        1d: 1g
+    error:
+        name_required: 'Kayıt adı gereklidir.'
+        ttl_invalid: 'TTL 0 ile 2147483647 arasında olmalıdır.'
+        type_invalid: 'Geçersiz kayıt türü.'
+        ipv4_invalid: 'Lütfen geçerli bir IPv4 adresi girin.'
+        ipv6_invalid: 'Lütfen geçerli bir IPv6 adresi girin.'
+        private_ip_not_allowed: 'Özel ve ayrılmış IP adreslerine izin verilmez.'
+        hostname_required: 'Sunucu adı gereklidir.'
+        hostname_invalid: 'Lütfen geçerli bir ana bilgisayar adı girin.'
+        null_mx_priority: 'Null MX (.) öncelik 0 gerektirir.'
+        priority_invalid: 'Öncelik 0 ile 65535 arasında olmalıdır.'
+        value_required: 'Değer gereklidir.'
+        weight_invalid: 'Ağırlık 0 ile 65535 arasında olmalıdır.'
+        port_invalid: 'Port 0 ile 65535 arasında olmalıdır.'
+        flags_invalid: 'Bayraklar 0 ile 255 arasında olmalıdır.'
+        caa_tag_invalid: 'Etiket issue, issuewild veya iodef olmalıdır.'
+        caa_value_invalid: 'CAA değeri boşluk veya tırnak içeremez.'
+        hex_invalid: 'Değer onaltılık bir dize olmalıdır.'
+        keytag_invalid: 'Anahtar etiketi 0 ile 65535 arasında olmalıdır.'
+        algorithm_invalid: 'Algoritma 0 ile 255 arasında olmalıdır.'
+        digest_type_invalid: 'Özet türü 0 ile 255 arasında olmalıdır.'
+        usage_invalid: 'Kullanım 0 ile 3 arasında olmalıdır.'
+        selector_invalid: 'Seçici 0 veya 1 olmalıdır.'
+        matching_type_invalid: 'Eşleşme türü 0 ile 2 arasında olmalıdır.'
+        cname_conflict: 'Bir CNAME kaydı aynı ad üzerindeki diğer kayıtlarla birlikte bulunamaz.'
+        duplicate: "Bu kayıt zaten var."
+        cname_at_apex: 'Bölge tepesinde CNAME kaydı oluşturulamaz.'
+        alias_with_dnssec: 'ALIAS kayıtları DNSSEC etkin bir bölgede çalışmaz. A ve AAAA kayıtlarını kullanın veya DNSSEC''i devre dışı bırakın.'
+        ns_at_apex_not_allowed: 'Bölge kökündeki NS kayıtları ad sunucusu grubu tarafından yönetilir. Bir alt alan adını devretmek için @ dışında bir ad kullanın.'
+        not_found: 'Kayıt bulunamadı.'
+        creation_failed: 'Kayıt oluşturulamadı. Lütfen tekrar deneyin.'
+        update_failed: 'Kayıt güncellenemedi. Lütfen tekrar deneyin.'
+        deletion_failed: 'Kayıt silinemedi. Lütfen tekrar deneyin.'
+        fetch_failed: 'DNS kayıtları yüklenemedi.'
+        txt_too_long: 'TXT kaydı değeri 4096 karakteri aşmamalıdır.'
+        txt_invalid_chars: 'TXT kaydı değeri geçersiz kontrol karakterleri içeriyor.'
+    bulk:
+        delete: 'Seçilenleri sil'
+        none_selected: 'Silmek için kayıt seçilmedi.'
+        deleted: '%count% kayıt başarıyla silindi.'
+        confirm_title: 'Seçili kayıtları sil'
+        confirm_message: '%count% seçili kaydı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.'
+reverse:
+    create_title: 'Ters DNS Bölgesi Oluştur'
+    add: 'Ters bölge'
+    form_title: 'Ters DNS bölgesi'
+    form_description: 'PTR kayıtları için bir ters DNS bölgesi oluşturun. Bölgeyi oluşturmak için bir IP adresi girin.'
+    ip_address: 'IP adresi'
+    ip_placeholder: 'örn. 192.168.1.1'
+    create_action: 'Ters DNS Bölgesi Oluştur'
+    form_prefix: 'Bölge boyutu'
+    prefix_auto: Otomatik
+    prefix_hint: 'Bu bölgenin adres aralığının ne kadarını kapsadığı. Otomatik seçim IPv4 için /24, IPv6 için /48 kullanır. IPv4 /8, /16 ve /24 değerlerini kabul eder; IPv6 4''lük adımlarla /32 ile /64 arasını kabul eder.'
+    forward_hint: 'Bunun yerine bir alan adı için bölge mi gerekiyor?'
+    forward_link: 'Bölge ekle'
+    created: 'Ters DNS bölgesi başarıyla oluşturuldu.'
+    error:
+        ip_required: 'Lütfen geçerli bir IP adresi seçin veya girin.'
+        prefix_invalid: 'Bu bölge boyutu, girdiğiniz IP adresiyle kullanılamaz.'
+dnssec:
+    title: DNSSEC
+    status: 'DNSSEC Durumu'
+    status_description: 'DNSSEC, DNS kayıtlarına kriptografik imzalar ekleyerek DNS verilerinin doğruluğunun doğrulanmasını sağlar'
+    current_status: 'Mevcut durum'
+    enabled: Etkin
+    disabled: 'Devre dışı'
+    enabled_description: 'Bu bölge için DNSSEC etkindir. Güven zincirini tamamlamak için aşağıdaki DS kayıtlarını alan adı kayıt kuruluşunuza ekleyin.'
+    disabled_description: 'Bu bölge için DNSSEC etkin değildir. DNS kayıtlarınıza kriptografik imzalar eklemek için etkinleştirin.'
+    enable_action: 'DNSSEC Etkinleştir'
+    disable_action: 'DNSSEC Devre Dışı Bırak'
+    enabled_success: 'Bu bölge için DNSSEC etkinleştirildi.'
+    disabled_success: 'Bu bölge için DNSSEC devre dışı bırakıldı.'
+    ds_records: 'DS Kayıtları'
+    ds_records_description: 'DNSSEC güven zincirini kurmak için bu DS kayıtlarını alan adı kayıt kuruluşunuza ekleyin.'
+    ds_record_label: 'DS kaydı'
+    recommended: 'Önerilen'
+    full_record: 'Tam kayıt'
+    ds_key_tag: 'Anahtar Etiketi (Key Tag)'
+    ds_digest_type: 'Özet Türü'
+    ds_digest: Özet
+    dnskey: DNSKEY (KSK)
+    dnskey_description: 'Anahtar İmzalama Anahtarının (KSK) genel anahtarı. Bazı kayıt kuruluşları güven zincirini kurmak için DS kaydı yerine DNSKEY ister.'
+    dnskey_flags: Bayraklar
+    dnskey_protocol: Protokol
+    dnskey_public_key: 'Genel Anahtar'
+    algorithm: Algoritma
+    key_rotation: 'Anahtar Rotasyonu'
+    key_rotation_description: 'Rotasyondan sonra bölgeyi bir süre her iki anahtar da imzalar, böylece bölge her zaman geçerli kalır. Ardından eski anahtar otomatik olarak silinir'
+    ksk: 'Anahtar İmzalama Anahtarı (KSK)'
+    ksk_description: 'DNSKEY kayıt kümesini imzalar. Rotasyondan sonra kayıt kuruluşunda DS kayıtlarını güncelleyin'
+    zsk: 'Bölge İmzalama Anahtarı (ZSK)'
+    zsk_description: 'Bölgedeki diğer tüm kayıt kümelerini imzalar. Kayıt kuruluşu güncellemesi gerekmez'
+    rotate_ksk: 'KSK Döndür'
+    rotate_zsk: 'ZSK Döndür'
+    ksk_rotated: 'Yeni KSK oluşturuldu. Şimdi kayıt kuruluşunuzdaki DS kaydını değiştirin.'
+    zsk_rotated: 'Yeni ZSK oluşturuldu. Eski anahtar 7 gün içinde otomatik olarak silinecek.'
+    ksk_completed: 'Rotasyon tamamlandı. Eski KSK 7 gün içinde otomatik olarak silinecek.'
+    rollover:
+        title: 'Kayıt kuruluşunuzdaki DS kaydını değiştirin'
+        description: 'Yeni bir KSK oluşturuldu ve bölgeyi eskisiyle birlikte imzalıyor. Aşağıda gösterilen DS kaydını kayıt kuruluşunuzda eskisinin yerine girin. Yalnızca kayıt kuruluşu kaydı yayımladıktan sonra onaylayın: 7 gün sonra eski anahtar silinir ve yeni DS kaydı olmadan alan adı çözümlenemez.'
+        confirm: 'Yeni DS kaydı yayımlandı'
+        awaiting: 'Kayıt kuruluşunda yeni DS kaydı bekleniyor'
+        retiring: 'Eski anahtar hâlâ imzalıyor ve otomatik olarak silinecek. Bundan sonra yeni bir rotasyon yapılabilir.'
+    error:
+        fetch_failed: 'DNSSEC durumu yüklenemedi.'
+        feature_required: 'DNSSEC hesabınız için etkin değil.'
+        enable_failed: 'DNSSEC etkinleştirilemedi. Lütfen tekrar deneyin.'
+        disable_failed: 'DNSSEC devre dışı bırakılamadı. Lütfen tekrar deneyin.'
+        rotate_failed: 'Anahtar döndürülemedi. Lütfen tekrar deneyin.'
+        alias_records: 'Bölgede imzalanamayan ALIAS kayıtları var. Önce bunları A ve AAAA kayıtlarıyla değiştirin.'
+        rotation_in_progress: 'Bu anahtarın önceki rotasyonu henüz tamamlanmadı.'
+        no_rotation: 'Onay bekleyen bir KSK rotasyonu yok.'
+settings:
+    title: Ayarlar
+    profile_title: Profil
+    security_title: Güvenlik
+    integrations_title: Entegrasyonlar
+    api_keys:
+        title: 'API Anahtarları'
+        create: 'API anahtarı oluştur'
+        create_description: 'Hesabınıza programatik erişim için yeni bir API anahtarı oluşturun.'
+        name: Ad
+        name_placeholder: 'örn. Üretim API'
+        permissions: İzinler
+        permissions_description: 'Bu anahtarın gerçekleştirebileceği işlemleri seçin.'
+        expiration: 'Son kullanma tarihi'
+        expiration_placeholder: YYYY-AA-GG
+        no_expiration: 'Süresiz bir anahtar için boş bırakın.'
+        key_created: 'API anahtarı oluşturuldu'
+        key_created_description: 'Bu anahtarı şimdi kopyalayın. Tekrar görüntüleyemezsiniz.'
+        key_saved_confirmation: 'Bu anahtarı güvenli bir yere kaydettim.'
+        copy_key: Kopyala
+        copied: Kopyalandı!
+        key_prefix: Anahtar
+        created: Oluşturulma
+        last_used: 'Son kullanım'
+        never_used: Hiç
+        expires: Bitiş
+        no_expiration_set: Süresiz
+        revoke: 'İptal et'
+        revoked: 'API anahtarı iptal edildi.'
+        confirm_revoke_title: 'API anahtarını iptal et'
+        confirm_revoke: '"%name%" API anahtarını iptal etmek istediğinizden emin misiniz? Bu anahtarı kullanan uygulamalar derhal erişimi kaybedecektir.'
+        empty: 'Henüz API anahtarı yok'
+        empty_hint: "DNS API'sine programatik erişim için API anahtarları oluşturun"
+        empty_description: 'API ile başlamak için bir API anahtarı oluşturun.'
+        name_required: 'Anahtar adı gereklidir.'
+        name_too_long: 'Anahtar adı en fazla 255 karakter olmalıdır.'
+        permissions_required: 'En az bir izin seçin.'
+        expiration_invalid: 'Geçersiz son kullanma tarihi biçimi.'
+        expiration_past: 'Son kullanma tarihi gelecekte olmalıdır.'
+        feature_required: 'API erişimi hesabınız için etkin değil.'
+        perm:
+            zones_read: 'Bölgeleri oku'
+            zones_read_description: 'DNS bölgelerini ve meta verilerini görüntüle'
+            zones_write: 'Bölgeleri yaz'
+            zones_write_description: 'DNS bölgeleri oluştur, güncelle ve sil'
+            records_read: 'Kayıtları oku'
+            records_read_description: 'Bölgelerdeki DNS kayıtlarını görüntüle'
+            records_write: 'Kayıtları yaz'
+            records_write_description: 'DNS kayıtları oluştur, güncelle ve sil'
+            webhooks_read: 'Webhookları oku'
+            webhooks_read_description: 'Webhook listesini, detaylarını ve teslimat geçmişini görüntüle'
+            webhooks_write: 'Webhookları yaz'
+            webhooks_write_description: 'Webhook oluştur, güncelle, sil ve test et'
+            admin: Tam yönetici erişimi
+            admin_description: 'Yöneticiye özel uç noktalar dahil olmak üzere tam yönetici API erişimi sağlar'
+    webhooks:
+        title: "Webhook'lar"
+        create: 'Webhook Oluştur'
+        created: 'Webhook başarıyla oluşturuldu.'
+        deleted: 'Webhook silindi.'
+        activated: 'Webhook etkinleştirildi.'
+        deactivated: 'Webhook devre dışı bırakıldı.'
+        secret_regenerated: 'Webhook gizli anahtarı yeniden oluşturuldu.'
+        test_sent: 'Test olayı teslimat için kuyruğa alındı.'
+        empty: 'Yapılandırılmış webhook yok.'
+        empty_hint: 'Olaylar gerçekleştiğinde HTTP bildirimleri almak için bir webhook oluşturun.'
+        no_description: 'Adsız webhook'
+        description_col: Açıklama
+        url_col: URL
+        events_col: Olaylar
+        status_col: Durum
+        last_triggered_col: 'Son Tetiklenme'
+        created_col: Oluşturulma
+        events_count: olay
+        url_label: 'Uç Nokta URL'
+        url_required: 'URL gereklidir.'
+        url_invalid: 'Lütfen geçerli bir URL girin.'
+        url_private: 'Özel/yerel URL adreslerine izin verilmez.'
+        description_label: Açıklama
+        description_placeholder: Webhooğum
+        events_label: Olaylar
+        events_required: 'En az bir olay seçin.'
+        limit_reached: 'Maksimum webhook sınırına ulaşıldı.'
+        feature_required: 'Webhook''lar hesabınız için etkin değil.'
+        details: 'Webhook Detayları'
+        configuration: Yapılandırma
+        secret_prefix_label: 'Gizli Anahtar'
+        secret_title: 'Webhook Gizli Anahtarı'
+        secret_warning: 'Bu gizli anahtar yalnızca bir kez gösterilecektir. Şimdi kopyalayın – tekrar görüntüleyemezsiniz.'
+        secret_acknowledge: 'Gizli anahtarı kopyaladım'
+        failure_count: 'Ardışık hatalar'
+        activate: Etkinleştir
+        deactivate: 'Devre Dışı Bırak'
+        send_test: 'Test Olayı Gönder'
+        send_test_title: 'Test olayı gönderilsin mi?'
+        send_test_confirm: 'Bu uç noktaya yapay bir test olayı gönderilecek. Gerçek veri iletilmez.'
+        regenerate_secret: 'Gizli Anahtarı Yeniden Oluştur'
+        regenerate_title: 'Webhook gizli anahtarı yeniden oluşturulsun mu?'
+        regenerate_confirm: 'Emin misiniz? Eski gizli anahtar hemen geçersiz olacaktır.'
+        delete_title: 'Webhook silinsin mi?'
+        delete_confirm: "Bu webhook'u silmek istediğinizden emin misiniz? Tüm teslimat geçmişi kaybolacaktır."
+        activate_title: 'Webhook etkinleştirilsin mi?'
+        activate_confirm: 'Bu webhook yeniden etkinleştirilsin mi? Olaylar tekrar iletilmeye başlayacak.'
+        deactivate_title: 'Webhook devre dışı bırakılsın mı?'
+        deactivate_confirm: 'Bu uç noktaya olay göndermeyi durdurmak istiyor musunuz? Daha sonra yeniden etkinleştirebilirsiniz.'
+        configuration_desc: 'Uç nokta, imza anahtarı ve bu webhook için abone olunan olaylar.'
+        delivery_log_desc: 'Bu uç noktaya yapılan son teslimat denemeleri.'
+        delivery_log: 'Teslimat Günlüğü'
+        delivery_log_hint: "%count% toplam teslimat"
+        event_type: Olay
+        delivery_status: Durum
+        attempts: Denemeler
+        http_status: 'HTTP Durumu'
+        timestamp: Zaman
+        no_deliveries: 'Henüz teslimat yok.'
+    profile_info: 'Profil bilgileri'
+    profile_info_description: 'Adınızı, e-postanızı, dilinizi ve saat diliminizi güncelleyin.'
+    profile_updated: 'Profil başarıyla güncellendi.'
+    language: Dil
+    language_en: İngilizce
+    language_ru: Rusça
+    language_de: Almanca
+    language_tr: Türkçe
+    language_es: İspanyolca
+    language_cs: Çekçe
+    language_pl: Lehçe
+    language_fr: Fransızca
+    language_it: İtalyanca
+    timezone: 'Saat dilimi'
+    invalid_language: 'Geçersiz dil seçimi.'
+    invalid_timezone: 'Geçersiz saat dilimi seçimi.'
+    name_required: 'Ad gereklidir.'
+    email_change_contact_support: 'E-posta adresinizi değiştirmek için lütfen destek ile iletişime geçin.'
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: ISPmanager’daki ikincil bir DNS sunucusunu Nimisto’e bağlayın. ISPmanager birincil sunucu olarak kalır ve her bölgeyi Nimisto’e aktarır; aşağıdaki uç noktayı, entegrasyon kullanıcı adı ve gizli anahtarını kullanarak ikincil ad sunucusu olarak ekleyin.
+        endpoint_label: Uç nokta URL’si
+        endpoint_needs_domain: "API bir alan adı gerektirir. Panel bir alan adı üzerinde çalışmaya başladığında adresi burada görünür."
+        axfr_ip_label: "AXFR kaynak adresleri"
+        axfr_ip_hint: "Birincil DNS sunucunuzda bölge aktarımına (AXFR) yalnızca bu adreslerden izin verin. Aksi halde ikincil bölgeler boş kalır."
+        enable_label: ISPmanager erişimini etkinleştir
+        login_label: Entegrasyon kullanıcı adı
+        login_hint: Otomatik olarak oluşturulur ve ISPmanager’a girilir.
+        login_pending: Gizli anahtarı oluşturduğunuzda bir kullanıcı adı oluşturulur.
+        secret_label: Entegrasyon gizli anahtarı
+        secret_hint: ISPmanager’ın entegrasyon kullanıcı adıyla kullandığı parola. Oluşturulduğunda bir kez gösterilir ve karma (hash) olarak saklanır, bu nedenle bir kopyasını saklayın.
+        secret_none: Henüz gizli anahtar oluşturulmadı.
+        ip_label: İzin verilen IP adresi (isteğe bağlı)
+        ip_hint: Ayarlandığında uç nokta yalnızca bu IP adresinden gelen bağlantıları kabul eder. Herhangi bir adrese izin vermek için boş bırakın.
+        generate_secret: Gizli anahtar oluştur
+        regenerate_secret: Gizli anahtarı yeniden oluştur
+        regenerate_confirm_title: Yeni bir gizli anahtar oluşturulsun mu?
+        regenerate_confirm_message: Bu, yeni bir entegrasyon gizli anahtarı oluşturur ve mevcut olanı geçersiz kılar. Gizli anahtarı ISPmanager'da güncellemeniz gerekir.
+        secret_modal_title: Entegrasyon gizli anahtarı oluşturuldu
+        secret_modal_description: Gizli anahtarınızı şimdi kopyalayın. Güvenlik nedeniyle bir daha gösterilmeyecek.
+        secret_saved_confirmation: Entegrasyon gizli anahtarımı kopyaladım
+        copy_secret: Gizli anahtarı kopyala
+        copied: Kopyalandı
+        saved: Entegrasyon ayarları kaydedildi.
+        secret_generated: Yeni entegrasyon gizli anahtarı oluşturuldu.
+        invalid_ip: Geçerli bir IP adresi girin.
+    delete_account:
+        title: 'Hesabı Sil'
+        description: 'Hesabınızı ve tüm ilişkili verileri kalıcı olarak silin'
+        warning: 'Bu işlem geri alınamaz. Tüm DNS bölgeleriniz kaldırılacak ve hesap verileriniz kalıcı olarak devre dışı bırakılacaktır.'
+        button: 'Hesabımı sil'
+        confirm_title: 'Hesabınız silinsin mi?'
+        confirm_message: 'Bu işlem hesabınızı kalıcı olarak silecek ve tüm DNS bölgelerini kaldıracaktır. Onaylamak için e-posta adresinizi yazın.'
+        admin_cannot_delete: 'Yönetici hesapları kendi kendine silinemez.'
+    ns_aliases:
+        title: 'Özel NS Takma Adları'
+        description: 'Kendi ad sunucusu ana bilgisayar adlarınızı Nimisto sunucularına eşleyin. Yeni bölgeler NS kayıtlarında özel ana bilgisayar adlarınızı kullanacak'
+        feature_required: 'Özel NS takma adları hesabınız için etkin değil.'
+        feature_required_hint: 'Erişim almak için yöneticinize başvurun.'
+        no_servers: 'Kullanılabilir NS sunucusu yok.'
+        no_servers_hint: 'Hesabınız yapılandırıldığında NS sunucuları burada görünecek'
+        alias_placeholder: 'örn. ns1.alaniniz.com'
+        soa_email_title: "SOA İletişim E-postası"
+        soa_email_label: "İletişim e-postası"
+        soa_email_help: "Bölgelerinizin SOA kaydında yayınlanan iletişim e-postası. White-label'ı tamamlamak için kendinizinkini girin; aksi halde varsayılan iletişim kullanılır. Değişiklik mevcut bölgelerinize uygulanır."
+        soa_email_placeholder: "ör. hostmaster@alanadiniz.com"
+        soa_email_invalid: "Lütfen geçerli bir e-posta adresi girin."
+        saved: 'NS takma adları başarıyla kaydedildi.'
+        instructions_title: 'Kurulum Talimatları'
+        instructions: 'Her bir takma adı ilgili Nimisto sunucusuna yönlendiren CNAME kayıtlarını alan adı kayıt kuruluşunuzda oluşturun.'
+        instructions_detail: 'Kayıt kuruluşunuzda aşağıdaki CNAME kayıtlarını ekleyin:'
+        existing_zones_note: 'Varsayılan olarak takma ad değişiklikleri yalnızca yeni bölgeleri etkiler. Mevcut bölgeleri güncellemek için "Mevcut bölgelere uygula" seçeneğini kullanın.'
+        reapply: Mevcut bölgelere uygula
+        reapply_confirm_title: Takma adlar mevcut bölgelere uygulansın mı?
+        reapply_confirm_message: 'Mevcut tüm bölgelerinizin NS kayıtları özel ana bilgisayar adlarınızla yeniden oluşturulacak (toplam %count%). Değişiklik birkaç dakika içinde uygulanır.'
+        reapply_queued: 'Mevcut bölgeleriniz için güncelleme sıraya alındı (toplam %count%). Değişiklik birkaç dakika içinde uygulanır.'
+        reapply_none: Güncellenecek mevcut bölge yok.
+    activity:
+        title: 'Etkinlik Günlüğü'
+        empty: 'Henüz etkinlik kaydedilmemiş.'
+        empty_hint: 'Paneli kullanmaya başladığınızda hesap etkinliğiniz burada görünecek'
+        my_activity: 'Etkinliğim'
+        all_users: 'Tüm kullanıcılar'
+    api_logs:
+        title: 'API İstek Günlüğü'
+        empty: 'Henüz API isteği kaydedilmemiş.'
+        empty_hint: 'API kullanmaya başladığınızda API istek günlükleri burada görünecek'
+        all_methods: 'Tüm yöntemler'
+        method: Yöntem
+        col_method: Yöntem
+        col_endpoint: 'Uç Nokta'
+        col_status: Durum
+        col_duration: Süre
+        request_body: 'İstek Gövdesi'
+        details_title: "İstek ayrıntıları"
+        my_requests: 'İsteklerim'
+        all_users: 'Tüm kullanıcılar'
+    change_password: 'Şifre değiştir'
+    change_password_description: 'En az 8 karakterden oluşan güçlü bir şifre kullanın.'
+    current_password: 'Mevcut şifre'
+    new_password: 'Yeni şifre'
+    confirm_password: 'Yeni şifreyi onaylayın'
+    current_password_required: 'Mevcut şifre gereklidir.'
+    current_password_wrong: 'Mevcut şifre yanlış.'
+    password_changed: 'Şifre başarıyla değiştirildi.'
+    confirm_password_change_title: 'Şifreyi değiştir'
+    confirm_password_change_message: 'Şifrenizi değiştirdikten sonra oturumunuz kapatılacak ve yeni şifrenizle tekrar giriş yapmanız gerekecek.'
+two_factor:
+    title: 'İki Faktörlü Kimlik Doğrulama'
+    description: 'Zamana dayalı tek kullanımlık şifre (TOTP) kullanarak hesabınıza ek bir güvenlik katmanı ekleyin.'
+    status: Durum
+    status_enabled: Etkin
+    status_disabled: 'Devre dışı'
+    about: Hakkında
+    manage: Yönet
+    enable: 'İki Faktörlü Kimlik Doğrulamayı Etkinleştir'
+    disable: 'Devre Dışı Bırak'
+    disable_full: 'İki Faktörlü Kimlik Doğrulamayı Devre Dışı Bırak'
+    confirm_disable_title: 'İki Faktörlü Kimlik Doğrulamayı Devre Dışı Bırak'
+    confirm_disable: 'İki faktörlü kimlik doğrulamayı devre dışı bırakmak istediğinizden emin misiniz? Hesabınız daha az güvenli olacaktır.'
+    disabled: 'İki faktörlü kimlik doğrulama devre dışı bırakıldı.'
+    not_enabled_description: 'İki faktörlü kimlik doğrulama etkin değil. Hesabınıza ek bir güvenlik katmanı eklemek için etkinleştirin.'
+    recovery_codes: 'Kurtarma Kodları'
+    recovery_codes_info: '%count% kullanılmamış kod. Kimlik doğrulama uygulamanıza erişiminizi kaybederseniz giriş yapmak için bunları kullanın.'
+    regenerate_codes: 'Kurtarma Kodlarını Yeniden Oluştur'
+    confirm_regenerate: "Eski kurtarma kodları hemen geçersiz olur. Yeni kodlar oluşturmak için şifrenizi girin."
+    setup_title: 'İki Faktörlü Kimlik Doğrulamayı Ayarla'
+    setup_description: 'Hesabınızda iki faktörlü kimlik doğrulamayı etkinleştirmek için bu adımları izleyin.'
+    setup_expired: 'Kurulum oturumunun süresi doldu. Lütfen tekrar deneyin.'
+    step1_scan: 'Adım 1: QR Kodunu Tarayın'
+    scan_description: 'Bu QR kodunu doğrulama uygulamanızla tarayın (Google Authenticator, Authy vb.).'
+    qr_code_alt: 'İki faktörlü kimlik doğrulama QR kodu'
+    step2_manual: 'Adım 2: Veya Kodu Elle Girin'
+    manual_description: 'QR kodunu tarayamıyorsanız bu gizli anahtarı doğrulama uygulamanıza girin:'
+    copy: Kopyala
+    copied: Kopyalandı!
+    step3_verify: 'Adım 3: Doğrulayın'
+    verify_description: 'Kurulumu tamamlamak için doğrulama uygulamanızdaki 6 haneli kodu girin.'
+    verification_code: 'Doğrulama kodu'
+    verify_and_enable: 'Doğrula ve Etkinleştir'
+    invalid_code: 'Geçersiz doğrulama kodu. Lütfen tekrar deneyin.'
+    too_many_attempts: 'Çok fazla deneme. Lütfen daha sonra tekrar deneyin.'
+    recovery_codes_title: 'Kurtarma Kodları'
+    recovery_codes_description: 'Bu kurtarma kodlarını güvenli bir yere kaydedin. Her kod yalnızca bir kez kullanılabilir.'
+    recovery_codes_warning: 'Bu kodlar tekrar gösterilmeyecektir. Doğrulama uygulamanıza erişiminizi kaybederseniz ve bu kodlara sahip değilseniz hesabınıza erişemezsiniz.'
+    copy_codes: 'Tüm Kodları Kopyala'
+    codes_copied: Kopyalandı!
+    done: Tamam
+    verify_title: 'İki Faktörlü Doğrulama'
+    verify_prompt: 'Doğrulama uygulamanızdaki 6 haneli kodu girin.'
+    recovery_prompt: 'Kurtarma kodlarınızdan birini girin.'
+    recovery_code: 'Kurtarma kodu'
+    verify: Doğrula
+    use_recovery_code: 'Kurtarma kodu kullan'
+    use_authenticator: 'Doğrulama uygulamasını kullan'
+notification:
+    date: Tarih
+    account:
+        reactivated_title: 'Hesap Yeniden Etkinleştirildi'
+        reactivated_message: 'Hesabınız yeniden etkinleştirildi. Tüm bölgeleriniz ve hizmetleriniz tekrar kullanılabilir.'
+    title: Bildirimler
+    empty: 'Bildirim yok.'
+    empty_hint: 'Hesabınızla ilgili önemli güncellemeler hakkında burada bilgilendirileceksiniz'
+    mark_read: 'Okundu olarak işaretle'
+    mark_all_read: 'Tümünü okundu olarak işaretle'
+    all_read: 'Tüm bildirimler okundu olarak işaretlendi.'
+    security:
+        password_changed_title: 'Şifre Değiştirildi'
+        password_changed_message: 'Parolanız değiştirildi ve diğer tüm oturumlar kapatıldı. API anahtarları etkin kalır – bu değişikliği siz yapmadıysanız anahtarları gözden geçirin.'
+        two_factor_enabled_title: 'İki Faktörlü Kimlik Doğrulama Etkinleştirildi'
+        two_factor_enabled_message: 'Hesabınızda iki faktörlü kimlik doğrulama etkinleştirildi.'
+        two_factor_disabled_title: 'İki Faktörlü Kimlik Doğrulama Devre Dışı'
+        two_factor_disabled_message: 'Hesabınızda iki faktörlü kimlik doğrulama devre dışı bırakıldı.'
+        recovery_code_used_title: 'Kurtarma Kodu Kullanıldı'
+        recovery_code_used_message: 'Hesabınıza giriş yapmak için bir kurtarma kodu kullanıldı. Lütfen kurtarma kodlarınızı gözden geçirin.'
+        api_key_created_title: 'API Anahtarı Oluşturuldu'
+        api_key_created_message: 'Yeni bir API anahtarı "%name%" oluşturuldu.'
+        api_key_revoked_title: 'API Anahtarı İptal Edildi'
+        api_key_revoked_message: '"%name%" API anahtarı iptal edildi.'
+    dns:
+        zone_sync_failed_title: 'Bölge Senkronizasyonu Başarısız'
+        zone_sync_failed_message: '"%domain%" bölgesi senkronize edilemedi: %error%'
+        dnssec_enabled_title: 'DNSSEC Etkinleştirildi'
+        dnssec_enabled_message: '"%domain%" bölgesi için DNSSEC etkinleştirildi.'
+        dnssec_disabled_title: 'DNSSEC Devre Dışı'
+        dnssec_disabled_message: '"%domain%" bölgesi için DNSSEC devre dışı bırakıldı.'
+security:
+    lockout:
+        notification_title: 'Şüpheli giriş etkinliği'
+        notification_message: '%ip% IP adresinden birden fazla başarısız giriş denemesi algılandı. Hesabınız 15 dakikalığına geçici olarak kilitlendi.'
+health:
+    zone_warnings: 'Bölge Sağlık Uyarıları'
+    filter_all: Tümü
+    severity_critical: Kritik
+    severity_high: Yüksek
+    severity_medium: Orta
+    severity_low: Düşük
+    col_domain: 'Alan adı'
+    col_type: 'Sorun Türü'
+    col_severity: 'Önem Derecesi'
+    col_details: Detaylar
+    col_detected: 'Son Tespit'
+    resolve: Çöz
+    resolve_confirm_title: "Sorun çözüldü olarak işaretlensin mi?"
+    resolve_confirm: "Sorun çözüldü olarak işaretlenip listeden kaldırılacak. Hâlâ devam ediyorsa bir sonraki otomatik DNS kontrolünden sonra yeniden görünür."
+    problem_resolved: 'Sorun çözüldü olarak işaretlendi.'
+    problem_not_found: 'Sorun bulunamadı.'
+    no_problems: 'Çözülmemiş sorun bulunamadı.'
+    technical_details: "Teknik ayrıntılar"
+    problem_type:
+        zone_missing: "Bölge PowerDNS'te yok"
+        zone_error: "Bölge hatası"
+        soa_missing: "SOA kaydı eksik"
+        soa_low_refresh: "SOA refresh çok düşük"
+        soa_low_expire: "SOA expire çok düşük"
+        ns_missing: "NS kayıtları eksik"
+        ns_insufficient: "NS kaydı çok az"
+        ns_unreachable: "NS sunucusuna erişilemiyor"
+        dnssec_no_keys: "DNSSEC anahtarları eksik"
+        dnssec_no_ksk: "DNSSEC KSK eksik"
+        dnssec_no_zsk: "DNSSEC ZSK eksik"
+        dnssec_check_error: "DNSSEC kontrol hatası"
+        slave_no_transfer: "İkincil bölge aktarılmıyor"
+validator:
+    string:
+        too_long: 'Bu değer çok uzun.'
+    slug:
+        too_long: 'Slug çok uzun.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: İşlem
+    all_actions: 'Tüm işlemler'
+    date_range: 'Tarih aralığı'
+    date_all_time: 'Tüm zamanlar'
+    date_today: Bugün
+    date_last_7: 'Son 7 gün'
+    date_last_30: 'Son 30 gün'
+    date_custom: 'Özel aralık'
+    date_from: Başlangıç
+    date_to: Bitiş
+    apply_filters: Uygula
+    search_placeholder: 'Kullanıcıya göre ara...'
+    col_date: Tarih
+    col_user: Kullanıcı
+    col_action: İşlem
+    col_entity: Varlık
+    col_ip: 'IP Adresi'
+    col_details: Detaylar
+impersonation:
+    viewing_as: 'Kimlik değişimi'
+    return: 'Yönetime dön'

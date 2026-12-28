@@ -1,0 +1,146 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'zone.create_title'|trans }}{% endblock %}
+{% block page_title %}{{ 'zone.create_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: 'zone.create_title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+{% import 'components/ns_group_select.html.twig' as ns_group_select %}
+{# The same value the selector itself starts on (rejected-id fallback included):
+   it seeds the form-level nsGroupId, which drives the slave AXFR-address hint. #}
+{% set selected_ns_group = ns_group_select.selected_id(ns_groups, form.ns_group_id|default(null)) %}
+{# One customSelect on this form, so the select-change listener can sit on the
+   form itself. A second one would have to be scoped to the NS-group wrapper. #}
+<form method="post" action="{{ path('zone_store') }}"
+      x-data="{ zoneType: '{{ form.zone_type|default('master')|e('js') }}', submitting: false, nsGroupId: '{{ selected_ns_group|e('js') }}', nsGroupAxfrIps: {{ ns_group_axfr_ips|json_encode|e('html_attr') }} }"
+      @select-change="nsGroupId = String($event.detail)" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('zone_create') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Zone Details section #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'zone.form.details'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'zone.form.details_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:border-t sm:border-gray-200">
+
+                {# Zone Type #}
+                {% if has_slave_zones %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 sm:border-b sm:border-gray-200">
+                    <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'zone.field.type'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <fieldset aria-label="{{ 'zone.field.type'|trans }}">
+                            <div class="space-y-5">
+                                <div class="relative flex items-start">
+                                    <div class="flex h-6 items-center">
+                                        <input id="type_master" type="radio" name="zone_type" value="master" x-model="zoneType"
+                                               aria-describedby="type-master-description"
+                                               class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden">
+                                    </div>
+                                    <div class="ml-3 text-sm/6">
+                                        <label for="type_master" class="font-medium text-gray-900 cursor-pointer">{{ 'zone.type_master'|trans }}</label>
+                                        <p id="type-master-description" class="text-gray-500">{{ 'zone.type_master_description'|trans }}</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex items-start">
+                                    <div class="flex h-6 items-center">
+                                        <input id="type_slave" type="radio" name="zone_type" value="slave" x-model="zoneType"
+                                               aria-describedby="type-slave-description"
+                                               class="relative size-4 appearance-none rounded-full border border-gray-300 bg-white before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:before:bg-gray-400 forced-colors:appearance-auto forced-colors:before:hidden">
+                                    </div>
+                                    <div class="ml-3 text-sm/6">
+                                        <label for="type_slave" class="font-medium text-gray-900 cursor-pointer">{{ 'zone.type_slave'|trans }}</label>
+                                        <p id="type-slave-description" class="text-gray-500">{{ 'zone.type_slave_description'|trans }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                {% else %}
+                {# Hidden field for master type when slave zones not available #}
+                <input type="hidden" name="zone_type" value="master">
+                {% endif %}
+
+                {# Domain Name #}
+                {% set domain_value = form.domain_name is defined ? form.domain_name : '' %}
+                {% set domain_error = errors.domain_name is defined ? errors.domain_name|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 sm:border-b sm:border-gray-200">
+                    <label for="domain_name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.field.domain'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="domain_name" name="domain_name" value="{{ domain_value }}" required maxlength="255"
+                               placeholder="{{ 'zone.field.domain_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ domain_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if domain_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ domain_error }}</p>
+                        {% endif %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.form.reverse_hint'|trans }}
+                            <a href="{{ path('reverse_zone_create') }}" class="font-semibold text-nimisto-600 hover:text-nimisto-500">{{ 'zone.form.reverse_link'|trans }}</a></p>
+                    </div>
+                </div>
+
+                {# Master IP (for slave zones) #}
+                <template x-if="zoneType === 'slave'">
+                    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 sm:border-b sm:border-gray-200">
+                        {% set master_value = form.master_ip is defined ? form.master_ip : '' %}
+                        {% set master_error = errors.master_ip is defined ? errors.master_ip|trans : '' %}
+                        <label for="master_ip" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                            {{ 'zone.master_ip'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                        </label>
+                        <div class="mt-2 sm:col-span-2 sm:mt-0">
+                            <input type="text" id="master_ip" name="master_ip" value="{{ master_value }}" maxlength="45"
+                                   placeholder="{{ 'zone.master_ip_placeholder'|trans }}"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ master_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                            {% if master_error %}
+                                <p class="mt-2 text-sm/6 text-red-600">{{ master_error }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </template>
+
+                {# NS Group, shown for both zone types: it decides which nameservers
+                   serve the zone, and for a slave zone also which IP the customer's
+                   primary must allow to transfer from. #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 sm:border-b sm:border-gray-200">
+                    <label for="ns_group_id" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.ns_group'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% include 'components/ns_group_select.html.twig' with {
+                            ns_groups: ns_groups,
+                            submitted: form.ns_group_id|default(null),
+                            error: errors.ns_group_id is defined ? errors.ns_group_id|trans : '',
+                        } only %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.form.ns_group_hint'|trans }}</p>
+                        <div x-show="zoneType === 'slave'" x-cloak class="mt-2">
+                            <p class="text-sm/6 text-gray-600">{{ 'zone.form.ns_group_hint_slave'|trans }}</p>
+                            {# Both address families when the group has them: the transfer
+                               leaves from whichever one the primary is reached on. #}
+                            <code x-show="nsGroupAxfrIps[nsGroupId]" x-cloak x-text="(nsGroupAxfrIps[nsGroupId] || []).join(', ')"
+                                  class="mt-1 inline-block rounded bg-gray-100 px-2 py-1 font-mono text-sm text-gray-900"></code>
+                            <p x-show="!nsGroupAxfrIps[nsGroupId]" x-cloak class="mt-1 text-sm/6 text-gray-600">{{ 'zone.form.ns_group_axfr_unknown'|trans }}</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        <a href="{{ path('zone_list') }}" class="text-sm/6 font-semibold text-gray-900">{{ 'common.cancel'|trans }}</a>
+        {% from 'components/button.html.twig' import submit_button %}
+        {{ submit_button('zone.add'|trans, 'primary') }}
+    </div>
+</form>
+{% endblock %}

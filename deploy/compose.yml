@@ -1,0 +1,176 @@
+# Nimisto – production stack. Installed by ./install.sh, updated by ./update.sh.
+#
+# Settings and secrets live in ./.env (see .env.example), never in a tracked file. The images
+# carry the application: nothing of the source tree is mounted.
+name: nimisto
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# Every container starts without capabilities and gets back only what is listed at the service: most
+# start as root, prepare their directories and hand over to a user of their own.
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  # PHP-FPM and the cron jobs
+  php:
+    image: ${NIMISTO_IMAGE_PREFIX:-}nimisto-php:${NIMISTO_VERSION:?run ./install.sh first}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: php
+    container_name: nimisto_php
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, KILL, SETGID, SETUID]
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:?}
+      APP_URL: ${APP_URL:?}
+      DATABASE_URL: mysql://nimisto_panel:${PANEL_DB_PASSWORD:?}@mysql:3306/nimisto_panel?serverVersion=8.4.0
+      POWERDNS_DATABASE_URL: mysql://powerdns_ro:${POWERDNS_RO_PASSWORD:?}@mysql:3306/powerdns?serverVersion=8.4.0
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      PDNS_API_URL: http://powerdns:8081
+      PDNS_API_KEY: ${PDNS_API_KEY:?}
+      PDNS_TIMEOUT: ${PDNS_TIMEOUT:-10}
+      MAILER_DSN: ${MAILER_DSN:-null://null}
+      MAIL_FROM: ${MAIL_FROM:?}
+      PUBLIC_ID_SALT: ${PUBLIC_ID_SALT:?}
+      SYMFONY_TRUSTED_PROXIES: ${SYMFONY_TRUSTED_PROXIES:-}
+      # Shown in the settings; the publish itself is in compose.override.yml.
+      NET_DNS_BIND: ${NET_DNS_BIND:-}
+      NET_PANEL_BIND: ${NET_PANEL_BIND:-}
+    volumes:
+      - ./artifacts:/var/www/artifacts:ro
+      - ./logs:/var/www/html/nimisto/var/log
+      - pdns_shared:/shared
+      - php_socket:/run/php
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [nimisto]
+    restart: unless-stopped
+    logging: *logging
+
+  nginx:
+    image: ${NIMISTO_IMAGE_PREFIX:-}nimisto-nginx:${NIMISTO_VERSION}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: nginx
+    container_name: nimisto_nginx
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, NET_BIND_SERVICE, SETGID, SETUID]
+    environment:
+      NIMISTO_DOMAIN: ${NIMISTO_DOMAIN:?}
+    depends_on: [php]
+    # To publish on chosen host addresses only, run ./configure-network.sh: it writes
+    # compose.override.yml.
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./artifacts:/var/www/artifacts:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./maintenance:/var/www/maintenance:ro
+      - nginx_logs:/var/log/nginx
+      - php_socket:/run/php:ro
+    networks: [nimisto]
+    restart: unless-stopped
+    logging: *logging
+
+  mysql:
+    image: mysql:8.4.13
+    container_name: nimisto_mysql
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+      MYSQL_INITDB_SKIP_TZINFO: "yes"
+      PANEL_DB_PASSWORD: ${PANEL_DB_PASSWORD}
+      POWERDNS_DB_PASSWORD: ${POWERDNS_DB_PASSWORD:?}
+      POWERDNS_RO_PASSWORD: ${POWERDNS_RO_PASSWORD}
+    # The init scripts run once, on an empty volume.
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../docker/mysql:/docker-entrypoint-initdb.d:ro
+    networks: [nimisto]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      # The first start creates the data directory and can take over a minute on a slow disk.
+      start_period: 120s
+
+  redis:
+    image: redis:7.4.12-alpine
+    container_name: nimisto_redis
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru --requirepass ${REDIS_PASSWORD}
+    # For the redis-cli of the health check, instead of a password on its command line.
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks: [nimisto]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  powerdns:
+    image: ${NIMISTO_IMAGE_PREFIX:-}nimisto-powerdns:${NIMISTO_VERSION}
+    build: ../docker/powerdns
+    container_name: nimisto_powerdns
+    <<: *hardened
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      POWERDNS_DB_PASSWORD: ${POWERDNS_DB_PASSWORD}
+      PDNS_API_KEY: ${PDNS_API_KEY}
+      # Used until the panel has written the list from its name servers.
+      PDNS_AXFR_IPS: ${PDNS_AXFR_IPS:-127.0.0.1}
+      # Looks up the targets of ALIAS records; empty = the resolver of this host.
+      PDNS_RESOLVER: ${PDNS_RESOLVER:-}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${DNS_PORT:-53}:53/tcp"
+      - "${DNS_PORT:-53}:53/udp"
+    volumes:
+      - pdns_shared:/shared
+    networks: [nimisto]
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  mysql_data:
+  redis_data:
+  nginx_logs:
+  pdns_shared:
+  php_socket:
+
+networks:
+  nimisto:
+    driver: bridge
+    # With IPv6 on, published ports keep the client's real IPv6 address. Without it every IPv6
+    # client reaches the panel as the bridge gateway, which breaks per-IP limits, the audit log
+    # and the ISPmanager channel. The prefix is a ULA; Docker picks the IPv4 subnet itself.
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: fd4b:8e7b:119d::/64

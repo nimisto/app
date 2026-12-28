@@ -1,0 +1,24 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ heading }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ heading }}</h1>
+    <p class="email-text">{{ intro }}</p>
+
+    {% for item in items %}
+        <div style="background: #1a1c24; border: 1px solid rgba(239,68,68,0.35); border-radius: 8px; padding: 16px; margin: 16px 0;">
+            <p style="color: #f87171; font-size: 14px; font-weight: 600; margin: 0 0 4px 0;">{{ item.label }}</p>
+            {% for line in item.lines %}
+                <p class="email-code" style="color: #d1d5db; font-size: 13px; font-family: monospace; margin: 2px 0; word-break: break-word; overflow-wrap: anywhere;">{{ line }}</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <p class="email-text-small">{{ 'email.system_alert.checked_at'|trans({'%date%': checked_at}, 'emails', locale) }}</p>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.common.alert_reason'|trans({}, 'emails', locale) }}{% endblock %}
+
+{# Addressed to the operator: no customer footer. #}
+{% block footer %}{% endblock %}

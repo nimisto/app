@@ -1,0 +1,100 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+            algorithm: argon2id
+
+    providers:
+        app_user_provider:
+            id: App\Security\UserProvider
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        api:
+            pattern: ^/api/
+            stateless: true
+            provider: app_user_provider
+            user_checker: App\Security\UserChecker
+            entry_point: App\Security\ApiEntryPoint
+            custom_authenticators:
+                - App\Security\ApiKeyAuthenticator
+        compat:
+            pattern: ^/dnsmgr
+            provider: app_user_provider
+            user_checker: App\Security\UserChecker
+            entry_point: App\Security\CompatEntryPoint
+            # Token channel: func=auth issues an opaque token (CompatSessionStore)
+            # that ISPmanager replays as the `auth` parameter; no session cookie.
+            stateless: true
+            custom_authenticators:
+                - App\Security\CompatAuthenticator
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+        main:
+            lazy: true
+            provider: app_user_provider
+            user_checker: App\Security\UserChecker
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                username_parameter: _email
+                password_parameter: _password
+                enable_csrf: true
+                success_handler: App\Security\LoginSuccessHandler
+            logout:
+                path: app_logout
+                target: app_login
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 259200 # 3 days
+                path: /
+                secure: true
+                httponly: true
+                samesite: strict
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            switch_user: { role: ROLE_ADMIN, parameter: _switch_user, target_route: app_dashboard }
+
+    access_control:
+        - { path: ^/site\.webmanifest$, roles: PUBLIC_ACCESS }
+        # The CLI install script that get.<domain>/cli serves, and the version
+        # it asks for first. Anonymous by necessity: both run before anyone has
+        # an account. The archives themselves are served by nginx and never
+        # reach the firewall.
+        - { path: ^/cli(/latest)?$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/, roles: ROLE_USER }
+        - { path: ^/dnsmgr, roles: PUBLIC_ACCESS }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/resend-verification, roles: PUBLIC_ACCESS }
+        - { path: ^/password, roles: PUBLIC_ACCESS }
+        - { path: ^/verify-email, roles: PUBLIC_ACCESS }
+        - { path: ^/_error/, roles: PUBLIC_ACCESS }
+        - { path: ^/$, roles: PUBLIC_ACCESS }
+        - { path: ^/2fa, roles: ROLE_USER }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/, roles: ROLE_USER }
+
+when@dev:
+    security:
+        firewalls:
+            compat:
+                login_throttling:
+                    max_attempts: 100
+                    interval: '1 minute'
+            main:
+                login_throttling:
+                    max_attempts: 100
+                    interval: '1 minute'
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

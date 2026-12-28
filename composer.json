@@ -1,0 +1,163 @@
+{
+    "type": "project",
+    "license": "Apache-2.0",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.4",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "chillerlan/php-qrcode": "^6.0",
+        "doctrine/dbal": "^4.4.1",
+        "doctrine/doctrine-bundle": ">=3.2.2",
+        "doctrine/doctrine-migrations-bundle": ">=4",
+        "hashids/hashids": "^5.0",
+        "spomky-labs/otphp": "^11.6",
+        "symfony/apache-pack": ">=1.0.1",
+        "symfony/asset": "^8.1.15",
+        "symfony/clock": "^8.0.8",
+        "symfony/console": "^8.1.15",
+        "symfony/dotenv": "^8.1.15",
+        "symfony/flex": "^2.10",
+        "symfony/form": "^8.1.15",
+        "symfony/framework-bundle": "^8.1.15",
+        "symfony/http-client": "^8.1.15",
+        "symfony/lock": "^8.1.14",
+        "symfony/mailer": "^8.1.15",
+        "symfony/monolog-bundle": "^4.0.1",
+        "symfony/process": "^8.1.15",
+        "symfony/rate-limiter": "^8.1.14",
+        "symfony/runtime": "^8.1.14",
+        "symfony/security-bundle": "^8.1.15",
+        "symfony/translation": "^8.1.15",
+        "symfony/twig-bundle": "^8.1.14",
+        "symfony/uid": "^8.1.14",
+        "symfony/validator": "^8.1.15",
+        "symfony/yaml": "^8.1.15"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": true,
+        "sort-packages": true,
+        "process-timeout": 0
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ],
+        "check:translations": "@php tools/i18n/check-untranslated.php",
+        "check:translations:fresh": "@php tools/i18n/state.php check-stale",
+        "check:docblocks": "@php tools/docs/check-docblocks.php",
+        "check:en-dash": "@php tools/typography/check-en-dash.php",
+        "check:links": "@php tools/docs/check-links.php",
+        "check:client-drift": "@php tools/api/check-client-drift.php",
+        "docs:gen": [
+            "@php tools/docs/gen-db-schema.php",
+            "@php tools/docs/gen-api-reference.php",
+            "@php tools/docs/gen-env-vars.php",
+            "@php tools/docs/gen-exception-table.php"
+        ],
+        "docs:check": [
+            "@php tools/docs/gen-db-schema.php --check",
+            "@php tools/docs/gen-api-reference.php --check",
+            "@php tools/docs/gen-env-vars.php --check",
+            "@php tools/docs/gen-exception-table.php --check"
+        ],
+        "stan": "@php vendor/bin/phpstan analyse --no-progress",
+        "test": "@php bin/phpunit --testsuite unit --no-progress",
+        "test-db": [
+            "@php bin/console doctrine:database:create --if-not-exists --env=test --no-interaction",
+            "@php bin/console doctrine:migrations:migrate --env=test --no-interaction --allow-no-migration",
+            "@php bin/console cache:pool:clear cache.rate_limiter --env=test --no-interaction"
+        ],
+        "test-integration": [
+            "@test-db",
+            "@php bin/phpunit --testsuite integration --no-progress"
+        ],
+        "test-layers": "@php tools/test-layers.php",
+        "test-layers:selftest": "@php tools/test-layers-selftest.php",
+        "qa": [
+            "@test-layers:selftest",
+            "@test-layers",
+            "@stan",
+            "@test"
+        ],
+        "qa-full": [
+            "@qa",
+            "@docs:check",
+            "@check:docblocks",
+            "@check:en-dash",
+            "@check:links",
+            "@test-integration"
+        ],
+        "translations:bootstrap-state": "@php tools/i18n/state.php bootstrap",
+        "translations:update-state": "@php tools/i18n/state.php update"
+    },
+    "scripts-descriptions": {
+        "stan": "PHPStan level 6 over src/. Part of the step gate.",
+        "test": "Fast test layer: the `unit` suite - no kernel, no database, no network.",
+        "test-db": "Create the test database if it is missing and migrate it: `<DATABASE_URL database>_test`, never the dev one (doctrine.yaml when@test). Also empties the test rate-limiter storage: limiters are keyed by ids and IPs that repeat across runs (a recreated database restarts its ids, every test posts from 127.0.0.1), so leftover buckets made tests fail by run order. Run it before a targeted integration test after pulling new migrations; test-integration runs it itself.",
+        "test-integration": "Slow test layer: the `integration` suite - kernel, database, HTTP client - on the migrated test database.",
+        "test-layers:selftest": "Proves the layering guard still detects what it documents: runs tools/test-layers.php against throwaway fixture projects, one shape per fixture, and requires a dirty tree to fail naming the shape and a clean tree to pass. Runs ahead of the guard in `qa`. Both failure modes it exists for have happened - a branch that could never fire, and a helper that resolved nothing and reported clean.",
+        "test-layers": "Layering guard for the fast `unit` suite: fails if a test boots the kernel, or if it reaches the network - a resolver/socket primitive, file_get_contents on an http(s) URL, or any subprocess - either itself or through a class it constructs. Exemptions are declared with a reason in tools/test-layers.php and cover the whole file.",
+        "qa": "Step gate for a local change: layering guard + PHPStan + the fast test layer.",
+        "qa-full": "Full gate for a contract/data/infrastructure change: everything in qa plus generated-doc drift, docblock coverage, typography, dead links and the integration layer.",
+        "check:translations": "Detect untranslated values in translation files. Exits non-zero if found.",
+        "check:docblocks": "Code-reference docblock-presence gate: every non-deprecated class-like and public method in src/ must carry a docblock (framework hooks + entity accessors exempt by rule). Exits non-zero on gaps. See CONTRIBUTING.md -> Documentation.",
+        "check:translations:fresh": "Detect stale translations: where EN was edited after the locale was last refreshed. Reads .translation-state.yaml.",
+        "check:en-dash": "Typography gate: no file may contain an em dash (U+2014) - en dash only. Scans every git-tracked text file in the app repo, and in neighbouring repositories when present. Exemptions are declared with a reason in the script. See CONTRIBUTING.md.",
+        "check:links": "Dead-link gate for the documentation cross-reference graph: every relative link and #anchor in a Markdown file must resolve. Same repo scope and skip-when-absent convention as check:en-dash. External URLs are not checked. See CONTRIBUTING.md -> Documentation.",
+        "translations:bootstrap-state": "Initial population of .translation-state.yaml: hash every (locale, domain, key) against current EN. Run once after audit/cleanup pass on existing translations.",
+        "translations:update-state": "Incremental update of .translation-state.yaml after a /translate or /translate-ru pass. Usage: composer translations:update-state -- --locale=de --domain=messages --keys=foo.bar,foo.baz"
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false,
+            "require": "8.1.*"
+        }
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^13.4.8",
+        "symfony/browser-kit": "^8.1.15",
+        "symfony/css-selector": "^8.1.14",
+        "symfony/debug-bundle": "^8.0.8",
+        "symfony/web-profiler-bundle": "^8.1.15"
+    }
+}

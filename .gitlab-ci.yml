@@ -1,0 +1,249 @@
+# Nimisto app – GitLab CI pipeline.
+#
+# Static gates, translation checks and the full test run.
+
+stages:
+  - static
+  - test
+
+# A newer commit makes the unfinished pipeline of the same ref redundant.
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+default:
+  interruptible: true
+
+variables:
+  COMPOSER_CACHE_DIR: ${CI_PROJECT_DIR}/.composer-cache
+  COMPOSER_ALLOW_SUPERUSER: "1"
+  COMPOSER_NO_INTERACTION: "1"
+
+# A mirror that drops one connection fails every package of an `apk add`, so it is
+# retried. A job's before_script and script share one shell: later lines can call it.
+.apk-retry:
+  script:
+    - |
+      apk_add() {
+        for attempt in 1 2 3 4; do
+          apk add --no-cache "$@" && return 0
+          echo "apk add failed (attempt $attempt of 4), retrying in 20 s" >&2
+          sleep 20
+        done
+        return 1
+      }
+
+.php-base:
+  # The same PHP patch as production (docker/Dockerfile); a
+  # floating 8.4 tag would run whatever the runner cached first.
+  image: php:8.4.28-cli-alpine
+  cache:
+    key: composer-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .composer-cache/
+      - vendor/
+  before_script:
+    - !reference [.apk-retry, script]
+    # gd with freetype and jpeg mirrors the production image
+    # (docker/Dockerfile).
+    - apk_add bash git unzip libzip-dev icu-dev oniguruma-dev libxml2-dev libpng-dev freetype-dev libjpeg-turbo-dev
+    - docker-php-ext-configure gd --with-freetype --with-jpeg
+    - docker-php-ext-install intl mbstring zip xml bcmath pdo pdo_mysql gd
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - cd "$CI_PROJECT_DIR"
+    - composer install --prefer-dist --no-progress --no-scripts
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Jobs that need the application database. Extending this gives the service, the
+# variables and the before_script that waits for mysqld and migrates; a job with its own
+# before_script loses the wait and races the service.
+.mysql-job:
+  services:
+    # Same pin as deploy/compose.yml.
+    - name: mysql:8.4.13
+      alias: mysql
+      # A test database: less memory, faster start.
+      command: ["--innodb-buffer-pool-size=64M", "--performance-schema=OFF", "--skip-log-bin"]
+  variables:
+    # Puts the logs of a mysqld that never answers into the job log.
+    CI_DEBUG_SERVICES: "true"
+    MYSQL_DATABASE: nimisto_test
+    MYSQL_ROOT_PASSWORD: test
+    # Base name only: the test kernel appends `_test` (config/packages/doctrine.yaml,
+    # when@test), so this is the service's MYSQL_DATABASE, nimisto_test.
+    DATABASE_URL: "mysql://root:test@mysql:3306/nimisto?serverVersion=8.4.0&charset=utf8mb4"
+    APP_ENV: test
+    APP_SECRET: test-secret-for-ci
+  before_script:
+    - !reference [.php-base, before_script]
+    - !reference [.wait-for-mysql, script]
+    - php bin/console doctrine:database:create --if-not-exists --no-interaction
+    - php bin/console doctrine:migrations:migrate --no-interaction
+
+.wait-for-mysql:
+  script:
+    # A real handshake, not a TCP connect: the port accepts a connection a moment before
+    # mysqld answers a client. Up to 150 x 2 s, since a busy runner starts it slowly.
+    - |
+      php -r '
+        $t = microtime(true);
+        $last = "no attempt made";
+        for ($i = 1; $i <= 150; $i++) {
+            try {
+                new PDO("mysql:host=mysql;port=3306", "root", getenv("MYSQL_ROOT_PASSWORD"), [PDO::ATTR_TIMEOUT => 2]);
+                fwrite(STDERR, sprintf("mysql answered after %d attempt(s), %d s\n", $i, round(microtime(true) - $t)));
+                exit(0);
+            } catch (PDOException $e) {
+                $last = $e->getMessage();
+            }
+            sleep(2);
+        }
+        fwrite(STDERR, sprintf("mysql never answered on mysql:3306: %d attempts over %d s, last error: %s\n", $i - 1, round(microtime(true) - $t), $last));
+        exit(1);
+      '
+
+# --- Static analysis ---------------------------------------------------
+
+phpstan:
+  extends: .php-base
+  stage: static
+  script:
+    # --memory-limit: the parallel workers crash on the image default of 128M.
+    - vendor/bin/phpstan analyse --no-progress --error-format=table --memory-limit=1G
+
+# Every class and public method in src/ carries a docblock, see CONTRIBUTING.md -> "Documentation".
+docblock-coverage:
+  image: php:8.4.28-cli-alpine
+  stage: static
+  before_script: []
+  script:
+    - php tools/docs/check-docblocks.php
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: false
+
+# Generated documentation must match the code it is derived from. The documents are written by
+# tools/docs/gen-*.php and never edited by hand between their markers; after a change run
+# `composer docs:gen` and commit. gen-db-schema reads a migrated database and is checked in test-full.
+docs-drift:
+  image: php:8.4.28-cli-alpine
+  stage: static
+  before_script: []
+  script:
+    - php tools/docs/gen-exception-table.php --check
+    - php tools/docs/gen-env-vars.php --check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: false
+
+docs-drift-api:
+  extends: .php-base
+  stage: static
+  script:
+    - php tools/docs/gen-api-reference.php --check
+  allow_failure: false
+
+# No credential may reach the tree. Exceptions with their reasons: .gitleaks.toml.
+secret-scan:
+  image:
+    name: ghcr.io/gitleaks/gitleaks:v8.30.1
+    entrypoint: [""]
+  stage: static
+  before_script: []
+  script:
+    - gitleaks dir . --redact --verbose --no-banner
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# En dash only (U+2013), never em dash (U+2014).
+en-dash-typography:
+  image: php:8.4.28-cli-alpine
+  stage: static
+  # The script lists the files with `git ls-files`, and the plain image has no git.
+  before_script:
+    - !reference [.apk-retry, script]
+    - apk_add git
+  script:
+    - php tools/typography/check-en-dash.php
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: false
+
+# Every relative Markdown link and #anchor must resolve. External URLs are not checked.
+doc-links:
+  image: php:8.4.28-cli-alpine
+  stage: static
+  # The script lists the files with `git ls-files`, and the plain image has no git.
+  before_script:
+    - !reference [.apk-retry, script]
+    - apk_add git
+  script:
+    - php tools/docs/check-links.php
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: false
+
+# The clients are in repositories of their own, so only the record types are compared here.
+client-api-drift:
+  extends: .php-base
+  stage: static
+  script:
+    # --allow-absent: without the clients the script prints NOT VERIFIED instead of OK.
+    - php tools/api/check-client-drift.php --allow-absent
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  allow_failure: false
+
+hardcoded-locale-detector:
+  extends: .php-base
+  stage: static
+  script:
+    - vendor/bin/phpunit --filter HardcodedLocaleArrayTest --no-progress
+
+translation-parity:
+  extends: .php-base
+  stage: static
+  script:
+    # `messages` is left out: admin.* exists only in en and ru by design, so key parity
+    # across all nine locales does not hold there.
+    - php bin/console app:translations:check --domain=validators --no-ansi
+
+# The update script against a fake docker: success, every failure, signals, rollback.
+shell-tests:
+  image: debian:bookworm-slim
+  stage: static
+  before_script:
+    - apt-get update -qq && apt-get install -yqq git >/dev/null
+  script:
+    - tests/shell/lib-env.sh
+    - tests/shell/deploy-scripts.sh
+    - tests/shell/update.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# --- Full test run -----------------------------------------------------
+test-full:
+  extends: [.php-base, .mysql-job]
+  stage: test
+  script:
+    # The guard checks itself first: one that cannot fail is worse than none.
+    - composer test-layers:selftest
+    - composer test-layers
+    - php tools/docs/gen-db-schema.php --check
+    - php -d memory_limit=512M vendor/bin/phpunit --testsuite unit --no-progress
+    # Not here: `network` tests contact public hosts on purpose, `powerdns` tests need a PowerDNS.
+    - php -d memory_limit=512M vendor/bin/phpunit --testsuite integration --exclude-group network --exclude-group powerdns --no-progress
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"

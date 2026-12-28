@@ -1,0 +1,82 @@
+name: Images
+
+# Builds the images of a release and pushes them to the registry of the repository's owner. An
+# installation pulls them with NIMISTO_IMAGE_PREFIX=ghcr.io/<owner>/, see INSTALL.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  PREFIX: ghcr.io/${{ github.repository_owner }}/
+
+jobs:
+  build:
+    # Each architecture on a machine of its own: under emulation PHP extensions compile for an hour.
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag matches VERSION
+        run: test "$GITHUB_REF_NAME" = "v$(tr -d '[:space:]' < VERSION)"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          tag="${GITHUB_REF_NAME#v}-$ARCH"
+          docker build -f docker/Dockerfile --target php -t "${PREFIX}nimisto-php:$tag" .
+          docker build -f docker/Dockerfile --target nginx -t "${PREFIX}nimisto-nginx:$tag" .
+          docker build -t "${PREFIX}nimisto-powerdns:$tag" docker/powerdns
+          # Nothing is pushed unless the unprivileged workers can read the application.
+          docker run --rm --user www-data --entrypoint sh "${PREFIX}nimisto-php:$tag" -c \
+            'test -r public/index.php && test -r src/Kernel.php && test -r config/services.yaml && test -x bin/console'
+          docker run --rm --user nginx --entrypoint sh "${PREFIX}nimisto-nginx:$tag" -c \
+            'test -r /var/www/html/nimisto/public/index.php && test -r /var/www/html/nimisto/public/assets/css/compiled.css && test -r /var/www/maintenance.html'
+          for image in php nginx powerdns; do
+            docker push "${PREFIX}nimisto-$image:$tag"
+          done
+
+  # The version tag appears only when both architectures are there.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        image: [php, nginx, powerdns]
+    permissions:
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: index
+        env:
+          NAME: ${{ env.PREFIX }}nimisto-${{ matrix.image }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          docker buildx imagetools create -t "$NAME:$version" "$NAME:$version-amd64" "$NAME:$version-arm64"
+          digest=$(docker buildx imagetools inspect "$NAME:$version" --format '{{.Manifest.Digest}}')
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.PREFIX }}nimisto-${{ matrix.image }}
+          subject-digest: ${{ steps.index.outputs.digest }}
+          push-to-registry: true

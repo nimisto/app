@@ -1,0 +1,894 @@
+nav:
+    dashboard: Panel
+    dns: DNS
+    zones: 'Zonas DNS'
+    settings: Configuración
+    account: Cuenta
+    profile: Perfil
+    api_keys: 'Claves API'
+    webhooks: 'Webhooks salientes'
+    api_logs: 'Registros API'
+    monitoring: Monitorización
+    ns_aliases: 'Alias NS'
+    security: Seguridad
+    integrations: Integraciones
+    notifications: Notificaciones
+    admin: Administración
+    admin_users_access: 'Usuarios y Acceso'
+    admin_dns: DNS
+    admin_system: Sistema
+    admin_users: Usuarios
+    admin_ns_groups: 'Grupos NS y servidores'
+    admin_ns_servers: 'Servidores NS'
+    admin_blacklist: 'Lista negra DNS'
+    admin_problems: "Problemas de DNS"
+    admin_audit_log: 'Registro de auditoría'
+    admin_api_logs: 'Registros API'
+    admin_analytics: Analíticas
+    admin_settings: 'Configuración del sistema'
+    admin_user_groups: 'Grupos de usuarios'
+    activity: Actividad
+common:
+    save: Guardar
+    saving: Guardando...
+    validation_failed: No se pudo guardar. Corrija los campos marcados e inténtelo de nuevo.
+    save_and_close: 'Guardar y cerrar'
+    cancel: Cancelar
+    close: Cerrar
+    delete: Eliminar
+    deleting: Eliminando...
+    create: Crear
+    creating: Creando...
+    resolving: Resolviendo...
+    edit: Editar
+    loading: Cargando...
+    confirm: '¿Está seguro?'
+    actions: Acciones
+    search: Buscar...
+    view_all: 'Ver todo'
+    no_results: 'No se encontraron resultados.'
+    try_different_filters: 'Intente ajustar su búsqueda o criterios de filtro.'
+    clear_all_filters: 'Borrar todos los filtros'
+    per_page: 'por página'
+    showing_results: 'Mostrando %from% a %to% de %total% resultados'
+    previous: Anterior
+    next: Siguiente
+    pagination: Paginación
+    type_to_confirm: 'Escriba "%text%" para confirmar:'
+    name: Nombre
+    notes: Notas
+    view: Ver
+    dismiss: Cerrar
+    toast_success: Correcto
+    toast_error: 'Se ha producido un error'
+    toast_warning: Advertencia
+    toast_info: Información
+    all_statuses: 'Todos los estados'
+    all_types: 'Todos los tipos'
+    all_roles: 'Todos los roles'
+    all_user_groups: 'Todos los grupos de usuarios'
+    none: Ninguno
+    sort: Ordenar
+    sort_newest: 'Más recientes'
+    sort_oldest: 'Más antiguos'
+    sort_name_asc: 'Nombre A–Z'
+    sort_name_desc: 'Nombre Z–A'
+    sort_pattern_asc: 'Patrón A–Z'
+    sort_pattern_desc: 'Patrón Z–A'
+    clear_all: 'Borrar todo'
+    remove: Eliminar
+    back_to_dashboard: 'Volver al panel'
+    status: Estado
+    open_menu: 'Abrir menú'
+    filter: Filtrar
+    clear: Borrar
+    copy: Copiar
+    copied: ¡Copiado!
+    csrf_error: 'Token de seguridad no válido. Inténtelo de nuevo.'
+    rate_limit_exceeded: 'Demasiadas solicitudes. Inténtelo de nuevo más tarde.'
+search:
+    placeholder: 'Buscar zonas, páginas...'
+    type_zone: Zona
+    type_page: Página
+    hint_navigate: navegar
+    hint_open: abrir
+auth:
+    account_suspended: 'Su cuenta ha sido suspendida.'
+    account_deleted: 'Esta cuenta ha sido eliminada.'
+    login: 'Iniciar sesión'
+    register: 'Crear cuenta'
+    logout: 'Cerrar sesión'
+    forgot_password: '¿Olvidó su contraseña?'
+    email: 'Correo electrónico'
+    email_placeholder: usted@ejemplo.com
+    password: Contraseña
+    password_confirm: 'Confirmar contraseña'
+    password_toggle: 'Mostrar u ocultar la contraseña'
+    new_password: 'Nueva contraseña'
+    name: 'Nombre completo'
+    remember_me: Recordarme
+    login_title: 'Inicie sesión en su cuenta'
+    login_subtitle: 'Introduzca sus credenciales para acceder a su cuenta'
+    register_title: 'Cree su cuenta'
+    register_subtitle: 'Complete sus datos para comenzar'
+    forgot_title: '¿Olvidó su contraseña?'
+    forgot_subtitle: 'Introduzca su correo electrónico y le enviaremos un enlace de restablecimiento'
+    reset_title: 'Restablecer su contraseña'
+    reset_subtitle: 'Introduzca su nueva contraseña a continuación'
+    reset_password: 'Restablecer contraseña'
+    send_reset_link: 'Enviar enlace de restablecimiento'
+    tagline: 'Gestión de DNS simplificada'
+    description: 'Gestione sus zonas DNS con un panel de control potente y fácil de usar. Diseñado para desarrolladores y equipos.'
+    back_to_login: 'Volver a iniciar sesión'
+    no_account: '¿No tiene una cuenta?'
+    have_account: '¿Ya tiene una cuenta?'
+    registration_success: 'Cuenta creada correctamente. Ya puede iniciar sesión.'
+    registration_verify_email: 'Cuenta creada. Revise su correo electrónico para verificar su dirección.'
+    email_verified: 'Su correo electrónico ha sido verificado. Ya puede iniciar sesión.'
+    verification_token_invalid: 'Este enlace de verificación no es válido o ha expirado.'
+    reset_link_sent: 'Si existe una cuenta con ese correo electrónico, le hemos enviado un enlace de restablecimiento de contraseña.'
+    password_reset_success: 'Su contraseña ha sido restablecida. Ya puede iniciar sesión.'
+    reset_token_invalid: 'Este enlace de restablecimiento no es válido o ha expirado.'
+    invalid_csrf: 'Token de seguridad no válido. Inténtelo de nuevo.'
+    email_required: 'El correo electrónico es obligatorio.'
+    email_invalid: 'Introduzca una dirección de correo electrónico válida.'
+    email_already_exists: 'Ya existe una cuenta con este correo electrónico.'
+    name_required: 'El nombre es obligatorio.'
+    password_required: 'La contraseña es obligatoria.'
+    password_min_length: 'La contraseña debe tener al menos 10 caracteres.'
+    passwords_do_not_match: 'Las contraseñas no coinciden.'
+    account_cancelled: 'Su cuenta ha sido cancelada.'
+    register_success_title: 'Cuenta creada'
+    register_success_message: 'Su cuenta ha sido creada correctamente. Ya puede iniciar sesión.'
+    register_success_verify_message: 'Su cuenta ha sido creada. Revise su bandeja de entrada y haga clic en el enlace de verificación para confirmar su dirección de correo electrónico.'
+    didnt_receive_email: '¿No recibió el correo electrónico?'
+    resend_link: 'Reenviar enlace de verificación'
+    resend_verification_title: 'Reenviar correo de verificación'
+    resend_verification_subtitle: 'Introduzca su dirección de correo electrónico y le enviaremos un nuevo enlace de verificación.'
+    resend_verification_button: 'Reenviar correo de verificación'
+    resend_verification_sent: 'Si existe una cuenta con ese correo electrónico y requiere verificación, le hemos enviado un nuevo enlace de verificación.'
+    resend_verification_sent_success: 'Correo de verificación enviado correctamente.'
+    resend_rate_limit: 'Espere un minuto antes de solicitar otro correo de verificación.'
+    resend_available_in: 'Reenvío disponible en '
+    seconds_short: s
+    sending: Enviando...
+    verification_required_title: 'Verifique su correo electrónico'
+    verification_required_message: 'Para acceder a su cuenta, verifique su dirección de correo electrónico haciendo clic en el enlace que le enviamos a:'
+    check_spam_folder: 'Revise su carpeta de spam si no encuentra el correo electrónico.'
+    registration_disabled_title: 'Registro cerrado'
+    registration_disabled_message: 'El registro de nuevas cuentas está deshabilitado actualmente. Póngase en contacto con el administrador para obtener acceso.'
+status:
+    active: Activo
+    inactive: Inactivo
+    suspended: Suspendido
+    pending: Pendiente
+    expired: Expirado
+    failed: Fallido
+    completed: Completado
+    pending_delete: 'Pendiente de eliminación'
+    processing: Procesando
+error:
+    back_home: 'Volver al panel'
+    generic_title: 'Se ha producido un error'
+    generic_message: 'Algo salió mal. Inténtelo de nuevo más tarde.'
+    quota_exceeded: 'Ha alcanzado el límite de %limit% %resource%. Contacte con su administrador para ampliarlo.'
+    403_title: 'Acceso denegado'
+    403_message: 'No tiene permiso para acceder a esta página.'
+    404_title: 'Página no encontrada'
+    404_message: 'La página que busca no existe o ha sido movida.'
+    429_title: 'Demasiadas solicitudes'
+    429_message: 'Ha realizado demasiadas solicitudes. Espere un momento e inténtelo de nuevo.'
+    500_title: 'Error del servidor'
+    500_message: 'Se produjo un error interno. Nuestro equipo ha sido notificado.'
+    503_title: 'Servicio no disponible'
+    503_message: 'El servicio no está disponible temporalmente. Inténtelo de nuevo más tarde.'
+    maintenance_title: 'En mantenimiento'
+    maintenance_message: 'Estamos realizando un mantenimiento programado para mejorar el servicio. Vuelva a comprobarlo en breve.'
+    try_again: 'Intentar de nuevo'
+    unexpected_with_ref: 'Algo salió mal. Código de error: %ref%. Contacta con soporte si el problema persiste.'
+    unauthorized: 'Inicia sesión para continuar.'
+    dns_server_unavailable: 'El servidor DNS no está disponible temporalmente. Inténtalo de nuevo en un momento.'
+    network: 'Error de red. Comprueba tu conexión e inténtalo de nuevo.'
+dashboard:
+    title: Panel
+    welcome: 'Bienvenido de nuevo, %name%'
+    welcome_message: 'Esto es lo que sucede con sus zonas DNS.'
+    total_zones: 'Total de zonas'
+    total_records: 'Total de registros'
+    queries_this_month: 'Consultas este mes'
+    admin:
+        attention_needed: 'Elementos que requieren su atención'
+        suspended_users: '%count% usuario(s) suspendido(s)'
+        active_users: 'Usuarios activos'
+        new_users: 'Nuevos usuarios este mes'
+        active_zones: 'Zonas activas'
+        new_zones: 'Nuevas zonas este mes'
+        vs_last_month: 'vs mes anterior'
+        of_total: 'de %total% en total'
+        user_growth_chart: 'Crecimiento de usuarios'
+        recent_signups: 'Registros recientes'
+        no_chart_data: 'Aún no hay suficientes datos para mostrar el gráfico.'
+zone:
+    title: 'Zonas DNS'
+    add: 'Añadir zona'
+    create_title: 'Añadir zona'
+    created: 'Zona "%name%" creada correctamente.'
+    deleted: 'Zona eliminada.'
+    not_found: 'Zona no encontrada.'
+    confirm_delete: '¿Está seguro de que desea eliminar la zona "%name%"? Esta acción no se puede deshacer.'
+    confirm_delete_title: 'Eliminar zona'
+    empty: 'Aún no hay zonas DNS'
+    empty_hint: 'Comience añadiendo su primera zona DNS'
+    empty_action: 'Añada su primera zona'
+    creation_unavailable: 'La creación de zonas no está disponible temporalmente. Inténtelo de nuevo más tarde.'
+    creation_unavailable_hint: 'La creación de zonas no está disponible temporalmente. Inténtelo de nuevo más tarde'
+    ns_group: 'Grupo NS'
+    ns_group_change:
+        action: 'Cambiar grupo NS'
+        title: 'Cambiar el grupo NS'
+        description: 'Elija el grupo de servidores de nombres que atenderá %name%.'
+        registrar_notice: 'Actualice los servidores de nombres en su registrador después del cambio. Los anteriores seguirán respondiendo durante %days% días.'
+        axfr_notice: 'Las direcciones de origen de la transferencia cambian. Permita estas direcciones en la lista allow-transfer de su servidor DNS primario antes de confirmar:'
+        acknowledge: 'He permitido las nuevas direcciones de origen de la transferencia en mi servidor DNS primario.'
+        success: 'Grupo NS cambiado.'
+        queued: 'Grupo NS cambiado. Los servidores de nombres se están actualizando y se pondrán al día en breve.'
+        failed: 'No se ha podido cambiar el grupo NS. Inténtelo de nuevo.'
+        invalid: 'Este grupo NS no puede usarse para esta zona.'
+    field:
+        domain: Dominio
+        domain_placeholder: 'p. ej. example.com'
+        type: Tipo
+        status: Estado
+        created: Creado
+        updated: Actualizado
+        user: Usuario
+    form:
+        details: 'Detalles de la zona'
+        details_description: 'Introduzca el nombre de dominio y seleccione un grupo NS para la zona.'
+        ns_group_hint: 'Los servidores de nombres que servirán esta zona.'
+        ns_group_hint_slave: 'Su servidor DNS primario debe permitir transferencias de zona (AXFR) desde las direcciones de origen de este grupo:'
+        ns_group_axfr_unknown: 'Todavía no hay una dirección de origen de transferencia configurada para este grupo. Contacte con soporte antes de crear la zona.'
+        reverse_hint: '¿Necesita una zona inversa (PTR)? Créela a partir de una dirección IP.'
+        reverse_link: 'Crear una zona inversa'
+    type_master: Primaria
+    type_master_description: 'Zona primaria donde gestiona los registros DNS directamente.'
+    type_slave: Secundaria
+    type_slave_description: 'Zona secundaria que sincroniza registros desde un servidor primario.'
+    master_ip: 'IP del servidor primario'
+    master_ip_placeholder: 'p. ej. 192.168.1.1'
+    read_only: 'Solo lectura'
+    read_only_hint: 'Los registros están gestionados por el servidor primario y no se pueden editar aquí.'
+    slave_sync_pending: 'Sincronizando desde el servidor primario'
+    slave_sync_pending_hint: 'Los registros aparecen tras la primera transferencia de zona desde el servidor primario. Actualiza la página en unos instantes; también puedes iniciar una transferencia desde el menú Acciones.'
+    slave_no_transfer_title: "Transferencia de zona no recibida"
+    slave_no_transfer_message: "Esta zona secundaria todavía no tiene registros. Si permanece vacía, su servidor DNS primario está rechazando la transferencia de zona (AXFR) hacia Nimisto."
+    slave_no_transfer_action: "Añada estas direcciones de Nimisto a la lista allow-transfer en su servidor DNS primario:"
+    retransfer:
+        action: Retransferir
+        success: 'Retransferencia de zona iniciada correctamente.'
+        failed: 'No se pudo iniciar la retransferencia de zona. Inténtelo de nuevo.'
+    import:
+        title: 'Importar zona'
+        source: 'Datos de la zona'
+        source_description: 'Suba un archivo de zona BIND o pegue el contenido de la zona a continuación.'
+        file: 'Subir archivo de zona'
+        upload_file: 'Subir un archivo'
+        or_drag: 'o arrastrar y soltar'
+        file_types: 'Archivos de zona BIND (.zone, .txt, .bind)'
+        paste: 'Pegar contenido de zona'
+        paste_placeholder: |-
+            $TTL 3600
+            @ IN SOA ns1.ejemplo.com. admin.ejemplo.com. ...
+        paste_hint: 'Puede pegar el contenido de la zona en formato BIND en lugar de subir un archivo'
+        options: 'Opciones de importación'
+        options_description: 'Opcionalmente, puede anular el nombre de dominio detectado del archivo de zona.'
+        domain_override: 'Anulación del nombre de dominio'
+        domain_override_placeholder: 'p. ej. example.com (dejar vacío para autodetectar)'
+        domain_override_hint: 'Deje vacío para detectar automáticamente el nombre de dominio del archivo de zona'
+        ns_group_hint: 'Seleccione qué grupo NS utilizar para esta zona'
+        submit: 'Importar zona'
+        success: 'Zona importada correctamente con %count% registro(s).'
+        partial_errors: 'No se pudieron importar %count% registro(s).'
+        file_too_large: 'El archivo subido es demasiado grande. El tamaño máximo permitido es 2 MB.'
+        invalid_file_type: 'Tipo de archivo no válido. Tipos permitidos: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: 'Suba un archivo de zona o pegue el contenido de la zona.'
+            domain_required: 'No se pudo detectar el nombre de dominio. Especifique una anulación de dominio.'
+    export:
+        title: 'Exportar zona'
+        download: Exportar
+        confirm_message: '¿Descargar el archivo de zona para %name%? El archivo contendrá todos los registros DNS en formato BIND.'
+        failed: 'No se pudo exportar la zona. Inténtelo de nuevo.'
+    error:
+        name_required: 'El nombre de dominio es obligatorio.'
+        name_invalid: 'Introduzca un nombre de dominio válido.'
+        already_exists: 'Ya tiene una zona con este nombre de dominio.'
+        domain_conflict: 'Este dominio se solapa con una zona existente y no se puede añadir. Si le pertenece, póngase en contacto con soporte.'
+        exists_on_server: 'Esta zona ya existe en el servidor DNS "%server%". Puede estar gestionada por otra instancia del panel.'
+        creation_failed: 'No se pudo crear la zona. Inténtelo de nuevo.'
+        deletion_failed: 'No se pudo eliminar la zona. Inténtelo de nuevo.'
+        master_ip_invalid: 'Introduzca una dirección IP válida del servidor primario.'
+        ns_group_unavailable: 'Este grupo NS no está disponible para su cuenta.'
+        domain_blacklisted: 'Este nombre de dominio está reservado o en la lista negra y no se puede añadir.'
+        zone_suspended: 'Esta zona está suspendida y no se puede modificar.'
+        slave_zones_not_available: 'Las zonas secundarias no están habilitadas para su cuenta.'
+    sync:
+        pending: 'Sincronización pendiente'
+        pending_short: Pendiente
+        syncing: 'Sincronizando con los servidores DNS...'
+        syncing_short: Sincronizando
+        synced: Sincronizado
+        failed: 'Sincronización fallida'
+        failed_short: Fallido
+    nameservers: 'Servidores de nombres'
+    propagation:
+        check: 'Verificar propagación'
+        recheck: 'Verificar de nuevo'
+        checking: Verificando...
+        synced: Sincronizado
+        missing: Faltante
+        error: 'Error de propagación'
+        pending: Pendiente
+        title: 'Propagación DNS'
+        description: 'Compruebe si su zona DNS se ha propagado a todos los servidores de nombres. Esto verifica que todos los servidores NS hayan recibido y estén sirviendo la versión actual de los datos de su zona'
+        check_action: 'Verificar propagación'
+        reason:
+            not_found: Zona no encontrada en este servidor
+            unauthorized: Error de autenticación de la API – comprueba la clave API del servidor
+            unreachable: Servidor inaccesible – tiempo de espera agotado o conexión rechazada
+            server_error: Error del servidor (HTTP %code%)
+            api_error: Error de la API (HTTP %code%)
+    bulk:
+        selected: seleccionados
+        delete: 'Eliminar seleccionados'
+        none_selected: 'No se seleccionaron zonas para eliminar.'
+        deleted: '%count% zona(s) eliminada(s) correctamente.'
+        confirm_title: 'Eliminar zonas seleccionadas'
+        confirm_message: '¿Está seguro de que desea eliminar %count% zona(s) seleccionada(s)? Esta acción no se puede deshacer.'
+    suspended_warning_title: 'Zona suspendida'
+    suspended_warning_message: 'Esta zona ha sido suspendida. La resolución DNS sigue activa, pero no puede modificar registros ni configuraciones. Contacte con soporte para restaurar el acceso completo.'
+    pending_delete_warning_title: 'Zona pendiente de eliminación'
+    pending_delete_warning_message: 'Esta zona está programada para ser eliminada. El DNS ha sido removido de los servidores. Contacte con soporte para restaurar esta zona.'
+    suspended_cannot_edit: 'Esta zona está suspendida y no se puede editar.'
+    sync_pending_warning_title: 'Los registros DNS se están actualizando'
+    sync_pending_warning_message: 'Tus cambios están en cola para sincronizarse con los servidores DNS. Los registros que se muestran a continuación reflejan su estado actual y se actualizarán automáticamente cuando finalice la sincronización.'
+    sync_failed_warning_title: 'Sincronización DNS fallida'
+    sync_failed_warning_message: 'No se pudo sincronizar esta zona con los servidores DNS. Nuestro equipo reintentará automáticamente'
+    clone:
+        title: 'Clonar zona'
+        action: Clonar
+        description: 'Crear una copia de la zona "%name%" con todos sus registros bajo un nuevo nombre de dominio.'
+        new_domain: 'Nuevo nombre de dominio'
+        success: 'Zona clonada correctamente como "%name%".'
+        partial: 'La zona "%name%" fue creada, pero no se pudieron copiar los registros DNS. Agregue los registros manualmente.'
+        invalid_domain: 'Introduzca un nombre de dominio válido.'
+record:
+    title: Registros
+    add: 'Añadir registro'
+    edit: 'Editar registro'
+    create_title: 'Añadir registro'
+    edit_title: 'Editar registro'
+    created: 'Registro creado correctamente.'
+    updated: 'Registro actualizado correctamente.'
+    deleted: 'Registro eliminado.'
+    confirm_delete_title: 'Eliminar registro'
+    confirm_delete: '¿Está seguro de que desea eliminar el registro %type% "%name%"?'
+    empty: 'Aún no hay registros DNS.'
+    details: 'Detalles del registro'
+    details_description: 'Configure el registro DNS para %zone%.'
+    filter:
+        all: Todos
+        select_type: 'Seleccionar tipo de registro'
+    field:
+        type: Tipo
+        name: Nombre
+        name_placeholder: '@ o subdominio'
+        content: Contenido
+        ttl: TTL
+        address: Dirección
+        address_placeholder: 'p. ej. 192.168.1.1'
+        hostname: 'Nombre de host'
+        hostname_placeholder: 'p. ej. example.com.'
+        priority: Prioridad
+        mail_server: 'Servidor de correo'
+        mail_server_placeholder: 'p. ej. mail.example.com.'
+        value: Valor
+        txt_placeholder: 'p. ej. v=spf1 include:example.com ~all'
+        weight: Peso
+        port: Puerto
+        target: Destino
+        flags: Indicadores
+        caa_tag: Etiqueta
+        caa_value: Valor
+        caa_value_placeholder: 'p. ej. letsencrypt.org'
+        keytag: 'Etiqueta de clave'
+        algorithm: Algoritmo
+        digest_type: 'Tipo de digest'
+        digest: Resumen
+        tlsa_usage: Uso
+        tlsa_selector: 'Selector TLSA'
+        tlsa_matching_type: 'Tipo de coincidencia'
+        certificate: 'Datos del certificado'
+    ttl_preset:
+        5m: 5m
+        1h: 1h
+        1d: 1d
+    error:
+        name_required: 'El nombre del registro es obligatorio.'
+        ttl_invalid: 'El TTL debe estar entre 0 y 2147483647.'
+        type_invalid: 'Tipo de registro no válido.'
+        ipv4_invalid: 'Introduzca una dirección IPv4 válida.'
+        ipv6_invalid: 'Introduzca una dirección IPv6 válida.'
+        private_ip_not_allowed: 'No se permiten direcciones IP privadas y reservadas.'
+        hostname_required: 'El nombre de host es obligatorio.'
+        hostname_invalid: 'Introduzca un nombre de host válido.'
+        null_mx_priority: 'Null MX (.) requiere prioridad 0.'
+        priority_invalid: 'La prioridad debe estar entre 0 y 65535.'
+        value_required: 'El valor es obligatorio.'
+        weight_invalid: 'El peso debe estar entre 0 y 65535.'
+        port_invalid: 'El puerto debe estar entre 0 y 65535.'
+        flags_invalid: 'Los flags deben estar entre 0 y 255.'
+        caa_tag_invalid: 'La etiqueta debe ser issue, issuewild o iodef.'
+        caa_value_invalid: 'El valor CAA no debe contener espacios ni comillas.'
+        hex_invalid: 'El valor debe ser una cadena hexadecimal.'
+        keytag_invalid: 'El key tag debe estar entre 0 y 65535.'
+        algorithm_invalid: 'El algoritmo debe estar entre 0 y 255.'
+        digest_type_invalid: 'El tipo de digest debe estar entre 0 y 255.'
+        usage_invalid: 'El uso debe estar entre 0 y 3.'
+        selector_invalid: 'El selector debe ser 0 o 1.'
+        matching_type_invalid: 'El tipo de coincidencia debe estar entre 0 y 2.'
+        cname_conflict: 'Un registro CNAME no puede coexistir con otros registros en el mismo nombre.'
+        duplicate: "Este registro ya existe."
+        cname_at_apex: 'No se puede crear un registro CNAME en el ápice de la zona.'
+        alias_with_dnssec: 'Los registros ALIAS no funcionan en una zona con DNSSEC. Use registros A y AAAA o desactive DNSSEC.'
+        ns_at_apex_not_allowed: 'Los registros NS en la raíz de la zona los gestiona el grupo de servidores de nombres. Para delegar un subdominio, usa un nombre distinto de @.'
+        not_found: 'Registro no encontrado.'
+        creation_failed: 'No se pudo crear el registro. Inténtelo de nuevo.'
+        update_failed: 'No se pudo actualizar el registro. Inténtelo de nuevo.'
+        deletion_failed: 'No se pudo eliminar el registro. Inténtelo de nuevo.'
+        fetch_failed: 'No se pudieron cargar los registros DNS.'
+        txt_too_long: 'El valor del registro TXT no debe superar los 4096 caracteres.'
+        txt_invalid_chars: 'El valor del registro TXT contiene caracteres de control no válidos.'
+    bulk:
+        delete: 'Eliminar seleccionados'
+        none_selected: 'No se seleccionaron registros para eliminar.'
+        deleted: '%count% registro(s) eliminado(s) correctamente.'
+        confirm_title: 'Eliminar registros seleccionados'
+        confirm_message: '¿Está seguro de que desea eliminar %count% registro(s) seleccionado(s)? Esta acción no se puede deshacer.'
+reverse:
+    create_title: 'Crear zona inversa'
+    add: 'Zona inversa'
+    form_title: 'Zona DNS inversa'
+    form_description: 'Cree una zona DNS inversa para registros PTR. Introduzca una dirección IP para generar la zona.'
+    ip_address: 'Dirección IP'
+    ip_placeholder: 'p. ej. 192.168.1.1'
+    create_action: 'Crear zona inversa'
+    form_prefix: 'Tamaño de la zona'
+    prefix_auto: Automático
+    prefix_hint: 'Qué parte del rango de direcciones cubre esta zona. La opción automática usa /24 para IPv4 y /48 para IPv6. IPv4 admite /8, /16 y /24; IPv6 admite de /32 a /64 en pasos de 4.'
+    forward_hint: '¿Necesita en su lugar una zona para un nombre de dominio?'
+    forward_link: 'Añadir una zona'
+    created: 'Zona DNS inversa creada correctamente.'
+    error:
+        ip_required: 'Seleccione o introduzca una dirección IP válida.'
+        prefix_invalid: 'Este tamaño de zona no puede usarse con la dirección IP introducida.'
+dnssec:
+    title: DNSSEC
+    status: 'Estado de DNSSEC'
+    status_description: 'DNSSEC añade firmas criptográficas a los registros DNS, permitiendo verificar la autenticidad de los datos DNS'
+    current_status: 'Estado actual'
+    enabled: Habilitado
+    disabled: Deshabilitado
+    enabled_description: 'DNSSEC está activo para esta zona. Añada los registros DS a continuación en su registrador de dominios para completar la cadena de confianza.'
+    disabled_description: 'DNSSEC no está habilitado para esta zona. Habilítelo para añadir firmas criptográficas a sus registros DNS.'
+    enable_action: 'Habilitar DNSSEC'
+    disable_action: 'Deshabilitar DNSSEC'
+    enabled_success: 'DNSSEC ha sido habilitado para esta zona.'
+    disabled_success: 'DNSSEC ha sido deshabilitado para esta zona.'
+    ds_records: 'Registros DS'
+    ds_records_description: 'Añada estos registros DS en su registrador de dominios para establecer la cadena de confianza de DNSSEC.'
+    ds_record_label: 'Registro DS'
+    recommended: 'Recomendado'
+    full_record: 'Registro completo'
+    ds_key_tag: 'Etiqueta de clave (Key Tag)'
+    ds_digest_type: 'Tipo de resumen'
+    ds_digest: Resumen
+    dnskey: DNSKEY (KSK)
+    dnskey_description: 'La clave pública de la clave de firma de claves (KSK). Algunos registradores solicitan el DNSKEY en lugar del registro DS para construir la cadena de confianza.'
+    dnskey_flags: 'Indicadores (Flags)'
+    dnskey_protocol: Protocolo
+    dnskey_public_key: 'Clave pública'
+    algorithm: Algoritmo
+    key_rotation: 'Rotación de claves'
+    key_rotation_description: 'Tras una rotación, ambas claves firman la zona durante un tiempo, por lo que sigue siendo válida en todo momento. Después, la clave anterior se elimina automáticamente'
+    ksk: 'Clave de firma de claves (KSK)'
+    ksk_description: 'Firma el conjunto de registros DNSKEY. Actualice los registros DS en el registrador después de la rotación'
+    zsk: 'Clave de firma de zona (ZSK)'
+    zsk_description: 'Firma todos los demás conjuntos de registros en la zona. No requiere actualización en el registrador'
+    rotate_ksk: 'Rotar KSK'
+    rotate_zsk: 'Rotar ZSK'
+    ksk_rotated: 'Nueva KSK creada. Ahora sustituya el registro DS en su registrador.'
+    zsk_rotated: 'Nueva ZSK creada. La clave anterior se eliminará automáticamente en 7 días.'
+    ksk_completed: 'Rotación finalizada. La KSK anterior se eliminará automáticamente en 7 días.'
+    rollover:
+        title: 'Sustituya el registro DS en su registrador'
+        description: 'Se ha creado una nueva KSK, que firma la zona junto con la anterior. Introduzca en su registrador el registro DS que se muestra abajo en lugar del anterior. Confirme solo cuando el registrador lo haya publicado: 7 días después se elimina la clave anterior y, sin el nuevo registro DS, el dominio dejaría de resolverse.'
+        confirm: 'El nuevo registro DS está publicado'
+        awaiting: 'A la espera del nuevo registro DS en el registrador'
+        retiring: 'La clave anterior sigue firmando y se eliminará automáticamente. Después será posible una nueva rotación.'
+    error:
+        fetch_failed: 'No se pudo cargar el estado de DNSSEC.'
+        feature_required: 'DNSSEC no está habilitado para su cuenta.'
+        enable_failed: 'No se pudo habilitar DNSSEC. Inténtelo de nuevo.'
+        disable_failed: 'No se pudo deshabilitar DNSSEC. Inténtelo de nuevo.'
+        rotate_failed: 'No se pudo rotar la clave. Inténtelo de nuevo.'
+        alias_records: 'La zona tiene registros ALIAS, que no se pueden firmar. Sustitúyalos primero por registros A y AAAA.'
+        rotation_in_progress: 'La rotación anterior de esta clave aún no ha finalizado.'
+        no_rotation: 'No hay ninguna rotación de KSK pendiente de confirmación.'
+settings:
+    title: Configuración
+    profile_title: Perfil
+    security_title: Seguridad
+    integrations_title: Integraciones
+    api_keys:
+        title: 'Claves API'
+        create: 'Crear clave API'
+        create_description: 'Genere una nueva clave API para acceder programáticamente a su cuenta.'
+        name: Nombre
+        name_placeholder: 'p. ej. API de producción'
+        permissions: Permisos
+        permissions_description: 'Seleccione qué operaciones puede realizar esta clave.'
+        expiration: 'Fecha de expiración'
+        expiration_placeholder: AAAA-MM-DD
+        no_expiration: 'Dejar vacío para una clave que no expire.'
+        key_created: 'Clave API creada'
+        key_created_description: 'Copie esta clave ahora. No podrá verla de nuevo.'
+        key_saved_confirmation: 'He guardado esta clave en un lugar seguro.'
+        copy_key: Copiar
+        copied: ¡Copiado!
+        key_prefix: Clave
+        created: Creada
+        last_used: 'Último uso'
+        never_used: Nunca
+        expires: Expira
+        no_expiration_set: Nunca
+        revoke: Revocar
+        revoked: 'Clave API revocada.'
+        confirm_revoke_title: 'Revocar clave API'
+        confirm_revoke: '¿Está seguro de que desea revocar la clave API "%name%"? Las aplicaciones que usen esta clave perderán el acceso de inmediato.'
+        empty: 'Aún no hay claves API'
+        empty_hint: 'Cree claves API para acceder a la API DNS de forma programática'
+        empty_description: 'Cree una clave API para comenzar a usar la API.'
+        name_required: 'El nombre de la clave es obligatorio.'
+        name_too_long: 'El nombre de la clave no puede superar los 255 caracteres.'
+        permissions_required: 'Seleccione al menos un permiso.'
+        expiration_invalid: 'Formato de fecha de expiración no válido.'
+        expiration_past: 'La fecha de expiración debe ser futura.'
+        feature_required: 'El acceso a la API no está habilitado para su cuenta.'
+        perm:
+            zones_read: 'Leer zonas'
+            zones_read_description: 'Ver lista de zonas y detalles'
+            zones_write: 'Escribir zonas'
+            zones_write_description: 'Crear, actualizar y eliminar zonas'
+            records_read: 'Leer registros'
+            records_read_description: 'Ver registros DNS en las zonas'
+            records_write: 'Escribir registros'
+            records_write_description: 'Crear, actualizar y eliminar registros DNS'
+            webhooks_read: 'Leer webhooks'
+            webhooks_read_description: 'Ver lista de webhooks, detalles e historial de entregas'
+            webhooks_write: 'Escribir webhooks'
+            webhooks_write_description: 'Crear, actualizar, eliminar y probar webhooks'
+            admin: Acceso de administrador completo
+            admin_description: 'Otorga acceso administrativo completo a la API, incluidos los endpoints exclusivos de administrador'
+    webhooks:
+        title: 'Webhooks salientes'
+        create: 'Crear webhook'
+        created: 'Webhook creado correctamente.'
+        deleted: 'Webhook eliminado.'
+        activated: 'Webhook activado.'
+        deactivated: 'Webhook desactivado.'
+        secret_regenerated: 'Secreto del webhook regenerado.'
+        test_sent: 'Evento de prueba puesto en cola para entrega.'
+        empty: 'No hay webhooks configurados.'
+        empty_hint: 'Cree un webhook para recibir notificaciones HTTP cuando ocurran eventos.'
+        no_description: 'Webhook sin nombre'
+        description_col: Descripción
+        url_col: URL
+        events_col: Eventos
+        status_col: Estado
+        last_triggered_col: 'Última activación'
+        created_col: Creado
+        events_count: eventos
+        url_label: 'URL del endpoint'
+        url_required: 'La URL es obligatoria.'
+        url_invalid: 'Introduzca una URL válida.'
+        url_private: 'No se permiten URLs privadas/locales.'
+        description_label: Descripción
+        description_placeholder: 'Mi webhook'
+        events_label: Eventos
+        events_required: 'Seleccione al menos un evento.'
+        limit_reached: 'Se alcanzó el límite máximo de webhooks.'
+        feature_required: 'Los webhooks no están habilitados para su cuenta.'
+        details: 'Detalles del webhook'
+        configuration: Configuración
+        secret_prefix_label: Secreto
+        secret_title: 'Secreto del webhook'
+        secret_warning: 'Este secreto solo se mostrará una vez. Cópielo ahora – no podrá verlo de nuevo.'
+        secret_acknowledge: 'He copiado el secreto'
+        failure_count: 'Fallos consecutivos'
+        activate: Activar
+        deactivate: Desactivar
+        send_test: 'Enviar evento de prueba'
+        send_test_title: '¿Enviar un evento de prueba?'
+        send_test_confirm: 'Se enviará un evento de prueba sintético a este endpoint. No se transmiten datos reales.'
+        regenerate_secret: 'Regenerar secreto'
+        regenerate_title: '¿Regenerar el secreto del webhook?'
+        regenerate_confirm: '¿Está seguro? El secreto anterior dejará de funcionar inmediatamente.'
+        delete_title: '¿Eliminar webhook?'
+        delete_confirm: '¿Está seguro de que desea eliminar este webhook? Se perderá todo el historial de entregas.'
+        activate_title: '¿Activar webhook?'
+        activate_confirm: '¿Reactivar este webhook? Los eventos volverán a entregarse.'
+        deactivate_title: '¿Desactivar webhook?'
+        deactivate_confirm: '¿Dejar de enviar eventos a este endpoint? Podrá reactivarlo más tarde.'
+        configuration_desc: 'Endpoint, secreto de firma y eventos a los que está suscrito este webhook.'
+        delivery_log_desc: 'Intentos recientes de entrega a este endpoint.'
+        delivery_log: 'Registro de entregas'
+        delivery_log_hint: '%count% entregas en total'
+        event_type: Evento
+        delivery_status: Estado
+        attempts: Intentos
+        http_status: 'Estado HTTP'
+        timestamp: Hora
+        no_deliveries: 'Aún no hay entregas.'
+    profile_info: 'Información del perfil'
+    profile_info_description: 'Actualice su nombre, correo electrónico, idioma y zona horaria.'
+    profile_updated: 'Perfil actualizado correctamente.'
+    language: Idioma
+    language_en: Inglés
+    language_ru: Ruso
+    language_de: Alemán
+    language_tr: Turco
+    language_es: Español
+    language_cs: Checo
+    language_pl: Polaco
+    language_fr: Francés
+    language_it: Italiano
+    timezone: 'Zona horaria'
+    invalid_language: 'Selección de idioma no válida.'
+    invalid_timezone: 'Selección de zona horaria no válida.'
+    name_required: 'El nombre es obligatorio.'
+    email_change_contact_support: 'Para cambiar su dirección de correo electrónico, contacte con soporte.'
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: Conecte un servidor DNS secundario de ISPmanager a Nimisto. ISPmanager sigue siendo el servidor primario y transfiere cada zona a Nimisto; añada el endpoint de abajo como servidor de nombres secundario, usando el usuario y el secreto de integración.
+        endpoint_label: URL del endpoint
+        endpoint_needs_domain: "La API necesita un dominio. Su dirección aparecerá aquí cuando el panel funcione en un dominio."
+        axfr_ip_label: "Direcciones de origen AXFR"
+        axfr_ip_hint: "Permita la transferencia de zona (AXFR) desde estas direcciones en su servidor DNS primario. Sin ello, las zonas secundarias permanecerán vacías."
+        enable_label: Activar el acceso de ISPmanager
+        login_label: Usuario de integración
+        login_hint: Se genera automáticamente y se introduce en ISPmanager.
+        login_pending: El usuario se crea al generar el secreto.
+        secret_label: Secreto de integración
+        secret_hint: La contraseña que ISPmanager usa con el usuario de integración. Se muestra una sola vez al generarse y se almacena con hash, por lo que conviene guardar una copia.
+        secret_none: Aún no se ha generado ningún secreto.
+        ip_label: Dirección IP permitida (opcional)
+        ip_hint: Si se define, el endpoint solo acepta conexiones desde esta dirección IP. Déjelo vacío para permitir cualquier dirección.
+        generate_secret: Generar secreto
+        regenerate_secret: Regenerar secreto
+        regenerate_confirm_title: ¿Generar un nuevo secreto?
+        regenerate_confirm_message: Esto crea un nuevo secreto de integración e invalida el actual. Deberá actualizar el secreto en ISPmanager.
+        secret_modal_title: Secreto de integración creado
+        secret_modal_description: Copie su secreto ahora. Por seguridad no se volverá a mostrar.
+        secret_saved_confirmation: He copiado mi secreto de integración
+        copy_secret: Copiar secreto
+        copied: Copiado
+        saved: Configuración de integración guardada.
+        secret_generated: Nuevo secreto de integración generado.
+        invalid_ip: Introduzca una dirección IP válida.
+    delete_account:
+        title: 'Eliminar cuenta'
+        description: 'Eliminar permanentemente su cuenta y todos los datos asociados'
+        warning: 'Esta acción es irreversible. Todas sus zonas DNS serán eliminadas y los datos de su cuenta serán desactivados permanentemente.'
+        button: 'Eliminar mi cuenta'
+        confirm_title: '¿Eliminar su cuenta?'
+        confirm_message: 'Esto eliminará permanentemente su cuenta y todas las zonas DNS. Escriba su dirección de correo electrónico para confirmar.'
+        admin_cannot_delete: 'Las cuentas de administrador no se pueden eliminar por sí mismas.'
+    ns_aliases:
+        title: 'Alias NS personalizados'
+        description: 'Asocie sus propios nombres de host de servidores de nombres a los servidores Nimisto. Las nuevas zonas utilizarán sus nombres de host personalizados en los registros NS'
+        feature_required: 'Los alias NS personalizados no están habilitados para su cuenta.'
+        feature_required_hint: 'Contacte con su administrador para obtener acceso.'
+        no_servers: 'No hay servidores NS disponibles.'
+        no_servers_hint: 'Los servidores NS aparecerán aquí cuando su cuenta esté configurada'
+        alias_placeholder: 'p. ej., ns1.sudominio.com'
+        soa_email_title: "Correo de contacto SOA"
+        soa_email_label: "Correo de contacto"
+        soa_email_help: "El correo de contacto publicado en el registro SOA de tus zonas. Indica el tuyo para un white-label completo; si no, se usa el contacto por defecto. El cambio se aplica a tus zonas existentes."
+        soa_email_placeholder: "p. ej., hostmaster@tudominio.com"
+        soa_email_invalid: "Introduce una dirección de correo válida."
+        saved: 'Alias NS guardados correctamente.'
+        instructions_title: 'Instrucciones de configuración'
+        instructions: 'Cree registros CNAME en su registrador de dominios apuntando cada alias al servidor Nimisto correspondiente.'
+        instructions_detail: 'Añada los siguientes registros CNAME en su registrador:'
+        existing_zones_note: 'De forma predeterminada, los cambios de alias solo afectan a las nuevas zonas. Usa «Aplicar a las zonas existentes» para actualizar tus zonas actuales.'
+        reapply: Aplicar a las zonas existentes
+        reapply_confirm_title: ¿Aplicar los alias a las zonas existentes?
+        reapply_confirm_message: 'Se reconstruirán los registros NS de todas tus zonas existentes con tus nombres de host personalizados (%count% en total). El cambio se aplicará en unos minutos.'
+        reapply_queued: 'Actualización en cola para tus zonas existentes (%count% en total). El cambio se aplicará en unos minutos.'
+        reapply_none: No hay zonas existentes para actualizar.
+    activity:
+        title: 'Registro de actividad'
+        empty: 'Aún no se ha registrado actividad.'
+        empty_hint: 'La actividad de su cuenta aparecerá aquí una vez que comience a utilizar el panel'
+        my_activity: 'Mi actividad'
+        all_users: 'Todos los usuarios'
+    api_logs:
+        title: 'Registro de solicitudes API'
+        empty: 'Aún no se han registrado solicitudes API.'
+        empty_hint: 'Los registros de solicitudes API aparecerán aquí una vez que comience a utilizar la API'
+        all_methods: 'Todos los métodos'
+        method: Método
+        col_method: Método
+        col_endpoint: 'Punto de acceso'
+        col_status: Estado
+        col_duration: Duración
+        request_body: 'Cuerpo de la solicitud'
+        details_title: "Detalles de la solicitud"
+        my_requests: 'Mis solicitudes'
+        all_users: 'Todos los usuarios'
+    change_password: 'Cambiar contraseña'
+    change_password_description: 'Use una contraseña segura con al menos 8 caracteres.'
+    current_password: 'Contraseña actual'
+    new_password: 'Nueva contraseña'
+    confirm_password: 'Confirmar nueva contraseña'
+    current_password_required: 'La contraseña actual es obligatoria.'
+    current_password_wrong: 'La contraseña actual es incorrecta.'
+    password_changed: 'Contraseña cambiada correctamente.'
+    confirm_password_change_title: 'Cambiar contraseña'
+    confirm_password_change_message: 'Después de cambiar su contraseña, se cerrará su sesión y deberá iniciar sesión de nuevo con su nueva contraseña.'
+two_factor:
+    title: 'Autenticación de dos factores'
+    description: 'Añada una capa adicional de seguridad a su cuenta utilizando una contraseña de un solo uso basada en el tiempo (TOTP).'
+    status: Estado
+    status_enabled: Habilitado
+    status_disabled: Deshabilitado
+    about: 'Acerca de'
+    manage: Gestionar
+    enable: 'Habilitar autenticación de dos factores'
+    disable: Deshabilitar
+    disable_full: 'Desactivar autenticación de dos factores'
+    confirm_disable_title: 'Desactivar autenticación de dos factores'
+    confirm_disable: '¿Está seguro de que desea deshabilitar la autenticación de dos factores? Su cuenta será menos segura.'
+    disabled: 'La autenticación de dos factores ha sido deshabilitada.'
+    not_enabled_description: 'La autenticación de dos factores no está habilitada. Habilítela para añadir una capa adicional de seguridad a su cuenta.'
+    recovery_codes: 'Códigos de recuperación'
+    recovery_codes_info: '%count% códigos sin usar. Utilícelos para iniciar sesión si pierde acceso a su aplicación de autenticación.'
+    regenerate_codes: 'Regenerar códigos de recuperación'
+    confirm_regenerate: "Los códigos de recuperación anteriores dejarán de funcionar de inmediato. Introduzca su contraseña para crear otros nuevos."
+    setup_title: 'Configurar autenticación de dos factores'
+    setup_description: 'Siga estos pasos para habilitar la autenticación de dos factores en su cuenta.'
+    setup_expired: 'La sesión de configuración ha expirado. Inténtelo de nuevo.'
+    step1_scan: 'Paso 1: Escanear código QR'
+    scan_description: 'Escanee este código QR con su aplicación de autenticación (Google Authenticator, Authy, etc.).'
+    qr_code_alt: 'Código QR de autenticación de dos factores'
+    step2_manual: 'Paso 2: O introduzca el código manualmente'
+    manual_description: 'Si no puede escanear el código QR, introduzca esta clave secreta en su aplicación de autenticación:'
+    copy: Copiar
+    copied: ¡Copiado!
+    step3_verify: 'Paso 3: Verificar'
+    verify_description: 'Introduzca el código de 6 dígitos de su aplicación de autenticación para completar la configuración.'
+    verification_code: 'Código de verificación'
+    verify_and_enable: 'Verificar y habilitar'
+    invalid_code: 'Código de verificación no válido. Inténtelo de nuevo.'
+    too_many_attempts: 'Demasiados intentos. Inténtelo de nuevo más tarde.'
+    recovery_codes_title: 'Códigos de recuperación'
+    recovery_codes_description: 'Guarde estos códigos de recuperación en un lugar seguro. Cada código solo puede usarse una vez.'
+    recovery_codes_warning: 'Estos códigos no se mostrarán de nuevo. Si pierde el acceso a su aplicación de autenticación y no tiene estos códigos, quedará bloqueado de su cuenta.'
+    copy_codes: 'Copiar todos los códigos'
+    codes_copied: ¡Copiado!
+    done: Listo
+    verify_title: 'Verificación de dos factores'
+    verify_prompt: 'Introduzca el código de 6 dígitos de su aplicación de autenticación.'
+    recovery_prompt: 'Introduzca uno de sus códigos de recuperación.'
+    recovery_code: 'Código de recuperación'
+    verify: Verificar
+    use_recovery_code: 'Usar un código de recuperación'
+    use_authenticator: 'Usar aplicación de autenticación'
+notification:
+    date: Fecha
+    account:
+        reactivated_title: 'Cuenta reactivada'
+        reactivated_message: 'Su cuenta ha sido reactivada. Todas sus zonas y servicios están disponibles nuevamente.'
+    title: Notificaciones
+    empty: 'No hay notificaciones.'
+    empty_hint: 'Aquí se le notificará sobre actualizaciones importantes de su cuenta'
+    mark_read: 'Marcar como leída'
+    mark_all_read: 'Marcar todas como leídas'
+    all_read: 'Todas las notificaciones marcadas como leídas.'
+    security:
+        password_changed_title: 'Contraseña cambiada'
+        password_changed_message: 'Su contraseña se ha cambiado y se han cerrado todas las demás sesiones. Las claves API siguen activas – revíselas si no realizó este cambio.'
+        two_factor_enabled_title: 'Autenticación de dos factores activada'
+        two_factor_enabled_message: 'La autenticación de dos factores ha sido activada en su cuenta.'
+        two_factor_disabled_title: 'Autenticación de dos factores desactivada'
+        two_factor_disabled_message: 'La autenticación de dos factores ha sido desactivada en su cuenta.'
+        recovery_code_used_title: 'Código de recuperación utilizado'
+        recovery_code_used_message: 'Se utilizó un código de recuperación para iniciar sesión en su cuenta. Revise sus códigos de recuperación.'
+        api_key_created_title: 'Clave API creada'
+        api_key_created_message: 'Se ha creado una nueva clave API «%name%».'
+        api_key_revoked_title: 'Clave API revocada'
+        api_key_revoked_message: 'La clave API «%name%» ha sido revocada.'
+    dns:
+        zone_sync_failed_title: 'Error de sincronización de zona'
+        zone_sync_failed_message: 'La zona «%domain%» no se pudo sincronizar: %error%'
+        dnssec_enabled_title: 'DNSSEC activado'
+        dnssec_enabled_message: 'DNSSEC ha sido activado para la zona «%domain%».'
+        dnssec_disabled_title: 'DNSSEC desactivado'
+        dnssec_disabled_message: 'DNSSEC ha sido desactivado para la zona «%domain%».'
+security:
+    lockout:
+        notification_title: 'Actividad de inicio de sesión sospechosa'
+        notification_message: 'Se detectaron múltiples intentos fallidos de inicio de sesión desde la IP %ip%. Su cuenta ha sido bloqueada temporalmente durante 15 minutos.'
+health:
+    zone_warnings: 'Advertencias de salud de la zona'
+    filter_all: Todos
+    severity_critical: Crítico
+    severity_high: Alto
+    severity_medium: Medio
+    severity_low: Bajo
+    col_domain: Dominio
+    col_type: 'Tipo de problema'
+    col_severity: Severidad
+    col_details: Detalles
+    col_detected: 'Última detección'
+    resolve: Resolver
+    resolve_confirm_title: "¿Resolver el problema?"
+    resolve_confirm: "El problema se marcará como resuelto y se quitará de la lista. Si sigue presente, volverá a aparecer tras la siguiente comprobación DNS automática."
+    problem_resolved: 'Problema marcado como resuelto.'
+    problem_not_found: 'Problema no encontrado.'
+    no_problems: 'No se encontraron problemas sin resolver.'
+    technical_details: "Datos técnicos"
+    problem_type:
+        zone_missing: "Zona ausente en PowerDNS"
+        zone_error: "Error de zona"
+        soa_missing: "Falta el registro SOA"
+        soa_low_refresh: "SOA refresh demasiado bajo"
+        soa_low_expire: "SOA expire demasiado bajo"
+        ns_missing: "Faltan registros NS"
+        ns_insufficient: "Muy pocos registros NS"
+        ns_unreachable: "Servidor NS inaccesible"
+        dnssec_no_keys: "Faltan claves DNSSEC"
+        dnssec_no_ksk: "Falta la KSK DNSSEC"
+        dnssec_no_zsk: "Falta la ZSK DNSSEC"
+        dnssec_check_error: "Error de comprobación DNSSEC"
+        slave_no_transfer: "La zona secundaria no se transfiere"
+validator:
+    string:
+        too_long: 'Este valor es demasiado largo.'
+    slug:
+        too_long: 'El slug es demasiado largo.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: Acción
+    all_actions: 'Todas las acciones'
+    date_range: 'Rango de fechas'
+    date_all_time: 'Todo el tiempo'
+    date_today: Hoy
+    date_last_7: 'Últimos 7 días'
+    date_last_30: 'Últimos 30 días'
+    date_custom: 'Rango personalizado'
+    date_from: Desde
+    date_to: Hasta
+    apply_filters: Aplicar
+    search_placeholder: 'Buscar por usuario...'
+    col_date: Fecha
+    col_user: Usuario
+    col_action: Acción
+    col_entity: Entidad
+    col_ip: 'Dirección IP'
+    col_details: Detalles
+impersonation:
+    viewing_as: Suplantando
+    return: 'Volver a administración'

@@ -1,0 +1,909 @@
+# Polish translations – UI labels, headings, buttons, flash messages, navigation
+
+nav:
+    dashboard: Panel
+    dns: DNS
+    zones: Strefy DNS
+    settings: Ustawienia
+    account: Konto
+    profile: Profil
+    api_keys: Klucze API
+    webhooks: Webhooki
+    api_logs: Dziennik API
+    monitoring: Monitorowanie
+    ns_aliases: Aliasy NS
+    security: Bezpieczeństwo
+    integrations: Integracje
+    notifications: Powiadomienia
+    admin: Administracja
+    admin_users_access: Użytkownicy i dostęp
+    admin_dns: DNS
+    admin_system: Konfiguracja
+    admin_users: Użytkownicy
+    admin_ns_groups: Grupy NS
+    admin_ns_servers: Serwery NS
+    admin_blacklist: Czarna lista DNS
+    admin_problems: "Problemy DNS"
+    admin_audit_log: Dziennik audytu
+    admin_api_logs: Dziennik API
+    admin_analytics: Analityka
+    admin_settings: Ustawienia systemowe
+    admin_user_groups: Grupy użytkowników
+    activity: Aktywność
+
+common:
+    save: Zapisz
+    saving: Zapisywanie...
+    validation_failed: Nie udało się zapisać. Popraw zaznaczone pola i spróbuj ponownie.
+    save_and_close: Zapisz i zamknij
+    cancel: Anuluj
+    close: Zamknij
+    delete: Usuń
+    deleting: Usuwanie...
+    create: Utwórz
+    creating: Tworzenie...
+    resolving: Rozwiązywanie...
+    edit: Edytuj
+    loading: Ładowanie...
+    confirm: Czy na pewno?
+    actions: Akcje
+    search: Szukaj...
+    view_all: Pokaż wszystko
+    no_results: Brak wyników.
+    try_different_filters: Spróbuj zmienić kryteria wyszukiwania lub filtrowania.
+    clear_all_filters: Wyczyść wszystkie filtry
+    per_page: na stronę
+    showing_results: "Wyświetlanie %from% do %to% z %total% wyników"
+    previous: Poprzednia
+    next: Następna
+    pagination: Paginacja
+    type_to_confirm: 'Wpisz „%text%", aby potwierdzić:'
+    name: Nazwa
+    notes: Notatki
+    view: Podgląd
+    dismiss: Odrzuć
+    toast_success: Sukces
+    toast_error: Błąd
+    toast_warning: Ostrzeżenie
+    toast_info: Informacja
+    all_statuses: Wszystkie statusy
+    all_types: Wszystkie typy
+    all_roles: Wszystkie role
+    all_user_groups: Wszystkie grupy użytkowników
+    none: Brak
+    sort: Sortuj
+    sort_newest: Najnowsze
+    sort_oldest: Najstarsze
+    sort_name_asc: Nazwa A–Z
+    sort_name_desc: Nazwa Z–A
+    sort_pattern_asc: Wzorzec A–Z
+    sort_pattern_desc: Wzorzec Z–A
+    clear_all: Wyczyść wszystko
+    remove: Usuń
+    back_to_dashboard: Powrót do panelu
+    status: Stan
+    open_menu: Otwórz menu
+    filter: Filtr
+    clear: Wyczyść
+    copy: Kopiuj
+    copied: Skopiowano!
+    csrf_error: Nieprawidłowy token bezpieczeństwa. Spróbuj ponownie.
+    rate_limit_exceeded: Zbyt wiele zapytań. Spróbuj ponownie później.
+
+search:
+    placeholder: 'Szukaj stref, stron...'
+    type_zone: Strefa
+    type_page: Strona
+    hint_navigate: nawiguj
+    hint_open: otwórz
+
+auth:
+    account_suspended: Twoje konto zostało zawieszone. Skontaktuj się z pomocą.
+    account_deleted: To konto zostało usunięte.
+    login: Zaloguj się
+    register: Załóż konto
+    logout: Wyloguj się
+    forgot_password: Nie pamiętasz hasła?
+    email: E-mail
+    email_placeholder: ty@example.com
+    password: Hasło
+    password_confirm: Potwierdź hasło
+    password_toggle: Pokaż lub ukryj hasło
+    new_password: Nowe hasło
+    name: Imię i nazwisko
+    remember_me: Zapamiętaj mnie
+    login_title: Zaloguj się na konto
+    login_subtitle: Wprowadź dane logowania, aby uzyskać dostęp do konta
+    register_title: Załóż konto
+    register_subtitle: Wypełnij dane, aby rozpocząć
+    forgot_title: Nie pamiętasz hasła?
+    forgot_subtitle: Wprowadź swój e-mail, a wyślemy link do resetowania
+    reset_title: Zresetuj hasło
+    reset_subtitle: Wprowadź nowe hasło poniżej
+    reset_password: Zresetuj hasło
+    send_reset_link: Wyślij link resetowania
+    tagline: 'Zarządzanie DNS – prosto i wygodnie'
+    description: Zarządzaj strefami DNS za pomocą zaawansowanego, łatwego w obsłudze panelu. Stworzony dla deweloperów i zespołów
+    back_to_login: Powrót do logowania
+    no_account: Nie masz konta?
+    have_account: Masz już konto?
+    registration_success: Konto zostało utworzone. Możesz się teraz zalogować.
+    registration_verify_email: Konto zostało utworzone. Sprawdź e-mail, aby zweryfikować adres.
+    email_verified: Twój e-mail został zweryfikowany. Możesz się teraz zalogować.
+    verification_token_invalid: Ten link weryfikacyjny jest nieprawidłowy lub wygasł.
+    reset_link_sent: Jeśli konto z tym adresem e-mail istnieje, wysłaliśmy link do resetowania hasła.
+    password_reset_success: Hasło zostało zresetowane. Możesz się teraz zalogować.
+    reset_token_invalid: Ten link resetowania jest nieprawidłowy lub wygasł.
+    invalid_csrf: Nieprawidłowy token bezpieczeństwa. Spróbuj ponownie.
+    email_required: E-mail jest wymagany.
+    email_invalid: Wprowadź prawidłowy adres e-mail.
+    email_already_exists: Konto z tym adresem e-mail już istnieje.
+    name_required: Imię i nazwisko jest wymagane.
+    password_required: Hasło jest wymagane.
+    password_min_length: Hasło musi mieć co najmniej 10 znaków.
+    passwords_do_not_match: Hasła nie są zgodne.
+    account_cancelled: Twoje konto zostało anulowane.
+    register_success_title: Konto utworzone
+    register_success_message: Twoje konto zostało pomyślnie utworzone. Możesz się teraz zalogować.
+    register_success_verify_message: Twoje konto zostało utworzone. Sprawdź skrzynkę odbiorczą i kliknij link weryfikacyjny, aby potwierdzić adres e-mail.
+    didnt_receive_email: Nie otrzymano wiadomości?
+    resend_link: Wyślij ponownie link weryfikacyjny
+    resend_verification_title: Wyślij ponownie e-mail weryfikacyjny
+    resend_verification_subtitle: Wprowadź adres e-mail, a wyślemy nowy link weryfikacyjny.
+    resend_verification_button: Wyślij ponownie e-mail weryfikacyjny
+    resend_verification_sent: Jeśli konto z tym adresem e-mail istnieje i wymaga weryfikacji, wysłaliśmy nowy link weryfikacyjny.
+    resend_verification_sent_success: E-mail weryfikacyjny został wysłany.
+    resend_rate_limit: Poczekaj minutę przed ponownym żądaniem e-maila weryfikacyjnego.
+    registration_disabled_title: Rejestracja jest zamknięta
+    registration_disabled_message: Rejestracja nowych kont jest obecnie wyłączona. Skontaktuj się z administratorem, aby uzyskać dostęp.
+    resend_available_in: 'Ponowne wysłanie dostępne za '
+    seconds_short: s
+    sending: Wysyłanie...
+    verification_required_title: Zweryfikuj swój e-mail
+    verification_required_message: 'Aby uzyskać dostęp do konta, zweryfikuj adres e-mail, klikając link, który wysłaliśmy na adres:'
+    check_spam_folder: Sprawdź folder spam, jeśli nie widzisz wiadomości.
+
+status:
+    active: Aktywne
+    inactive: Nieaktywne
+    suspended: Zawieszone
+    pending: Oczekujące
+    expired: Wygasłe
+    failed: Nieudane
+    completed: Zakończone
+    pending_delete: Oczekuje na usunięcie
+    processing: Przetwarzanie
+
+error:
+    back_home: Powrót do panelu
+    generic_title: Błąd
+    generic_message: Coś poszło nie tak. Spróbuj ponownie później.
+    quota_exceeded: 'Osiągnięto limit %limit% %resource%. Aby go zwiększyć, skontaktuj się z administratorem.'
+    403_title: Odmowa dostępu
+    403_message: Nie masz uprawnień do wyświetlenia tej strony.
+    404_title: Strona nie znaleziona
+    404_message: Szukana strona nie istnieje lub została przeniesiona.
+    429_title: Zbyt wiele zapytań
+    429_message: Wysłano zbyt wiele zapytań. Poczekaj chwilę i spróbuj ponownie.
+    500_title: Błąd serwera
+    500_message: Wystąpił błąd wewnętrzny. Nasz zespół został powiadomiony.
+    503_title: Usługa niedostępna
+    503_message: Usługa jest chwilowo niedostępna. Spróbuj ponownie później.
+    maintenance_title: Prace konserwacyjne
+    maintenance_message: Prowadzimy zaplanowane prace konserwacyjne w celu ulepszenia usługi. Zajrzyj ponownie wkrótce.
+    try_again: Spróbuj ponownie
+    unexpected_with_ref: 'Coś poszło nie tak. Kod błędu: %ref%. Skontaktuj się ze wsparciem, jeśli problem się powtarza.'
+    unauthorized: 'Zaloguj się, aby kontynuować.'
+    dns_server_unavailable: 'Serwer DNS jest tymczasowo niedostępny. Spróbuj ponownie za chwilę.'
+    network: 'Błąd sieci. Sprawdź połączenie i spróbuj ponownie.'
+
+dashboard:
+    title: Panel
+    welcome: 'Witaj ponownie, %name%'
+    welcome_message: "Oto, co dzieje się z Twoimi strefami DNS."
+    total_zones: Łączna liczba stref
+    total_records: Łączna liczba rekordów
+    queries_this_month: Zapytania w tym miesiącu
+    admin:
+        attention_needed: Elementy wymagające uwagi
+        suspended_users: '%count% zawieszonych użytkowników'
+        active_users: Aktywni użytkownicy
+        new_users: Nowi użytkownicy w tym miesiącu
+        active_zones: Aktywne strefy
+        new_zones: Nowe strefy w tym miesiącu
+        vs_last_month: w porównaniu z poprzednim miesiącem
+        of_total: 'z %total% łącznie'
+        user_growth_chart: Wzrost użytkowników
+        recent_signups: Ostatnie rejestracje
+        no_chart_data: Za mało danych do wyświetlenia wykresu.
+
+zone:
+    title: Strefy DNS
+    add: Dodaj strefę
+    create_title: Dodaj strefę
+    created: 'Strefa „%name%" została pomyślnie utworzona.'
+    deleted: Strefa została usunięta.
+    not_found: Strefa nie znaleziona.
+    confirm_delete: 'Czy na pewno chcesz usunąć strefę „%name%"? Tej operacji nie można cofnąć.'
+    confirm_delete_title: Usuń strefę
+    empty: Brak stref DNS
+    empty_hint: Zacznij od dodania pierwszej strefy DNS
+    empty_action: Dodaj pierwszą strefę
+    creation_unavailable: Tworzenie stref jest chwilowo niedostępne. Spróbuj ponownie później.
+    creation_unavailable_hint: Tworzenie stref jest chwilowo niedostępne. Spróbuj ponownie później
+    ns_group: Grupa NS
+    ns_group_change:
+        action: 'Zmień grupę NS'
+        title: 'Zmiana grupy NS'
+        description: 'Wybierz grupę serwerów nazw, która będzie obsługiwać %name%.'
+        registrar_notice: 'Po zmianie zaktualizuj serwery nazw u swojego rejestratora. Poprzednie serwery nazw będą odpowiadać jeszcze przez %days% dni.'
+        axfr_notice: 'Adresy źródłowe transferu strefy ulegają zmianie. Przed potwierdzeniem zezwól na te adresy na liście allow-transfer swojego podstawowego serwera DNS:'
+        acknowledge: 'Zezwoliłem na nowe adresy źródłowe transferu na swoim podstawowym serwerze DNS.'
+        success: 'Grupa NS została zmieniona.'
+        queued: 'Grupa NS została zmieniona. Serwery nazw są aktualizowane i wkrótce się zsynchronizują.'
+        failed: 'Nie udało się zmienić grupy NS. Spróbuj ponownie.'
+        invalid: 'Tej grupy NS nie można użyć dla tej strefy.'
+    field:
+        domain: Domena
+        domain_placeholder: np. example.com
+        type: Typ
+        status: Stan
+        created: Utworzona
+        updated: Zaktualizowana
+        user: Użytkownik
+    form:
+        details: Szczegóły strefy
+        details_description: Wprowadź nazwę domeny i wybierz grupę NS dla strefy
+        ns_group_hint: 'Serwery nazw, które będą obsługiwać tę strefę.'
+        ns_group_hint_slave: 'Twój podstawowy serwer DNS musi zezwalać na transfery strefy (AXFR) ze źródłowych adresów tej grupy:'
+        ns_group_axfr_unknown: 'Dla tej grupy nie skonfigurowano jeszcze źródłowego adresu transferu. Skontaktuj się z pomocą techniczną przed utworzeniem strefy.'
+        reverse_hint: 'Potrzebujesz strefy odwrotnej (PTR)? Utwórz ją z adresu IP.'
+        reverse_link: Utwórz strefę odwrotną
+    type_master: Podstawowa
+    type_master_description: Strefa podstawowa, w której bezpośrednio zarządzasz rekordami DNS
+    type_slave: Pomocnicza
+    type_slave_description: Strefa pomocnicza synchronizująca rekordy z serwera podstawowego
+    master_ip: IP serwera podstawowego
+    master_ip_placeholder: np. 192.168.1.1
+    read_only: Tylko do odczytu
+    read_only_hint: Rekordy są zarządzane przez serwer podstawowy i nie można ich tutaj edytować.
+    slave_sync_pending: 'Trwa synchronizacja z serwerem podstawowym'
+    slave_sync_pending_hint: 'Rekordy pojawią się po pierwszym transferze strefy z serwera podstawowego. Odśwież stronę za kilka chwil; transfer możesz też uruchomić z menu Akcje.'
+    slave_no_transfer_title: "Nie odebrano transferu strefy"
+    slave_no_transfer_message: "Ta strefa pomocnicza nie ma jeszcze rekordów. Jeśli pozostanie pusta, Twój podstawowy serwer DNS odrzuca transfer strefy (AXFR) do Nimisto."
+    slave_no_transfer_action: "Dodaj te adresy Nimisto do listy allow-transfer na swoim podstawowym serwerze DNS:"
+    retransfer:
+        action: Ponowny transfer
+        success: Retransfer strefy został pomyślnie zainicjowany.
+        failed: Nie udało się zainicjować retransferu strefy. Spróbuj ponownie.
+    import:
+        title: Importuj strefę
+        source: Dane strefy
+        source_description: Prześlij plik strefy BIND lub wklej zawartość strefy poniżej
+        file: Prześlij plik strefy
+        upload_file: Prześlij plik
+        or_drag: lub przeciągnij i upuść
+        file_types: Pliki stref BIND (.zone, .txt, .bind)
+        paste: Wklej zawartość strefy
+        paste_placeholder: "$TTL 3600\n@ IN SOA ns1.example.com. admin.example.com. (przykładowa strefa)"
+        paste_hint: Możesz wkleić zawartość strefy w formacie BIND zamiast przesyłać plik
+        options: Opcje importu
+        options_description: Opcjonalnie nadpisz nazwę domeny wykrytą z pliku strefy
+        domain_override: Nadpisanie nazwy domeny
+        domain_override_placeholder: np. example.com (pozostaw puste, aby wykryć automatycznie)
+        domain_override_hint: Pozostaw puste, aby automatycznie wykryć nazwę domeny z pliku strefy
+        ns_group_hint: Wybierz grupę NS dla tej strefy
+        submit: Importuj strefę
+        success: 'Strefa zaimportowana pomyślnie z %count% rekordem(ami).'
+        partial_errors: 'Nie udało się zaimportować %count% rekordu(ów).'
+        file_too_large: Przesłany plik jest zbyt duży. Maksymalny dopuszczalny rozmiar to 2 MB.
+        invalid_file_type: 'Nieprawidłowy typ pliku. Dozwolone typy: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: Prześlij plik strefy lub wklej zawartość strefy.
+            domain_required: Nie udało się wykryć nazwy domeny. Podaj nadpisanie domeny.
+    export:
+        title: Eksportuj strefę
+        download: Eksportuj
+        confirm_message: 'Pobrać plik strefy dla %name%? Plik będzie zawierał wszystkie rekordy DNS w formacie BIND.'
+        failed: Nie udało się wyeksportować strefy. Spróbuj ponownie.
+    error:
+        name_required: Nazwa domeny jest wymagana.
+        name_invalid: Wprowadź prawidłową nazwę domeny.
+        already_exists: Masz już strefę z tą nazwą domeny.
+        domain_conflict: Ta domena nakłada się na istniejącą strefę i nie można jej dodać. Jeśli należy do Ciebie, skontaktuj się z pomocą techniczną.
+        exists_on_server: 'Ta strefa już istnieje na serwerze DNS „%server%". Może być zarządzana przez inną instancję panelu.'
+        creation_failed: Nie udało się utworzyć strefy. Spróbuj ponownie.
+        deletion_failed: Nie udało się usunąć strefy. Spróbuj ponownie.
+        master_ip_invalid: Wprowadź prawidłowy adres IP serwera podstawowego.
+        ns_group_unavailable: 'Ta grupa NS nie jest dostępna dla Twojego konta.'
+        domain_blacklisted: Ta nazwa domeny jest zastrzeżona lub na czarnej liście i nie może zostać dodana.
+        zone_suspended: Ta strefa jest zawieszona i nie może być modyfikowana.
+        slave_zones_not_available: 'Strefy pomocnicze nie są włączone dla Twojego konta.'
+    sync:
+        pending: Oczekuje na synchronizację
+        pending_short: Oczekuje
+        syncing: Synchronizacja z serwerami DNS...
+        syncing_short: Synchronizacja
+        synced: Zsynchronizowane
+        failed: Synchronizacja nieudana
+        failed_short: Nieudana
+    nameservers: Serwery nazw
+    propagation:
+        check: Sprawdź
+        recheck: Sprawdź ponownie
+        checking: Sprawdzanie...
+        synced: Zsynchronizowane
+        missing: Brakujące
+        error: Błąd
+        pending: Oczekuje
+        title: Propagacja DNS
+        description: Sprawdź, czy Twoja strefa DNS została rozpropagowana na wszystkie serwery nazw. Weryfikuje to, czy wszystkie serwery NS otrzymały i obsługują aktualną wersję danych strefy
+        check_action: Sprawdź propagację
+        reason:
+            not_found: Nie znaleziono strefy na tym serwerze
+            unauthorized: Uwierzytelnianie API nie powiodło się – sprawdź klucz API serwera
+            unreachable: Serwer nieosiągalny – przekroczono limit czasu lub odmowa połączenia
+            server_error: Błąd serwera (HTTP %code%)
+            api_error: Błąd API (HTTP %code%)
+    bulk:
+        selected: zaznaczonych
+        delete: Usuń zaznaczone
+        none_selected: Nie zaznaczono stref do usunięcia.
+        deleted: '%count% stref(y) pomyślnie usunięto.'
+        confirm_title: Usuń zaznaczone strefy
+        confirm_message: 'Czy na pewno chcesz usunąć %count% zaznaczonych stref? Tej operacji nie można cofnąć.'
+    suspended_warning_title: Strefa zawieszona
+    suspended_warning_message: Ta strefa została zawieszona. Rozwiązywanie DNS jest nadal aktywne, ale nie możesz modyfikować rekordów ani ustawień. Skontaktuj się z pomocą techniczną, aby przywrócić pełny dostęp.
+    pending_delete_warning_title: Strefa oczekuje na usunięcie
+    pending_delete_warning_message: Ta strefa jest zaplanowana do usunięcia. DNS został usunięty z serwerów. Skontaktuj się z pomocą techniczną, aby przywrócić tę strefę.
+    suspended_cannot_edit: Ta strefa jest zawieszona i nie może być edytowana.
+    sync_pending_warning_title: 'Rekordy DNS są aktualizowane'
+    sync_pending_warning_message: 'Twoje zmiany są w kolejce do synchronizacji z serwerami DNS. Rekordy wyświetlone poniżej odzwierciedlają ich bieżący stan i zostaną automatycznie zaktualizowane po zakończeniu synchronizacji.'
+    sync_failed_warning_title: Synchronizacja DNS nieudana
+    sync_failed_warning_message: Nie udało się zsynchronizować tej strefy z serwerami DNS. Nasz zespół automatycznie ponowi próbę
+    clone:
+        title: Klonuj strefę
+        action: Klonuj
+        description: 'Utwórz kopię strefy „%name%" ze wszystkimi rekordami pod nową nazwą domeny.'
+        new_domain: Nowa nazwa domeny
+        success: 'Strefa została pomyślnie sklonowana jako „%name%".'
+        partial: 'Strefa „%name%" została utworzona, ale nie udało się skopiować rekordów DNS. Dodaj rekordy ręcznie.'
+        invalid_domain: Wprowadź prawidłową nazwę domeny.
+
+record:
+    title: Rekordy
+    add: Dodaj rekord
+    edit: Edytuj rekord
+    create_title: Dodaj rekord
+    edit_title: Edytuj rekord
+    created: Rekord został pomyślnie utworzony.
+    updated: Rekord został pomyślnie zaktualizowany.
+    deleted: Rekord został usunięty.
+    confirm_delete_title: Usuń rekord
+    confirm_delete: 'Czy na pewno chcesz usunąć rekord %type% „%name%"?'
+    empty: Brak rekordów DNS.
+    details: Szczegóły rekordu
+    details_description: 'Skonfiguruj rekord DNS dla %zone%.'
+    filter:
+        all: Wszystkie
+        select_type: Wybierz typ rekordu
+    field:
+        type: Typ
+        name: Nazwa
+        name_placeholder: '@ lub subdomena'
+        content: Zawartość
+        ttl: TTL
+        address: Adres
+        address_placeholder: np. 192.168.1.1
+        hostname: Nazwa hosta
+        hostname_placeholder: np. example.com.
+        priority: Priorytet
+        mail_server: Serwer pocztowy
+        mail_server_placeholder: np. mail.example.com.
+        value: Wartość
+        txt_placeholder: np. v=spf1 include:example.com ~all
+        weight: Waga
+        port: Numer portu
+        target: Cel
+        flags: Flagi
+        caa_tag: Znacznik
+        caa_value: Wartość
+        caa_value_placeholder: np. letsencrypt.org
+        keytag: Tag klucza
+        algorithm: Algorytm
+        digest_type: Typ skrótu
+        digest: Skrót
+        tlsa_usage: Użycie
+        tlsa_selector: Selektor
+        tlsa_matching_type: Typ dopasowania
+        certificate: Dane certyfikatu
+    ttl_preset:
+        5m: 5m
+        1h: 1g
+        1d: 1d
+    error:
+        name_required: Nazwa rekordu jest wymagana.
+        ttl_invalid: TTL musi wynosić od 0 do 2147483647.
+        type_invalid: Nieprawidłowy typ rekordu.
+        ipv4_invalid: Wprowadź prawidłowy adres IPv4.
+        ipv6_invalid: Wprowadź prawidłowy adres IPv6.
+        private_ip_not_allowed: Prywatne i zarezerwowane adresy IP nie są dozwolone.
+        hostname_required: Nazwa hosta jest wymagana.
+        hostname_invalid: Wprowadź prawidłową nazwę hosta.
+        null_mx_priority: Null MX (.) wymaga priorytetu 0.
+        priority_invalid: Priorytet musi wynosić od 0 do 65535.
+        value_required: Wartość jest wymagana.
+        txt_too_long: Wartość rekordu TXT nie może przekraczać 4096 znaków.
+        txt_invalid_chars: Wartość rekordu TXT zawiera nieprawidłowe znaki sterujące.
+        weight_invalid: Waga musi wynosić od 0 do 65535.
+        port_invalid: Port musi wynosić od 0 do 65535.
+        flags_invalid: Flagi muszą wynosić od 0 do 255.
+        caa_tag_invalid: Tag musi mieć wartość issue, issuewild lub iodef.
+        caa_value_invalid: Wartość CAA nie może zawierać spacji ani cudzysłowów.
+        hex_invalid: Wartość musi być ciągiem szesnastkowym.
+        keytag_invalid: Tag klucza musi wynosić od 0 do 65535.
+        algorithm_invalid: Algorytm musi wynosić od 0 do 255.
+        digest_type_invalid: Typ skrótu musi wynosić od 0 do 255.
+        usage_invalid: Użycie musi wynosić od 0 do 3.
+        selector_invalid: Selektor musi mieć wartość 0 lub 1.
+        matching_type_invalid: Typ dopasowania musi wynosić od 0 do 2.
+        cname_conflict: Rekord CNAME nie może współistnieć z innymi rekordami pod tą samą nazwą.
+        duplicate: "Ten rekord już istnieje."
+        cname_at_apex: Rekord CNAME nie może być utworzony na wierzchołku strefy.
+        alias_with_dnssec: 'Rekordy ALIAS nie działają w strefie z DNSSEC. Użyj rekordów A i AAAA lub wyłącz DNSSEC.'
+        ns_at_apex_not_allowed: Rekordy NS w katalogu głównym strefy są zarządzane przez grupę serwerów nazw. Aby delegować subdomenę, użyj nazwy innej niż @.
+        not_found: Rekord nie znaleziony.
+        creation_failed: Nie udało się utworzyć rekordu. Spróbuj ponownie.
+        update_failed: Nie udało się zaktualizować rekordu. Spróbuj ponownie.
+        deletion_failed: Nie udało się usunąć rekordu. Spróbuj ponownie.
+        fetch_failed: Nie udało się załadować rekordów DNS.
+    bulk:
+        delete: Usuń zaznaczone
+        none_selected: Nie zaznaczono rekordów do usunięcia.
+        deleted: '%count% rekord(ów) pomyślnie usunięto.'
+        confirm_title: Usuń zaznaczone rekordy
+        confirm_message: 'Czy na pewno chcesz usunąć %count% zaznaczonych rekordów? Tej operacji nie można cofnąć.'
+
+reverse:
+    create_title: Utwórz strefę odwrotną
+    add: Strefa odwrotna
+    form_title: Odwrotna strefa DNS
+    form_description: Utwórz odwrotną strefę DNS dla rekordów PTR. Wprowadź adres IP, aby wygenerować strefę
+    ip_address: Adres IP
+    ip_placeholder: np. 192.168.1.1
+    create_action: Utwórz strefę odwrotną
+    form_prefix: Rozmiar strefy
+    prefix_auto: Automatycznie
+    prefix_hint: 'Jaką część zakresu adresów obejmuje ta strefa. Opcja automatyczna używa /24 dla IPv4 i /48 dla IPv6. IPv4 przyjmuje /8, /16 i /24; IPv6 przyjmuje od /32 do /64 co 4.'
+    forward_hint: 'Potrzebujesz zamiast tego strefy dla nazwy domeny?'
+    forward_link: Dodaj strefę
+    created: Odwrotna strefa DNS została pomyślnie utworzona.
+    error:
+        ip_required: Wybierz lub wprowadź prawidłowy adres IP.
+        prefix_invalid: 'Tego rozmiaru strefy nie można użyć z podanym adresem IP.'
+
+dnssec:
+    title: DNSSEC
+    status: Stan
+    status_description: DNSSEC dodaje podpisy kryptograficzne do rekordów DNS, umożliwiając weryfikację autentyczności danych DNS
+    current_status: Bieżący status
+    enabled: Włączone
+    disabled: Wyłączone
+    enabled_description: DNSSEC jest aktywne. Dodaj rekordy DS u rejestratora domen, aby ukończyć łańcuch zaufania
+    disabled_description: DNSSEC nie jest włączone. Włącz je, aby dodać podpisy kryptograficzne do rekordów DNS
+    enable_action: Włącz DNSSEC
+    disable_action: Wyłącz DNSSEC
+    enabled_success: DNSSEC zostało włączone dla tej strefy.
+    disabled_success: DNSSEC zostało wyłączone dla tej strefy.
+    ds_records: Rekordy DS
+    ds_records_description: Dodaj te rekordy DS u rejestratora domen, aby ustanowić łańcuch zaufania DNSSEC
+    ds_record_label: Rekord DS
+    recommended: Zalecane
+    full_record: Pełny rekord
+    ds_key_tag: Znacznik klucza (Key Tag)
+    ds_digest_type: Typ skrótu
+    ds_digest: Skrót
+    dnskey: DNSKEY (KSK)
+    dnskey_description: Klucz publiczny klucza podpisywania kluczy (KSK). Niektórzy rejestratorzy wymagają klucza DNSKEY zamiast rekordu DS do zbudowania łańcucha zaufania
+    dnskey_flags: Flagi
+    dnskey_protocol: Protokół
+    dnskey_public_key: Klucz publiczny
+    algorithm: Algorytm
+    key_rotation: Rotacja kluczy
+    key_rotation_description: 'Po rotacji oba klucze przez pewien czas podpisują strefę, dzięki czemu cały czas pozostaje ona ważna. Następnie stary klucz jest usuwany automatycznie'
+    ksk: Klucz podpisywania kluczy (KSK)
+    ksk_description: Podpisuje zestaw rekordów DNSKEY. Po rotacji zaktualizuj rekordy DS u rejestratora
+    zsk: Klucz podpisywania strefy (ZSK)
+    zsk_description: Podpisuje wszystkie inne zestawy rekordów w strefie. Aktualizacja u rejestratora nie jest wymagana
+    rotate_ksk: Rotacja KSK
+    rotate_zsk: Rotacja ZSK
+    ksk_rotated: 'Utworzono nowy klucz KSK. Teraz zastąp rekord DS u rejestratora.'
+    zsk_rotated: 'Utworzono nowy klucz ZSK. Stary klucz zostanie automatycznie usunięty za 7 dni.'
+    ksk_completed: 'Rotacja zakończona. Stary klucz KSK zostanie automatycznie usunięty za 7 dni.'
+    rollover:
+        title: 'Zastąp rekord DS u rejestratora'
+        description: 'Utworzono nowy klucz KSK, który podpisuje strefę razem ze starym. Wprowadź u rejestratora rekord DS pokazany poniżej w miejsce poprzedniego. Potwierdź dopiero wtedy, gdy rejestrator go opublikuje: 7 dni później stary klucz zostanie usunięty, a bez nowego rekordu DS domena przestałaby działać.'
+        confirm: 'Nowy rekord DS jest opublikowany'
+        awaiting: 'Oczekiwanie na nowy rekord DS u rejestratora'
+        retiring: 'Stary klucz nadal podpisuje strefę i zostanie usunięty automatycznie. Potem będzie możliwa kolejna rotacja.'
+    error:
+        fetch_failed: Nie udało się załadować statusu DNSSEC.
+        feature_required: 'DNSSEC nie jest włączony dla Twojego konta.'
+        enable_failed: Nie udało się włączyć DNSSEC. Spróbuj ponownie.
+        disable_failed: Nie udało się wyłączyć DNSSEC. Spróbuj ponownie.
+        rotate_failed: Nie udało się zrotować klucza. Spróbuj ponownie.
+        alias_records: 'Strefa zawiera rekordy ALIAS, których nie można podpisać. Najpierw zastąp je rekordami A i AAAA.'
+        rotation_in_progress: 'Poprzednia rotacja tego klucza jeszcze się nie zakończyła.'
+        no_rotation: 'Żadna rotacja KSK nie czeka na potwierdzenie.'
+
+settings:
+    title: Ustawienia
+    profile_title: Profil
+    security_title: Bezpieczeństwo
+    integrations_title: Integracje
+    api_keys:
+        title: Klucze API
+        create: Utwórz klucz API
+        create_description: Wygeneruj nowy klucz API do programowego dostępu do konta
+        name: Nazwa
+        name_placeholder: np. Produkcyjne API
+        permissions: Uprawnienia
+        permissions_description: Wybierz, które operacje ten klucz może wykonywać
+        expiration: Data wygaśnięcia
+        expiration_placeholder: RRRR-MM-DD
+        no_expiration: Pozostaw puste, aby klucz nigdy nie wygasał.
+        key_created: Klucz API utworzony
+        key_created_description: Skopiuj ten klucz teraz. Nie będziesz mógł go ponownie zobaczyć
+        key_saved_confirmation: Zapisałem ten klucz w bezpiecznym miejscu.
+        copy_key: Kopiuj
+        copied: Skopiowano!
+        key_prefix: Klucz
+        created: Utworzono
+        last_used: Ostatnio użyty
+        never_used: Nigdy
+        expires: Wygasa
+        no_expiration_set: Nigdy
+        revoke: Unieważnij
+        revoked: Klucz API unieważniony.
+        confirm_revoke_title: Unieważnij klucz API
+        confirm_revoke: 'Czy na pewno chcesz unieważnić klucz API „%name%"? Aplikacje używające tego klucza natychmiast utracą dostęp.'
+        empty: Brak kluczy API
+        empty_hint: Utwórz klucze API, aby uzyskać programowy dostęp do API DNS
+        empty_description: Utwórz klucz API, aby rozpocząć korzystanie z API
+        name_required: Nazwa klucza jest wymagana.
+        name_too_long: Nazwa klucza może mieć maksymalnie 255 znaków.
+        permissions_required: Wybierz co najmniej jedno uprawnienie.
+        expiration_invalid: Nieprawidłowy format daty wygaśnięcia.
+        expiration_past: Data wygaśnięcia musi być w przyszłości.
+        feature_required: 'Dostęp do API nie jest włączony dla Twojego konta.'
+        perm:
+            zones_read: Odczyt stref
+            zones_read_description: Wyświetlanie listy stref i szczegółów
+            zones_write: Zapis stref
+            zones_write_description: Tworzenie, aktualizowanie i usuwanie stref
+            records_read: Odczyt rekordów
+            records_read_description: Wyświetlanie rekordów DNS w strefach
+            records_write: Zapis rekordów
+            records_write_description: Tworzenie, aktualizowanie i usuwanie rekordów DNS
+            webhooks_read: Odczyt webhooków
+            webhooks_read_description: Wyświetlanie listy webhooków, szczegółów i historii dostarczania
+            webhooks_write: Zapis webhooków
+            webhooks_write_description: Tworzenie, aktualizowanie, usuwanie i testowanie webhooków
+            admin: Pełny dostęp administratora
+            admin_description: 'Przyznaje pełny dostęp administracyjny do API, w tym do punktów końcowych tylko dla administratorów'
+    webhooks:
+        title: "Webhooki"
+        create: "Utwórz webhook"
+        created: "Webhook został pomyślnie utworzony."
+        deleted: "Webhook został usunięty."
+        activated: "Webhook aktywowany."
+        deactivated: "Webhook dezaktywowany."
+        secret_regenerated: "Sekret webhooka został wygenerowany ponownie."
+        test_sent: "Zdarzenie testowe dodane do kolejki dostarczania."
+        empty: "Brak skonfigurowanych webhooków."
+        empty_hint: "Utwórz webhook, aby otrzymywać powiadomienia HTTP o zdarzeniach."
+        no_description: "Webhook bez nazwy"
+        description_col: "Opis"
+        url_col: "URL"
+        events_col: "Zdarzenia"
+        status_col: "Stan"
+        last_triggered_col: "Ostatnio wywołany"
+        created_col: "Utworzono"
+        events_count: "zdarzeń"
+        url_label: "URL endpointu"
+        url_required: "URL jest wymagany."
+        url_invalid: "Wprowadź prawidłowy URL."
+        url_private: "Prywatne/lokalne adresy URL nie są dozwolone."
+        description_label: "Opis"
+        description_placeholder: "Mój webhook"
+        events_label: "Zdarzenia"
+        events_required: "Wybierz co najmniej jedno zdarzenie."
+        limit_reached: "Osiągnięto maksymalny limit webhooków."
+        feature_required: 'Webhooki nie są włączone dla Twojego konta.'
+        details: "Szczegóły webhooka"
+        configuration: "Konfiguracja"
+        secret_prefix_label: "Sekret"
+        secret_title: "Sekret webhooka"
+        secret_warning: "Ten sekret zostanie wyświetlony tylko raz. Skopiuj go teraz – nie będziesz mógł go ponownie zobaczyć."
+        secret_acknowledge: "Skopiowałem sekret"
+        failure_count: "Kolejne błędy"
+        activate: "Aktywuj"
+        deactivate: "Dezaktywuj"
+        send_test: "Wyślij zdarzenie testowe"
+        send_test_title: "Wysłać zdarzenie testowe?"
+        send_test_confirm: "Na ten endpoint zostanie wysłane sztuczne zdarzenie testowe. Żadne rzeczywiste dane nie są przekazywane."
+        regenerate_secret: "Wygeneruj nowy sekret"
+        regenerate_title: "Wygenerować nowy sekret webhooka?"
+        regenerate_confirm: "Czy na pewno? Stary sekret natychmiast przestanie działać."
+        delete_title: "Usunąć webhook?"
+        delete_confirm: "Czy na pewno chcesz usunąć ten webhook? Cała historia dostarczania zostanie utracona."
+        activate_title: "Aktywować webhook?"
+        activate_confirm: "Aktywować ponownie ten webhook? Zdarzenia znów będą dostarczane."
+        deactivate_title: "Dezaktywować webhook?"
+        deactivate_confirm: "Przestać wysyłać zdarzenia na ten endpoint? Możesz aktywować webhook ponownie później."
+        configuration_desc: "Endpoint, sekret podpisu oraz zdarzenia, które subskrybuje ten webhook."
+        delivery_log_desc: "Ostatnie próby dostarczenia do tego endpointu."
+        delivery_log: "Dziennik dostarczania"
+        delivery_log_hint: "%count% dostarczeń łącznie"
+        event_type: "Zdarzenie"
+        delivery_status: "Stan"
+        attempts: "Próby"
+        http_status: "Status HTTP"
+        timestamp: "Czas"
+        no_deliveries: "Brak dostarczeń."
+    profile_info: Informacje o profilu
+    profile_info_description: Zaktualizuj imię i nazwisko, język i strefę czasową
+    profile_updated: Profil został pomyślnie zaktualizowany.
+    language: Język
+    language_en: Angielski
+    language_ru: Rosyjski
+    language_de: Niemiecki
+    language_tr: Turecki
+    language_es: Hiszpański
+    language_cs: Czeski
+    language_pl: Polski
+    language_fr: Francuski
+    language_it: Włoski
+    timezone: Strefa czasowa
+    invalid_language: Nieprawidłowy wybór języka.
+    invalid_timezone: Nieprawidłowa strefa czasowa.
+    name_required: Imię i nazwisko jest wymagane.
+    email_change_contact_support: Aby zmienić adres e-mail, skontaktuj się z pomocą.
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: Połącz pomocniczy serwer DNS w ISPmanager z Nimisto. ISPmanager pozostaje serwerem podstawowym i przesyła każdą strefę do Nimisto; dodaj poniższy punkt końcowy jako pomocniczy serwer nazw, używając loginu i sekretu integracji.
+        endpoint_label: Adres URL punktu końcowego
+        endpoint_needs_domain: "API wymaga domeny. Jego adres pojawi się tutaj, gdy panel będzie działać w domenie."
+        axfr_ip_label: "Źródłowe adresy AXFR"
+        axfr_ip_hint: "Zezwól na transfer strefy (AXFR) z tych adresów na swoim podstawowym serwerze DNS. Bez tego strefy pomocnicze pozostaną puste."
+        enable_label: Włącz dostęp ISPmanager
+        login_label: Login integracji
+        login_hint: Generowany automatycznie i wprowadzany w ISPmanager.
+        login_pending: Login jest tworzony podczas generowania sekretu.
+        secret_label: Sekret integracji
+        secret_hint: Hasło, którego ISPmanager używa z loginem integracji. Jest wyświetlane tylko raz przy generowaniu i przechowywane jako hash, więc zachowaj kopię.
+        secret_none: Nie wygenerowano jeszcze żadnego sekretu.
+        ip_label: Dozwolony adres IP (opcjonalnie)
+        ip_hint: Po ustawieniu punkt końcowy akceptuje połączenia tylko z tego adresu IP. Pozostaw puste, aby zezwolić na dowolny adres.
+        generate_secret: Wygeneruj sekret
+        regenerate_secret: Wygeneruj sekret ponownie
+        regenerate_confirm_title: Wygenerować nowy sekret?
+        regenerate_confirm_message: Spowoduje to utworzenie nowego sekretu integracji i unieważnienie obecnego. Trzeba będzie zaktualizować sekret w ISPmanager.
+        secret_modal_title: Sekret integracji utworzony
+        secret_modal_description: Skopiuj sekret teraz. Ze względów bezpieczeństwa nie zostanie ponownie wyświetlony.
+        secret_saved_confirmation: Skopiowałem swój sekret integracji
+        copy_secret: Kopiuj sekret
+        copied: Skopiowano
+        saved: Ustawienia integracji zapisane.
+        secret_generated: Wygenerowano nowy sekret integracji.
+        invalid_ip: Wprowadź prawidłowy adres IP.
+    delete_account:
+        title: Usuń konto
+        description: Trwale usuń konto i wszystkie powiązane dane
+        warning: Tej operacji nie można cofnąć. Wszystkie strefy DNS zostaną usunięte, a dane konta trwale dezaktywowane.
+        button: Usuń moje konto
+        confirm_title: Usunąć konto?
+        confirm_message: To trwale usunie Twoje konto i wszystkie strefy DNS. Wpisz swój adres e-mail, aby potwierdzić.
+        admin_cannot_delete: Konta administratorów nie mogą się samodzielnie usuwać.
+    ns_aliases:
+        title: Niestandardowe aliasy NS
+        description: Mapuj własne nazwy hostów serwerów nazw na serwery Nimisto. Nowe strefy będą używać Twoich niestandardowych nazw hostów w rekordach NS
+        feature_required: 'Niestandardowe aliasy NS nie są włączone dla Twojego konta.'
+        feature_required_hint: 'Aby uzyskać dostęp, skontaktuj się z administratorem.'
+        no_servers: Brak dostępnych serwerów NS.
+        no_servers_hint: Serwery NS pojawią się tutaj, gdy Twoje konto zostanie skonfigurowane
+        alias_placeholder: np. ns1.twojadomena.com
+        soa_email_title: "E-mail kontaktowy SOA"
+        soa_email_label: "E-mail kontaktowy"
+        soa_email_help: "Adres kontaktowy publikowany w rekordzie SOA Twoich stref. Podaj własny, aby white-label był pełny – w przeciwnym razie używany jest kontakt domyślny. Zmiana obejmuje istniejące strefy."
+        soa_email_placeholder: "np. hostmaster@twojadomena.com"
+        soa_email_invalid: "Podaj prawidłowy adres e-mail."
+        saved: Aliasy NS zostały pomyślnie zapisane.
+        instructions_title: Instrukcje konfiguracji
+        instructions: 'Utwórz rekordy CNAME u rejestratora domen wskazujące każdy alias na odpowiedni serwer Nimisto.'
+        instructions_detail: 'Dodaj następujące rekordy CNAME u rejestratora:'
+        existing_zones_note: 'Domyślnie zmiany aliasów dotyczą tylko nowych stref. Aby zaktualizować bieżące strefy, użyj opcji „Zastosuj do istniejących stref".'
+        reapply: Zastosuj do istniejących stref
+        reapply_confirm_title: Zastosować aliasy do istniejących stref?
+        reapply_confirm_message: 'Rekordy NS wszystkich Twoich istniejących stref zostaną odbudowane przy użyciu Twoich własnych nazw hostów (łącznie %count%). Zmiana zostanie zastosowana w ciągu kilku minut.'
+        reapply_queued: 'Zaplanowano aktualizację Twoich istniejących stref (łącznie %count%). Zmiana zostanie zastosowana w ciągu kilku minut.'
+        reapply_none: Brak istniejących stref do aktualizacji.
+    activity:
+        title: Dziennik aktywności
+        empty: Brak zarejestrowanej aktywności.
+        empty_hint: Aktywność konta pojawi się tutaj, gdy zaczniesz korzystać z panelu
+        my_activity: Moja aktywność
+        all_users: Wszyscy użytkownicy
+    api_logs:
+        title: Dziennik zapytań API
+        empty: Brak zarejestrowanych zapytań API.
+        empty_hint: Dziennik zapytań API pojawi się tutaj, gdy zaczniesz korzystać z API
+        all_methods: Wszystkie metody
+        method: Metoda
+        col_method: Metoda
+        col_endpoint: Punkt końcowy
+        col_status: Stan
+        col_duration: Czas trwania
+        request_body: Treść zapytania
+        details_title: "Szczegóły żądania"
+        my_requests: Moje zapytania
+        all_users: Wszyscy użytkownicy
+    change_password: Zmień hasło
+    change_password_description: Użyj silnego hasła z co najmniej 8 znakami
+    current_password: Bieżące hasło
+    new_password: Nowe hasło
+    confirm_password: Potwierdź nowe hasło
+    current_password_required: Bieżące hasło jest wymagane.
+    current_password_wrong: Bieżące hasło jest nieprawidłowe.
+    password_changed: Hasło zostało pomyślnie zmienione.
+    confirm_password_change_title: Zmień hasło
+    confirm_password_change_message: Po zmianie hasła zostaniesz wylogowany i będziesz musiał zalogować się ponownie nowym hasłem.
+
+two_factor:
+    title: Uwierzytelnianie dwuetapowe
+    description: Dodaj dodatkową warstwę zabezpieczeń do konta za pomocą jednorazowego hasła czasowego (TOTP)
+    status: Stan
+    status_enabled: Włączone
+    status_disabled: Wyłączone
+    about: O funkcji
+    manage: Zarządzaj
+    enable: Włącz uwierzytelnianie dwuetapowe
+    disable: Wyłącz
+    disable_full: Wyłącz uwierzytelnianie dwuetapowe
+    confirm_disable_title: Wyłącz uwierzytelnianie dwuetapowe
+    confirm_disable: Czy na pewno chcesz wyłączyć uwierzytelnianie dwuetapowe? Twoje konto będzie mniej bezpieczne.
+    disabled: Uwierzytelnianie dwuetapowe zostało wyłączone.
+    not_enabled_description: Uwierzytelnianie dwuetapowe nie jest włączone. Włącz je, aby dodać dodatkową warstwę zabezpieczeń do konta
+    recovery_codes: Kody odzyskiwania
+    recovery_codes_info: "%count% nieużytych kodów. Użyj ich do zalogowania, jeśli utracisz dostęp do aplikacji uwierzytelniającej."
+    regenerate_codes: Wygeneruj nowe kody
+    confirm_regenerate: "Stare kody odzyskiwania natychmiast przestaną działać. Aby utworzyć nowe, wprowadź hasło."
+    setup_title: Konfiguracja uwierzytelniania dwuetapowego
+    setup_description: Wykonaj poniższe kroki, aby włączyć uwierzytelnianie dwuetapowe na koncie
+    setup_expired: Sesja konfiguracji wygasła. Spróbuj ponownie.
+    step1_scan: "Krok 1: Zeskanuj kod QR"
+    scan_description: Zeskanuj ten kod QR za pomocą aplikacji uwierzytelniającej (Google Authenticator, Authy itp.)
+    qr_code_alt: Kod QR uwierzytelniania dwuetapowego
+    step2_manual: "Krok 2: Lub wprowadź kod ręcznie"
+    manual_description: "Jeśli nie możesz zeskanować kodu QR, wprowadź ten klucz tajny w aplikacji uwierzytelniającej:"
+    copy: Kopiuj
+    copied: Skopiowano!
+    step3_verify: "Krok 3: Weryfikacja"
+    verify_description: Wprowadź 6-cyfrowy kod z aplikacji uwierzytelniającej, aby zakończyć konfigurację
+    verification_code: Kod weryfikacyjny
+    verify_and_enable: Zweryfikuj i włącz
+    invalid_code: Nieprawidłowy kod weryfikacyjny. Spróbuj ponownie.
+    too_many_attempts: Zbyt wiele prób weryfikacji. Spróbuj ponownie później.
+    recovery_codes_title: Kody odzyskiwania
+    recovery_codes_description: Zapisz te kody odzyskiwania w bezpiecznym miejscu. Każdy kod może być użyty tylko raz
+    recovery_codes_warning: "Te kody nie zostaną ponownie wyświetlone. Jeśli utracisz dostęp do aplikacji uwierzytelniającej i nie będziesz mieć tych kodów, zostaniesz zablokowany na koncie."
+    copy_codes: Kopiuj wszystkie kody
+    codes_copied: Skopiowano!
+    done: Gotowe
+    verify_title: Weryfikacja dwuetapowa
+    verify_prompt: Wprowadź 6-cyfrowy kod z aplikacji uwierzytelniającej.
+    recovery_prompt: Wprowadź jeden z kodów odzyskiwania.
+    recovery_code: Kod odzyskiwania
+    verify: Zweryfikuj
+    use_recovery_code: Użyj kodu odzyskiwania
+    use_authenticator: Użyj aplikacji uwierzytelniającej
+
+notification:
+    date: Data
+    account:
+        reactivated_title: Konto reaktywowane
+        reactivated_message: Twoje konto zostało reaktywowane. Wszystkie strefy są ponownie aktywne.
+    title: Powiadomienia
+    empty: Brak powiadomień
+    empty_hint: Tutaj będziesz powiadamiany o ważnych aktualizacjach konta
+    mark_read: Oznacz jako przeczytane
+    mark_all_read: Oznacz wszystkie jako przeczytane
+    all_read: Wszystkie powiadomienia oznaczone jako przeczytane.
+    security:
+        password_changed_title: Hasło zmienione
+        password_changed_message: 'Twoje hasło zostało zmienione, a wszystkie inne sesje zostały wylogowane. Klucze API pozostają aktywne – sprawdź je, jeśli to nie Ty wprowadziłeś tę zmianę.'
+        two_factor_enabled_title: Uwierzytelnianie dwuetapowe włączone
+        two_factor_enabled_message: Uwierzytelnianie dwuetapowe zostało włączone na Twoim koncie.
+        two_factor_disabled_title: Uwierzytelnianie dwuetapowe wyłączone
+        two_factor_disabled_message: Uwierzytelnianie dwuetapowe zostało wyłączone na Twoim koncie.
+        recovery_code_used_title: Użyto kodu odzyskiwania
+        recovery_code_used_message: Kod odzyskiwania został użyty do zalogowania na Twoje konto.
+        api_key_created_title: Klucz API utworzony
+        api_key_created_message: 'Utworzono nowy klucz API „%name%".'
+        api_key_revoked_title: Klucz API unieważniony
+        api_key_revoked_message: 'Klucz API „%name%" został unieważniony.'
+    dns:
+        zone_sync_failed_title: Synchronizacja strefy nieudana
+        zone_sync_failed_message: 'Synchronizacja strefy nie powiodła się dla %domain%: %error%'
+        dnssec_enabled_title: DNSSEC włączone
+        dnssec_enabled_message: 'DNSSEC zostało włączone dla %domain%.'
+        dnssec_disabled_title: DNSSEC wyłączone
+        dnssec_disabled_message: 'DNSSEC zostało wyłączone dla %domain%.'
+security:
+    lockout:
+        notification_title: Podejrzana aktywność logowania
+        notification_message: 'Wykryto wiele nieudanych prób logowania z adresu IP %ip%. Twoje konto zostało tymczasowo zablokowane na 15 minut.'
+
+health:
+    zone_warnings: Ostrzeżenia kondycji stref
+    filter_all: Wszystkie
+    severity_critical: Krytyczny
+    severity_high: Wysoki
+    severity_medium: Średni
+    severity_low: Niski
+    col_domain: Domena
+    col_type: Typ problemu
+    col_severity: Ważność
+    col_details: Szczegóły
+    col_detected: Ostatnio wykryto
+    resolve: Rozwiąż
+    resolve_confirm_title: "Oznaczyć problem jako rozwiązany?"
+    resolve_confirm: "Problem zostanie oznaczony jako rozwiązany i usunięty z listy. Jeśli nadal występuje, pojawi się ponownie po następnej automatycznej kontroli DNS."
+    problem_resolved: Problem oznaczony jako rozwiązany.
+    problem_not_found: Problem nie znaleziony.
+    no_problems: Nie znaleziono nierozwiązanych problemów.
+    technical_details: "Dane techniczne"
+    problem_type:
+        zone_missing: "Brak strefy w PowerDNS"
+        zone_error: "Błąd strefy"
+        soa_missing: "Brak rekordu SOA"
+        soa_low_refresh: "Zbyt niski SOA refresh"
+        soa_low_expire: "Zbyt niski SOA expire"
+        ns_missing: "Brak rekordów NS"
+        ns_insufficient: "Zbyt mało rekordów NS"
+        ns_unreachable: "Serwer NS niedostępny"
+        dnssec_no_keys: "Brak kluczy DNSSEC"
+        dnssec_no_ksk: "Brak DNSSEC KSK"
+        dnssec_no_zsk: "Brak DNSSEC ZSK"
+        dnssec_check_error: "Błąd sprawdzania DNSSEC"
+        slave_no_transfer: "Strefa pomocnicza nie jest przenoszona"
+
+validator:
+    string:
+        too_long: 'Ta wartość jest zbyt długa.'
+    slug:
+        too_long: 'Slug jest zbyt długi.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: Akcja
+    all_actions: 'Wszystkie akcje'
+    date_range: 'Zakres dat'
+    date_all_time: 'Cały czas'
+    date_today: Dzisiaj
+    date_last_7: 'Ostatnie 7 dni'
+    date_last_30: 'Ostatnie 30 dni'
+    date_custom: 'Niestandardowy zakres'
+    date_from: Od
+    date_to: Do
+    apply_filters: Zastosuj
+    search_placeholder: 'Szukaj według użytkownika...'
+    col_date: Data
+    col_user: Użytkownik
+    col_action: Akcja
+    col_entity: Podmiot
+    col_ip: 'Adres IP'
+    col_details: Szczegóły
+impersonation:
+    viewing_as: Impersonacja
+    return: 'Powrót do administratora'

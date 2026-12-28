@@ -1,0 +1,49 @@
+# German translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Bitte geben Sie einen gültigen Domainnamen ein (z.B. example.com).'
+    hostname:
+        invalid: 'Bitte geben Sie einen gültigen Hostnamen ein.'
+        too_long: 'Der Hostname darf nicht länger als 253 Zeichen sein.'
+    ttl:
+        invalid: 'TTL muss zwischen 0 und 2147483647 liegen.'
+        out_of_range: 'TTL muss zwischen 60 Sekunden und 7 Tagen liegen.'
+    caa_tag:
+        invalid: 'CAA-Tag muss issue, issuewild oder iodef sein.'
+    record:
+        invalid: 'Der DNS-Eintrag ist ungültig.'
+    email:
+        domain_not_found: 'Die E-Mail-Domain existiert nicht oder kann keine E-Mails empfangen.'
+        already_exists: 'Diese E-Mail-Adresse ist bereits registriert.'
+    password:
+        too_short: 'Das Passwort muss mindestens 8 Zeichen lang sein.'
+        too_weak: 'Das Passwort muss mindestens einen Buchstaben und eine Zahl enthalten.'
+        min_length: 'Das Passwort muss mindestens 10 Zeichen lang sein.'
+        needs_lowercase: 'Das Passwort muss mindestens einen Kleinbuchstaben enthalten.'
+        needs_uppercase: 'Das Passwort muss mindestens einen Großbuchstaben enthalten.'
+        needs_digit: 'Das Passwort muss mindestens eine Ziffer enthalten.'
+        needs_special: 'Das Passwort muss mindestens ein Sonderzeichen enthalten.'
+        too_common: 'Dieses Passwort ist zu häufig. Bitte wählen Sie ein einzigartigeres Passwort.'
+    ip_address:
+        invalid: 'Bitte geben Sie eine gültige IP-Adresse ein.'
+        invalid_v4: 'Bitte geben Sie eine gültige IPv4-Adresse ein.'
+        invalid_v6: 'Bitte geben Sie eine gültige IPv6-Adresse ein.'
+    slug:
+        invalid: 'Der Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten.'
+        too_long: 'Der Slug darf nicht länger als %max% Zeichen sein.'
+    port:
+        invalid: 'Der Port muss zwischen 1 und 65535 liegen.'
+    numeric:
+        required: 'Dieses Feld ist erforderlich.'
+        must_be_positive: 'Der Wert muss null oder positiv sein.'
+        must_be_greater_than_zero: 'Der Wert muss größer als null sein.'
+        out_of_range: 'Der Wert liegt außerhalb des zulässigen Bereichs.'
+        invalid: 'Bitte geben Sie eine gültige Zahl ein.'
+    string:
+        required: 'Dieses Feld ist erforderlich.'
+        too_long: 'Der Wert darf nicht länger als %max% Zeichen sein.'
+        contains_html: 'HTML-Tags sind nicht erlaubt.'
+    fqdn:
+        invalid: 'Bitte geben Sie einen gültigen vollständigen Domainnamen ein.'
+        too_long: 'Der Domainname darf nicht länger als 253 Zeichen sein.'

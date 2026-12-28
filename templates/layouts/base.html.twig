@@ -1,0 +1,38 @@
+{# Root layout – all pages extend this #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}" class="h-full bg-white" data-date-format="{{ setting('appearance.date_format', 'Y-m-d') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nimisto{% endblock %}</title>
+    {# Favicon & icons – keep in sync with errors/panel.html.twig. Each tag carries an explicit type. #}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="/favicon-120x120.png" type="image/png" sizes="120x120">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    {# Brand font. The panel is authenticated, so there is no first-paint budget
+       to defend here and no critical-CSS split: one stylesheet, loaded before
+       compiled.css so the face is resolved when the first rule applies.
+       Preload the Latin subset only – the panel's own locale set is en/ru, and
+       the Cyrillic subset is fetched on demand by unicode-range. #}
+    <link rel="preload" href="/assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/compiled.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/daterangepicker.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="h-full overflow-x-hidden">
+    {% block body %}{% endblock %}
+    {% block scripts %}{% endblock %}
+    <script src="{{ asset('assets/vendor/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/moment.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/daterangepicker.min.js') }}"></script>
+    <script src="{{ asset('assets/js/app.js') }}"></script>
+    <script src="{{ asset('assets/vendor/alpine.min.js') }}"></script>
+</body>
+</html>

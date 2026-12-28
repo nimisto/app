@@ -1,0 +1,33 @@
+{#
+    Submit row of a settings form: its buttons right-aligned under the section's rows, each
+    disabled with a spinner while its form submits. Without parameters it is one primary
+    "Save" reading the Alpine `submitting` of the enclosing form.
+
+    Optional `buttons`, left to right, each a map of:
+      label   – button text (default common.save)
+      variant – 'primary' (default) or 'secondary'
+      form    – id of the form it submits, when the button sits outside that form
+      state   – Alpine flag that form sets on submit (default `submitting`)
+      busy    – spinner text (default common.saving)
+
+    Optional `wrapper: false` renders the buttons alone, for a caller whose own row
+    already places them (e.g. the search sections' action bar).
+#}
+{% if wrapper ?? true %}<div class="mt-6 flex flex-wrap justify-end gap-3">{% endif %}
+    {% for b in buttons|default([{}]) %}
+        {% set state = b.state|default('submitting') %}
+        <button type="submit" {% if b.form|default(null) %}form="{{ b.form }}"{% endif %} :disabled="{{ state }}"
+                class="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-semibold shadow-xs disabled:opacity-50 disabled:pointer-events-none {{ b.variant|default('primary') == 'secondary'
+                    ? 'bg-white text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50'
+                    : 'bg-nimisto-600 text-white hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600' }}">
+            <span x-show="!{{ state }}">{{ b.label|default('common.save'|trans) }}</span>
+            <span x-show="{{ state }}" x-cloak class="flex items-center">
+                <svg class="mr-2 size-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                {{ b.busy|default('common.saving'|trans) }}
+            </span>
+        </button>
+    {% endfor %}
+{% if wrapper ?? true %}</div>{% endif %}

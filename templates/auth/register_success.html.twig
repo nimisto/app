@@ -1,0 +1,55 @@
+{% extends 'layouts/auth.html.twig' %}
+
+{% block title %}{{ 'auth.register_success_title'|trans }}{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h2 class="text-2xl font-bold text-gray-900">{{ 'auth.register_success_title'|trans }}</h2>
+
+    {% if email_verification_required %}
+        <p class="mt-4 text-sm text-gray-600">{{ 'auth.register_success_verify_message'|trans }}</p>
+
+        <div class="mt-6" x-data="resendTimer({{ remaining_cooldown|default(0) }})">
+            {% if can_resend %}
+                <form method="post" action="{{ path('app_register_success', { verification: '1' }) }}" @submit="submitting = true">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('resend_verification') }}">
+                    <input type="hidden" name="verification" value="1">
+
+                    <button type="submit"
+                            :disabled="countdown > 0 || submitting"
+                            class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nimisto-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                            :class="(countdown > 0 || submitting) ? 'bg-gray-100 text-gray-500' : 'bg-white text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50'">
+                        <template x-if="submitting">
+                            <span class="flex items-center">
+                                <svg class="mr-2 h-4 w-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                {{ 'auth.sending'|trans }}
+                            </span>
+                        </template>
+                        <template x-if="!submitting && countdown > 0">
+                            <span>{{ 'auth.resend_available_in'|trans }}<span x-text="countdown"></span>{{ 'auth.seconds_short'|trans }}</span>
+                        </template>
+                        <template x-if="!submitting && countdown <= 0">
+                            <span>{{ 'auth.resend_verification_button'|trans }}</span>
+                        </template>
+                    </button>
+                </form>
+            {% else %}
+                <a href="{{ path('app_resend_verification') }}"
+                   class="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium text-gray-700 ring-1 ring-inset ring-gray-300 transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nimisto-600 focus-visible:ring-offset-2">
+                    {{ 'auth.resend_verification_button'|trans }}
+                </a>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="mt-4 text-sm text-gray-600">{{ 'auth.register_success_message'|trans }}</p>
+
+        {% from 'components/button.html.twig' import button_link %}
+        <div class="mt-6">
+            {{ button_link('auth.login'|trans, path('app_login'), 'primary', 'default', { class: 'w-full justify-center' }) }}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+# Polish translations – email subjects and text fragments
+
+email:
+    common:
+        alert_reason: "Otrzymujesz tę wiadomość, ponieważ Twój adres jest ustawiony jako odbiorca alertów systemowych."
+        rights: Wszelkie prawa zastrzeżone.
+        reference: "Nr ref."
+        reason_default: "Ta wiadomość została wysłana na adres %email% w związku z aktywnością na Twoim koncie."
+
+    welcome:
+        subject: Witamy w Nimisto
+        heading: Witamy!
+        greeting: "Cześć %name%,"
+        body: Twój adres e-mail został zweryfikowany, a konto jest teraz aktywne. Możesz od razu rozpocząć zarządzanie strefami DNS.
+        button: Przejdź do panelu
+        footer: Jeśli masz pytania, skontaktuj się z naszym zespołem wsparcia.
+        reason: "Ta wiadomość została wysłana na adres %email%, ponieważ Twoje konto zostało pomyślnie zweryfikowane."
+
+    verification:
+        subject: Zweryfikuj swój adres e-mail
+        heading: Weryfikacja adresu e-mail
+        greeting: "Cześć %name%,"
+        body: Dziękujemy za rejestrację! Zweryfikuj swój adres e-mail, klikając poniższy przycisk.
+        action: Zweryfikuj adres e-mail
+        link_hint: "Lub skopiuj i wklej ten link w przeglądarce:"
+        reason: "Ta wiadomość została wysłana na adres %email%, ponieważ utworzono konto i konieczna jest weryfikacja adresu e-mail."
+
+    password_reset:
+        subject: Zresetuj hasło
+        heading: Resetowanie hasła
+        greeting: "Cześć %name%,"
+        body: Otrzymaliśmy prośbę o zresetowanie hasła. Kliknij poniższy przycisk, aby wybrać nowe hasło.
+        action: Zresetuj hasło
+        link_hint: "Lub skopiuj i wklej ten link w przeglądarce:"
+        expiry: Ten link wygaśnie za 1 godzinę.
+        ignore: Jeśli nie prosiłeś o zresetowanie hasła, możesz zignorować tę wiadomość.
+        reason: "Ta wiadomość została wysłana na adres %email%, ponieważ zażądano zresetowania hasła dla Twojego konta."
+
+    account_suspended:
+        subject: Twoje konto zostało zawieszone
+        heading: Konto zawieszone
+        greeting: "Cześć %name%,"
+        body: Twoje konto zostało zawieszone. Twoje strefy DNS nie są już obsługiwane.
+        contact: Aby uzyskać więcej informacji o przyczynie zawieszenia, skontaktuj się z naszym zespołem wsparcia.
+        action: Skontaktuj się z pomocą
+        reason: "Ta wiadomość została wysłana na adres %email%, ponieważ Twoje konto zostało zawieszone."
+
+    account_reactivated:
+        subject: Twoje konto zostało reaktywowane
+        heading: Konto reaktywowane
+        greeting: "Cześć %name%,"
+        body: Twoje konto zostało reaktywowane. Wszystkie Twoje strefy DNS są ponownie aktywne i obsługiwane.
+        action: Zaloguj się na konto
+        reason: "Ta wiadomość została wysłana na adres %email%, ponieważ Twoje konto zostało reaktywowane."
+
+    zones_removed:
+        subject: "Twoje strefy DNS zostały usunięte"
+        heading: Strefy DNS usunięte
+        greeting: "Witaj %name%,"
+        body: "%count% strefa/stref DNS powiązanych z Twoim kontem zostało usuniętych z naszych serwerów nazw."
+        data_note: "Pozostałe dane stref zostaną skasowane później. Jeśli to nie było zamierzone, skontaktuj się z pomocą techniczną."
+        action: Otwórz panel sterowania
+        reason: "Ten e-mail został wysłany na adres %email%, ponieważ strefy DNS na Twoim koncie zostały usunięte."
+
+    ns_server_health:
+        subject: "Serwer NS niedostępny: %count% serwerów PowerDNS nie działa"
+        heading: "PowerDNS serwera NS jest niedostępny"
+        intro: "Automatyczna kontrola z dnia %date% nie mogła połączyć się z API PowerDNS na %count% aktywnych serwerach NS. Serwery, których to dotyczy, wymieniono poniżej."
+        failures: "%count% kolejnych nieudanych kontroli"
+        how_to: "Sprawdź stan serwera w panelu administracyjnym w sekcji Serwery NS lub uruchom ręczny test połączenia na danym serwerze."
+    system_alert:
+        checked_at: "Sprawdzono %date%."
+    dns_health:
+        subject: "Kontrola DNS: znaleziono %count% problemów"
+        heading: "Kontrola DNS wykryła problemy"
+        intro: "Automatyczna kontrola DNS z dnia %date% zgłosiła %count% problemów. Szczegóły poniżej; pełna diagnostyka na stronie Problemy w panelu."
+        powerdns_unreachable_label: "PowerDNS niedostępny"
+        zone_problems_label: "Problemy spójności stref"

@@ -1,0 +1,80 @@
+# English translations – email subjects and text fragments
+
+email:
+    common:
+        alert_reason: "You're receiving this because your address is set as the recipient for system alerts."
+        rights: All rights reserved.
+        reference: "Ref"
+        reason_default: "This email was sent to %email% as part of your account activity."
+
+    welcome:
+        subject: Welcome to Nimisto
+        heading: Welcome!
+        greeting: "Hi %name%,"
+        body: Your email has been verified and your account is now active. You can start managing your DNS zones right away.
+        button: Go to Dashboard
+        footer: If you have any questions, feel free to reach out to our support team.
+        reason: "This email was sent to %email% because your account was successfully verified."
+
+    verification:
+        subject: Verify your email address
+        heading: Verify your email
+        greeting: "Hi %name%,"
+        body: Thanks for signing up! Please verify your email address by clicking the button below.
+        action: Verify Email Address
+        link_hint: "Or copy and paste this link into your browser:"
+        reason: "This email was sent to %email% because you created an account and need to verify your email address."
+
+    password_reset:
+        subject: Reset your password
+        heading: Reset your password
+        greeting: "Hi %name%,"
+        body: We received a request to reset your password. Click the button below to choose a new password.
+        action: Reset Password
+        link_hint: "Or copy and paste this link into your browser:"
+        expiry: This link will expire in 1 hour.
+        ignore: If you didn't request a password reset, you can safely ignore this email.
+        reason: "This email was sent to %email% because a password reset was requested for your account."
+
+    account_suspended:
+        subject: Your account has been suspended
+        heading: Account Suspended
+        greeting: "Hi %name%,"
+        body: Your account has been suspended. Your DNS zones are no longer being served.
+        contact: For more information about the reason for suspension, please contact our support team.
+        action: Contact Support
+        reason: "This email was sent to %email% because your account has been suspended."
+
+    account_reactivated:
+        subject: Your account has been reactivated
+        heading: Account Reactivated
+        greeting: "Hi %name%,"
+        body: Your account has been reactivated. All your DNS zones are now active and being served again.
+        action: Log in to your account
+        reason: "This email was sent to %email% because your account has been reactivated."
+
+    ns_server_health:
+        subject: "NS server unreachable: %count% PowerDNS server(s) down"
+        heading: "NS server PowerDNS unreachable"
+        intro: "The automated health check on %date% could not reach the PowerDNS API on %count% active NS server(s). Affected servers are listed below."
+        failures: "%count% consecutive failed check(s)"
+        how_to: "Check the server status in the admin panel under NS Servers, or run the manual connection test on the affected server."
+
+    system_alert:
+        checked_at: "Checked at %date%."
+
+    dns_health:
+        subject: "DNS health check: %count% problem(s) found"
+        heading: "DNS health check found problems"
+        intro: "The automated DNS health check on %date% reported %count% problem(s). Details below; full diagnostics are on the admin Problems page."
+        powerdns_unreachable_label: "PowerDNS unreachable"
+        zone_problems_label: "Zone consistency problems"
+
+    zones_removed:
+        subject: "Your DNS zones have been removed"
+        heading: DNS Zones Removed
+        greeting: "Hi %name%,"
+        body: "%count% DNS zone(s) linked to your account have been removed from our name servers."
+        data_note: "The remaining zone data will be deleted later. If this was not intended, please contact support."
+        action: Open Control Panel
+        reason: "This email was sent to %email% because DNS zones on your account were removed."

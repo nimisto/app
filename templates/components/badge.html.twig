@@ -1,0 +1,53 @@
+{#
+    Status badge component.
+
+    Usage:
+        {% include 'components/badge.html.twig' with { status: 'active' } %}
+        {% include 'components/badge.html.twig' with { status: zone.status } %}
+        {% include 'components/badge.html.twig' with { label: 'Custom', variant: 'info' } %}
+        {% include 'components/badge.html.twig' with { status: 'active', show_dot: true } %}
+
+    Statuses: active, suspended, pending, expired, failed, completed, pending_delete
+    Variants: success, danger, warning, info, neutral
+#}
+
+{% set status_map = {
+    'active': { variant: 'success', key: 'status.active' },
+    'suspended': { variant: 'danger', key: 'status.suspended' },
+    'pending': { variant: 'warning', key: 'status.pending' },
+    'expired': { variant: 'neutral', key: 'status.expired' },
+    'failed': { variant: 'danger', key: 'status.failed' },
+    'completed': { variant: 'success', key: 'status.completed' },
+    'pending_delete': { variant: 'danger', key: 'status.pending_delete' },
+} %}
+
+{% set variant_classes = {
+    'success': 'bg-green-100 text-green-700',
+    'danger': 'bg-red-100 text-red-700',
+    'warning': 'bg-yellow-100 text-yellow-800',
+    'info': 'bg-nimisto-100 text-nimisto-700',
+    'neutral': 'bg-gray-100 text-gray-600',
+} %}
+
+{% set dot_classes = {
+    'success': 'bg-green-500',
+    'danger': 'bg-red-500',
+    'warning': 'bg-yellow-500',
+    'info': 'bg-nimisto-500',
+    'neutral': 'bg-gray-400',
+} %}
+
+{% if status is defined and status_map[status] is defined %}
+    {% set resolved_variant = status_map[status].variant %}
+    {% set resolved_label = status_map[status].key|trans %}
+{% else %}
+    {% set resolved_variant = variant|default('neutral') %}
+    {% set resolved_label = label|default(status|default('unknown')) %}
+{% endif %}
+
+<span class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium {{ variant_classes[resolved_variant] }}">
+    {% if show_dot is defined and show_dot %}
+        <span class="h-1.5 w-1.5 rounded-full {{ dot_classes[resolved_variant] }}"></span>
+    {% endif %}
+    {{ resolved_label }}
+</span>

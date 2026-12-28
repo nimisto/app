@@ -1,0 +1,16 @@
+$ORIGIN e2e-import.test.
+$TTL 3600
+@       IN      SOA     ns1.example.com. admin.e2e-import.test. (
+                        2024010101  ; serial
+                        10800       ; refresh
+                        3600        ; retry
+                        604800      ; expire
+                        3600        ; minimum
+                        )
+        IN      NS      ns1.example.com.
+        IN      NS      ns2.example.com.
+        IN      A       203.0.113.10
+        IN      MX  10  mail.e2e-import.test.
+www     IN      A       203.0.113.11
+mail    IN      A       203.0.113.12
+        IN      TXT     "v=spf1 mx ~all"

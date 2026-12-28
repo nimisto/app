@@ -1,0 +1,285 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.api_logs.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'settings.api_logs.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'settings.api_logs.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% set is_truly_empty = logs is empty and not method_filter and not status_filter and not date_from and not date_to and user_filter|default('mine') == 'mine' %}
+
+{% block content %}
+{% if is_truly_empty %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'document',
+        message: 'settings.api_logs.empty'|trans,
+        hint: 'settings.api_logs.empty_hint'|trans,
+        centered: true,
+    } %}
+{% else %}
+{% set route_params = {} %}
+{% if is_admin|default(false) and user_filter|default('mine') != 'mine' %}{% set route_params = route_params|merge({user_filter: user_filter}) %}{% endif %}
+{% if method_filter %}{% set route_params = route_params|merge({method: method_filter}) %}{% endif %}
+{% if status_filter %}{% set route_params = route_params|merge({status_code: status_filter}) %}{% endif %}
+{% if date_from %}{% set route_params = route_params|merge({date_from: date_from}) %}{% endif %}
+{% if date_to %}{% set route_params = route_params|merge({date_to: date_to}) %}{% endif %}
+{% if sort != 'newest' %}{% set route_params = route_params|merge({sort: sort}) %}{% endif %}
+
+<div class="space-y-4">
+    {# Filters #}
+    {% embed 'components/list_filter_bar.html.twig' with { wrap: true } %}
+        {% block filters %}
+            {# Sort #}
+            {% set sort_options = [
+                { value: 'newest', label: 'common.sort_newest'|trans },
+                { value: 'oldest', label: 'common.sort_oldest'|trans },
+            ] %}
+            {% set current_sort_label = '' %}
+            {% for opt in sort_options %}
+                {% if opt.value == sort and sort != 'newest' %}
+                    {% set current_sort_label = opt.label %}
+                {% endif %}
+            {% endfor %}
+            {% include 'components/list_filter_dropdown.html.twig' with {
+                label: 'common.sort'|trans ~ (current_sort_label ? ': ' ~ current_sort_label : ''),
+                options: sort_options|map(opt => {
+                    label: opt.label,
+                    url: path('settings_api_logs', route_params|merge({sort: opt.value})),
+                    active: sort == opt.value,
+                }),
+            } only %}
+
+            {# Method filter #}
+            {% set method_options = [
+                { value: '', label: 'settings.api_logs.all_methods'|trans },
+                { value: 'GET', label: 'GET' },
+                { value: 'POST', label: 'POST' },
+                { value: 'PUT', label: 'PUT' },
+                { value: 'PATCH', label: 'PATCH' },
+                { value: 'DELETE', label: 'DELETE' },
+            ] %}
+            {% include 'components/list_filter_dropdown.html.twig' with {
+                label: 'settings.api_logs.method'|trans,
+                count: method_filter ? 1 : 0,
+                options: method_options|map(opt => {
+                    label: opt.label,
+                    url: path('settings_api_logs', route_params|merge({method: opt.value})|filter(v => v)),
+                    active: method_filter == opt.value,
+                }),
+                width: 'w-auto',
+            } only %}
+
+            {# User filter (admin only) #}
+            {% if is_admin|default(false) %}
+            {% set user_options = [
+                { value: 'mine', label: 'settings.api_logs.my_requests'|trans },
+                { value: 'all', label: 'settings.api_logs.all_users'|trans },
+            ] %}
+            {% include 'components/list_filter_dropdown.html.twig' with {
+                label: 'activity.col_user'|trans,
+                count: user_filter != 'mine' ? 1 : 0,
+                options: user_options|map(opt => {
+                    label: opt.label,
+                    url: path('settings_api_logs', route_params|merge({user_filter: opt.value})|filter(v => v)),
+                    active: user_filter == opt.value,
+                }),
+                width: 'w-auto',
+            } only %}
+            {% endif %}
+
+            {# Date range filter: the dated presets set both dates over the other parameters,
+               "All time" and the custom range start from the list without them #}
+            {% set undated_params = route_params|filter((v, k) => k != 'date_from' and k != 'date_to') %}
+
+            {% set today = 'now'|date('Y-m-d') %}
+            {% set date_presets = [
+                { label: 'activity.date_all_time'|trans, from: '', to: '' },
+                { label: 'activity.date_today'|trans, from: today, to: today },
+                { label: 'activity.date_last_7'|trans, from: '-6 days'|date('Y-m-d'), to: today },
+                { label: 'activity.date_last_30'|trans, from: '-29 days'|date('Y-m-d'), to: today },
+            ] %}
+
+            {% set active_preset = '' %}
+            {% for preset in date_presets %}
+                {% if date_from == preset.from and date_to == preset.to %}
+                    {% set active_preset = preset.label %}
+                {% endif %}
+            {% endfor %}
+            {% set is_custom = (date_from or date_to) and active_preset == '' %}
+
+            {% include 'components/list_filter_dropdown.html.twig' with {
+                label: 'activity.date_range'|trans,
+                count: (date_from or date_to) ? 1 : 0,
+                options: date_presets|map(preset => {
+                    label: preset.label,
+                    url: path('settings_api_logs', preset.from ? route_params|merge({date_from: preset.from, date_to: preset.to}) : undated_params),
+                    active: active_preset == preset.label,
+                }),
+                width: 'w-64',
+                custom_range: {
+                    label: 'activity.date_custom'|trans,
+                    active: is_custom,
+                    action: path('settings_api_logs'),
+                    hidden: undated_params,
+                    from: date_from,
+                    to: date_to,
+                    from_label: 'activity.date_from'|trans,
+                    to_label: 'activity.date_to'|trans,
+                    submit_label: 'activity.apply_filters'|trans,
+                },
+            } only %}
+
+            {# Clear all #}
+            {% if method_filter or status_filter or date_from or date_to or (is_admin|default(false) and user_filter|default('mine') != 'mine') %}
+                <div class="px-4">
+                    <a href="{{ path('settings_api_logs') }}" class="text-sm text-gray-500">{{ 'common.clear_all'|trans }}</a>
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% if logs is empty %}
+        <div class="py-8 text-center">
+            <p class="text-sm text-gray-500">{{ 'common.no_results'|trans }}</p>
+            <p class="mt-1 text-sm text-gray-400">{{ 'common.try_different_filters'|trans }}</p>
+            <a href="{{ path('settings_api_logs') }}" class="mt-3 inline-flex items-center text-sm font-medium text-nimisto-600 hover:text-nimisto-500">
+                {{ 'common.clear_all_filters'|trans }}
+            </a>
+        </div>
+    {% else %}
+        <div x-data="{ showDetails: false, logMethod: '', logPath: '', logStatus: 0, logDate: '', logBody: '' }">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'activity.col_date'|trans }}</th>
+                            {% if is_admin|default(false) and user_filter|default('mine') == 'all' %}
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'activity.col_user'|trans }}</th>
+                            {% endif %}
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_logs.col_method'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_logs.col_endpoint'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_logs.col_status'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.api_logs.col_duration'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'activity.col_ip'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0"><span class="sr-only">{{ 'common.view'|trans }}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        {% for log in logs %}
+                            {% set status_color = log.status_code < 300 ? 'bg-green-100 text-green-700' : (log.status_code < 400 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700') %}
+                            {% set method_color = log.method in ['POST', 'PUT', 'PATCH'] ? 'bg-blue-100 text-blue-700' : (log.method == 'DELETE' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600') %}
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm text-gray-500">{{ log.created_at|user_time(null, app.user.timezone) }}</td>
+                                {% if is_admin|default(false) and user_filter|default('mine') == 'all' %}
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    {% if log.user_email|default %}
+                                        <span class="text-gray-900">{{ log.user_name|default(log.user_email) }}</span>
+                                    {% else %}
+                                        <span class="text-gray-400">&mdash;</span>
+                                    {% endif %}
+                                </td>
+                                {% endif %}
+                                <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                    <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium {{ method_color }}">{{ log.method }}</span>
+                                </td>
+                                <td class="max-w-xs truncate px-3 py-3 font-mono text-sm text-gray-500">{{ log.path }}{% if log.query_string %}?{{ log.query_string }}{% endif %}</td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                    <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium {{ status_color }}">{{ log.status_code }}</span>
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ log.duration_ms is not null ? log.duration_ms ~ ' ms' : '–' }}</td>
+                                <td class="whitespace-nowrap px-3 py-3 font-mono text-sm text-gray-500">{{ log.ip_address }}</td>
+                                <td class="whitespace-nowrap py-3 pl-3 pr-0 text-right">
+                                    {% if log.request_body %}
+                                        <button type="button"
+                                                data-method="{{ log.method }}"
+                                                data-path="{{ log.path }}{% if log.query_string %}?{{ log.query_string }}{% endif %}"
+                                                data-status="{{ log.status_code }}"
+                                                data-date="{{ log.created_at|user_time(null, app.user.timezone) }}"
+                                                data-body="{{ log.request_body }}"
+                                                @click="logMethod = $el.dataset.method; logPath = $el.dataset.path; logStatus = parseInt($el.dataset.status); logDate = $el.dataset.date; logBody = $el.dataset.body; showDetails = true"
+                                                class="inline-flex size-7 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors" title="{{ 'settings.api_logs.request_body'|trans }}">
+                                            <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 2.5h8a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M6 5.5h4M6 8h4M6 10.5h2"/>
+                                            </svg>
+                                        </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {# Request body modal #}
+            <div x-show="showDetails" x-cloak
+                 @keydown.escape.window="showDetails = false"
+                 class="fixed inset-0 z-50" style="display: none;">
+                <div x-show="showDetails"
+                     x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                     class="fixed inset-0 bg-gray-500/75" @click="showDetails = false"></div>
+                <div class="fixed inset-0 overflow-y-auto">
+                    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                        <div x-show="showDetails"
+                             x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                             x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                             class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-lg sm:p-6"
+                             @click.away="showDetails = false">
+                            <div>
+                                <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                                    <svg class="size-6 text-nimisto-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                    </svg>
+                                </div>
+                                <div class="mt-3 text-center sm:mt-5">
+                                    <h3 class="text-base font-semibold text-gray-900">{{ 'settings.api_logs.details_title'|trans }}</h3>
+                                    <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                                        <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium"
+                                              :class="{ 'bg-blue-100 text-blue-700': ['POST', 'PUT', 'PATCH'].includes(logMethod), 'bg-red-100 text-red-700': logMethod === 'DELETE', 'bg-gray-100 text-gray-600': !['POST', 'PUT', 'PATCH', 'DELETE'].includes(logMethod) }"
+                                              x-text="logMethod"></span>
+                                        <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium"
+                                              :class="{ 'bg-green-100 text-green-700': logStatus < 300, 'bg-yellow-100 text-yellow-700': logStatus >= 300 && logStatus < 400, 'bg-red-100 text-red-700': logStatus >= 400 }"
+                                              x-text="logStatus"></span>
+                                    </div>
+                                    <p class="mt-1.5 text-xs text-gray-400" x-text="logDate"></p>
+                                </div>
+                                <div class="mt-4 space-y-3 text-left">
+                                    <div>
+                                        <p class="mb-1 text-xs font-medium uppercase tracking-wide text-gray-400">{{ 'settings.api_logs.col_endpoint'|trans }}</p>
+                                        <p class="break-all rounded-md bg-gray-50 p-3 font-mono text-xs text-gray-700" x-text="logPath"></p>
+                                    </div>
+                                    <div x-show="logBody">
+                                        <p class="mb-1 text-xs font-medium uppercase tracking-wide text-gray-400">{{ 'settings.api_logs.request_body'|trans }}</p>
+                                        <pre class="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-md bg-gray-50 p-3 font-mono text-xs text-gray-500" x-text="logBody"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-5 flex justify-center">
+                                <button @click="showDetails = false" type="button"
+                                        class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                                    {{ 'common.close'|trans }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if total_pages > 1 %}
+            {% include 'components/pagination.html.twig' with {
+                current_page: page,
+                total_pages: total_pages,
+                route: 'settings_api_logs',
+                route_params: route_params,
+            } %}
+        {% endif %}
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

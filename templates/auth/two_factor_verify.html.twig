@@ -1,0 +1,54 @@
+{% extends 'layouts/auth.html.twig' %}
+
+{% block title %}{{ 'two_factor.verify_title'|trans }}{% endblock %}
+
+{% block content %}
+<div x-data="{ useRecovery: false }" class="text-center lg:text-left">
+    <h2 class="text-2xl font-bold text-gray-900">{{ 'two_factor.verify_title'|trans }}</h2>
+    <p class="mt-2 text-sm text-gray-500" x-show="!useRecovery">{{ 'two_factor.verify_prompt'|trans }}</p>
+    <p class="mt-2 text-sm text-gray-500" x-show="useRecovery" x-cloak>{{ 'two_factor.recovery_prompt'|trans }}</p>
+
+    <form method="post" action="{{ path('app_two_factor_verify') }}" class="mt-8">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor_verify') }}">
+        <input type="hidden" name="use_recovery" :value="useRecovery ? '1' : '0'">
+
+        <div class="space-y-5">
+            {# Both fields are called `code`: a disabled fieldset keeps the hidden one out of the request. #}
+            <fieldset x-show="!useRecovery" :disabled="useRecovery">
+                {% from 'components/input.html.twig' import input %}
+                {{ input('code', 'two_factor.verification_code'|trans, {
+                    type: 'text',
+                    autocomplete: 'one-time-code',
+                    placeholder: '000000',
+                    pattern: '[0-9]{6}',
+                    inputmode: 'numeric',
+                    maxlength: '6',
+                }) }}
+            </fieldset>
+
+            <fieldset x-show="useRecovery" x-cloak disabled :disabled="!useRecovery">
+                {% from 'components/input.html.twig' import input %}
+                {{ input('code', 'two_factor.recovery_code'|trans, {
+                    type: 'text',
+                    placeholder: 'xxxxxx-xxxxxx',
+                    id: 'recovery_code',
+                }) }}
+            </fieldset>
+
+            {% from 'components/button.html.twig' import button %}
+            <div>
+                {{ button('two_factor.verify'|trans, 'primary', 'default', { type: 'submit', class: 'w-full justify-center' }) }}
+            </div>
+
+            <div class="text-center">
+                <button type="button"
+                        @click="useRecovery = !useRecovery"
+                        class="text-sm font-medium text-nimisto-600 hover:text-nimisto-500">
+                    <span x-show="!useRecovery">{{ 'two_factor.use_recovery_code'|trans }}</span>
+                    <span x-show="useRecovery" x-cloak>{{ 'two_factor.use_authenticator'|trans }}</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

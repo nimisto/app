@@ -1,0 +1,49 @@
+# English translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Please enter a valid domain name (e.g. example.com).'
+    hostname:
+        invalid: 'Please enter a valid hostname.'
+        too_long: 'Hostname cannot exceed 253 characters.'
+    ttl:
+        invalid: 'TTL must be between 0 and 2147483647.'
+        out_of_range: 'TTL must be between 60 seconds and 7 days.'
+    caa_tag:
+        invalid: 'CAA tag must be issue, issuewild, or iodef.'
+    record:
+        invalid: 'The DNS record is invalid.'
+    email:
+        domain_not_found: 'Email domain does not exist or cannot receive mail.'
+        already_exists: 'This email is already registered.'
+    password:
+        too_short: 'Password must be at least 8 characters.'
+        too_weak: 'Password must contain at least one letter and one number.'
+        min_length: 'Password must be at least 10 characters.'
+        needs_lowercase: 'Password must contain at least one lowercase letter.'
+        needs_uppercase: 'Password must contain at least one uppercase letter.'
+        needs_digit: 'Password must contain at least one digit.'
+        needs_special: 'Password must contain at least one special character.'
+        too_common: 'This password is too common. Please choose a more unique password.'
+    ip_address:
+        invalid: 'Please enter a valid IP address.'
+        invalid_v4: 'Please enter a valid IPv4 address.'
+        invalid_v6: 'Please enter a valid IPv6 address.'
+    slug:
+        invalid: 'Slug can only contain lowercase letters, numbers, and hyphens.'
+        too_long: 'Slug cannot exceed %max% characters.'
+    port:
+        invalid: 'Port must be between 1 and 65535.'
+    numeric:
+        required: 'This field is required.'
+        must_be_positive: 'Value must be zero or positive.'
+        must_be_greater_than_zero: 'Value must be greater than zero.'
+        out_of_range: 'Value is out of allowed range.'
+        invalid: 'Please enter a valid number.'
+    string:
+        required: 'This field is required.'
+        too_long: 'Value cannot exceed %max% characters.'
+        contains_html: 'HTML tags are not allowed.'
+    fqdn:
+        invalid: 'Please enter a valid fully qualified domain name.'
+        too_long: 'Domain name cannot exceed 253 characters.'

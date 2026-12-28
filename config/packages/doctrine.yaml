@@ -1,0 +1,31 @@
+doctrine:
+    dbal:
+        default_connection: default
+        # Full version strings: DBAL compares them with version_compare(), where
+        # '8.4' < '8.4.0', and a short '8.4' selects the MySQL 8.0 platform. The
+        # ?serverVersion= in DATABASE_URL / POWERDNS_DATABASE_URL wins over these.
+        connections:
+            default:
+                url: '%env(resolve:DATABASE_URL)%'
+                charset: utf8mb4
+                server_version: '8.4.0'
+                profiling_collect_backtrace: '%kernel.debug%'
+            powerdns:
+                url: '%env(resolve:POWERDNS_DATABASE_URL)%'
+                charset: utf8mb4
+                server_version: '8.4.0'
+
+when@test:
+    doctrine:
+        dbal:
+            connections:
+                default:
+                    url: '%env(resolve:DATABASE_URL)%'
+                    # The test kernel always talks to `<database>_test`, whatever
+                    # DATABASE_URL names. The dev container exports DATABASE_URL as a
+                    # real env var (the container's environment), which Symfony never lets
+                    # a .env file override, so .env.test alone could not keep the test
+                    # suite off the dev database. No
+                    # TEST_TOKEN in the suffix: concurrent test processes share one test
+                    # database and isolate their rows by token (FunctionalTestCase).
+                    dbname_suffix: '_test'

@@ -1,0 +1,100 @@
+{#
+    Form input macro.
+
+    Usage:
+        {% from 'components/input.html.twig' import input, textarea %}
+        {{ input('email', 'auth.email'|trans, { type: 'email', required: true }) }}
+        {{ input('name', 'common.name'|trans, { value: user.name, error: errors.name|default }) }}
+        {{ input('name', 'common.name'|trans, { description: 'Help text here' }) }}
+        {{ textarea('notes', 'common.notes'|trans, { rows: 4 }) }}
+
+    The password_toggle() macro renders a show/hide eye button for a password
+    field. The input macro emits it automatically when called with toggle: true;
+    import it directly for hand-rolled password inputs that can't use the macro.
+#}
+
+{% macro input(name, label, options = {}) %}
+{% from 'components/input.html.twig' import password_toggle %}
+{% set type = options.type|default('text') %}
+{% set value = options.value|default('') %}
+{% set placeholder = options.placeholder|default('') %}
+{% set error = options.error|default('') %}
+{% set required = options.required|default(false) %}
+{% set disabled = options.disabled|default(false) %}
+{% set id = options.id|default(name) %}
+{% set autocomplete = options.autocomplete|default('') %}
+{% set description = options.description|default('') %}
+{% set maxlength = options.maxlength|default('') %}
+{% set toggle = options.toggle|default(false) %}
+{% set attrs = options.attrs|default('') %}
+<div>
+    <label for="{{ id }}" class="block text-sm/6 font-medium text-gray-900">
+        {{ label }}{% if required %}<span class="text-red-500 ml-0.5">*</span>{% endif %}
+    </label>
+    <div class="mt-2{% if toggle %} relative{% endif %}"{% if toggle %} x-data="{ show: false }"{% endif %}>
+        <input {% if toggle %}:type="show ? 'text' : 'password'"{% else %}type="{{ type }}"{% endif %} id="{{ id }}" name="{{ name }}" value="{{ value }}"
+               class="block w-full rounded-md border-0 bg-white px-3 py-1.5 {% if toggle %}pr-10 {% endif %}text-gray-900 ring-1 ring-inset {{ error ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600' }} placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6 disabled:bg-gray-50 disabled:text-gray-500 disabled:ring-gray-200"
+               {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+               {% if required %}required{% endif %}
+               {% if disabled %}disabled{% endif %}
+               {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+               {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+               {% if attrs %}{{ attrs|raw }}{% endif %}
+        >
+        {% if toggle %}{{ password_toggle() }}{% endif %}
+    </div>
+    {% if description %}
+        <p class="mt-2 text-sm/6 text-gray-600">{{ description }}</p>
+    {% endif %}
+    {% if error %}
+        <p class="mt-2 text-sm/6 text-red-600">{{ error }}</p>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{#
+    Show/hide eye button for a password field. Place it as the last child of a
+    `relative` wrapper that also carries `x-data="{ show: false }"`; the password
+    input must bind `:type="show ? 'text' : 'password'"` and reserve `pr-10`.
+#}
+{% macro password_toggle() %}
+<button type="button" @click="show = !show" tabindex="-1"
+        aria-label="{{ 'auth.password_toggle'|trans }}"
+        class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none">
+    <svg x-show="!show" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </svg>
+    <svg x-show="show" x-cloak xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.243 4.243L9.88 9.88" />
+    </svg>
+</button>
+{% endmacro %}
+
+{% macro textarea(name, label, options = {}) %}
+{% set value = options.value|default('') %}
+{% set placeholder = options.placeholder|default('') %}
+{% set error = options.error|default('') %}
+{% set required = options.required|default(false) %}
+{% set rows = options.rows|default(3) %}
+{% set id = options.id|default(name) %}
+{% set description = options.description|default('') %}
+<div>
+    <label for="{{ id }}" class="block text-sm/6 font-medium text-gray-900">
+        {{ label }}{% if required %}<span class="text-red-500 ml-0.5">*</span>{% endif %}
+    </label>
+    <div class="mt-2">
+        <textarea id="{{ id }}" name="{{ name }}" rows="{{ rows }}"
+                  class="block w-full rounded-md border-0 bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset {{ error ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300 focus:ring-nimisto-600' }} placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm/6"
+                  {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+                  {% if required %}required{% endif %}
+        >{{ value }}</textarea>
+    </div>
+    {% if description %}
+        <p class="mt-2 text-sm/6 text-gray-600">{{ description }}</p>
+    {% endif %}
+    {% if error %}
+        <p class="mt-2 text-sm/6 text-red-600">{{ error }}</p>
+    {% endif %}
+</div>
+{% endmacro %}

@@ -1,0 +1,80 @@
+{# Error layout for control panel – white theme, sidebar if authenticated.
+   Used in two ways:
+   1. Rendered directly by HtmlErrorSubscriber (prod) with status_code variable
+   2. Extended by bundles/TwigBundle/Exception/errorXXX.html.twig (dev preview via /_error/{code})
+#}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}" class="h-full bg-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ ('error.' ~ status_code ~ '_title')|trans }} – Nimisto{% endblock %}</title>
+    <meta name="robots" content="noindex, nofollow">
+    {# Favicon & icons – keep in sync with layouts/base.html.twig. #}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="/favicon-120x120.png" type="image/png" sizes="120x120">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="{{ asset('assets/css/compiled.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
+</head>
+<body class="h-full overflow-x-hidden" x-data>
+    {% if app.user is not null %}
+        {# Authenticated: show sidebar + error content in main area #}
+        {% include 'components/sidebar.html.twig' %}
+
+        <div class="lg:pl-72">
+            {# Minimal header with mobile sidebar toggle #}
+            <div class="sticky top-0 z-40 flex h-16 shrink-0 items-center border-b border-gray-200 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
+                <button @click="$dispatch('open-sidebar')" type="button" class="-m-2.5 p-2.5 text-gray-700 hover:text-gray-900 lg:hidden">
+                    <span class="sr-only">{{ 'common.open_menu'|trans }}</span>
+                    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+
+            <main class="py-10">
+                <div class="px-4 sm:px-6 lg:px-8">
+                    {% block error_content %}
+                    <div class="flex min-h-[60vh] items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-7xl font-bold text-nimisto-600">{{ status_code }}</p>
+                            <h1 class="mt-4 text-2xl font-bold text-gray-900">{{ ('error.' ~ status_code ~ '_title')|trans }}</h1>
+                            <p class="mt-2 text-sm text-gray-500">{{ ('error.' ~ status_code ~ '_message')|trans }}</p>
+                            <a href="{{ path('zone_list') }}"
+                               class="mt-6 inline-flex items-center rounded-md bg-nimisto-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500">
+                                {{ 'error.back_home'|trans }}
+                            </a>
+                        </div>
+                    </div>
+                    {% endblock %}
+                </div>
+            </main>
+        </div>
+    {% else %}
+        {# Not authenticated: centered error page with logo #}
+        <div class="flex min-h-screen flex-col items-center justify-center">
+            <a href="/" class="mb-8">
+                <img src="{{ asset('assets/images/logo.svg') }}" alt="Nimisto" class="h-[30px] w-auto">
+            </a>
+            <div class="text-center">
+                {% block error_content_guest %}
+                <p class="text-7xl font-bold text-nimisto-600">{{ status_code }}</p>
+                <h1 class="mt-4 text-2xl font-bold text-gray-900">{{ ('error.' ~ status_code ~ '_title')|trans }}</h1>
+                <p class="mt-2 text-sm text-gray-500">{{ ('error.' ~ status_code ~ '_message')|trans }}</p>
+                <a href="/"
+                   class="mt-6 inline-flex items-center rounded-md bg-nimisto-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500">
+                    {{ 'error.back_home'|trans }}
+                </a>
+                {% endblock %}
+            </div>
+        </div>
+    {% endif %}
+
+    <script defer src="{{ asset('assets/vendor/alpine.min.js') }}"></script>
+</body>
+</html>

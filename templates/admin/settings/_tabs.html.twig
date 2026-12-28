@@ -1,0 +1,20 @@
+{# Settings section tabs. `active` = current section slug. #}
+{% set tabs = [
+    { slug: 'general',      path: path('admin_settings_section', { section: 'general' }),      label: 'admin.settings.tab_general'|trans },
+    { slug: 'localization', path: path('admin_settings_section', { section: 'localization' }), label: 'admin.settings.tab_localization'|trans },
+    { slug: 'email',        path: path('admin_settings_section', { section: 'email' }),        label: 'admin.settings.tab_email'|trans },
+    { slug: 'accounts',     path: path('admin_settings_section', { section: 'accounts' }),     label: 'admin.settings.tab_accounts'|trans },
+    { slug: 'appearance',   path: path('admin_settings_section', { section: 'appearance' }),   label: 'admin.settings.tab_appearance'|trans },
+] %}
+<div class="mb-8 border-b border-gray-200">
+    <nav class="-mb-px flex flex-wrap gap-x-6" aria-label="{{ 'admin.settings.title'|trans }}">
+        {% for tab in tabs %}
+            {% set is_active = active == tab.slug %}
+            <a href="{{ tab.path }}"
+               class="whitespace-nowrap border-b-2 px-1 py-3 text-sm font-medium {{ is_active ? 'border-nimisto-600 text-nimisto-600' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700' }}"
+               {% if is_active %}aria-current="page"{% endif %}>
+                {{ tab.label }}
+            </a>
+        {% endfor %}
+    </nav>
+</div>

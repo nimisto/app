@@ -1,0 +1,909 @@
+# Italian translations – UI labels, headings, buttons, flash messages, navigation
+
+nav:
+    dashboard: Pannello di controllo
+    dns: DNS
+    zones: Zone DNS
+    settings: Impostazioni
+    account: Il mio account
+    profile: Profilo
+    api_keys: Chiavi API
+    webhooks: Webhook
+    api_logs: Log API
+    monitoring: Monitoraggio
+    ns_aliases: Alias NS
+    security: Sicurezza
+    integrations: Integrazioni
+    notifications: Notifiche
+    admin: Amministrazione
+    admin_users_access: Utenti e accesso
+    admin_dns: DNS
+    admin_system: Sistema
+    admin_users: Utenti
+    admin_ns_groups: Gruppi NS
+    admin_ns_servers: Server NS
+    admin_blacklist: Blacklist DNS
+    admin_problems: "Problemi DNS"
+    admin_audit_log: Registro di audit
+    admin_api_logs: Log API
+    admin_analytics: Analisi
+    admin_settings: Impostazioni di sistema
+    admin_user_groups: Gruppi utente
+    activity: Attività
+
+common:
+    save: Salva
+    saving: Salvataggio in corso...
+    validation_failed: Impossibile salvare. Correggi i campi evidenziati e riprova.
+    save_and_close: Salva e chiudi
+    cancel: Annulla
+    close: Chiudi
+    delete: Elimina
+    deleting: Eliminazione in corso...
+    create: Crea
+    creating: Creazione in corso...
+    resolving: Risoluzione in corso...
+    edit: Modifica
+    loading: Caricamento...
+    confirm: Confermi l'operazione?
+    actions: Azioni
+    search: Cerca...
+    view_all: Visualizza tutto
+    no_results: Nessun risultato trovato.
+    try_different_filters: Provi a modificare i criteri di ricerca o i filtri.
+    clear_all_filters: Cancella tutti i filtri
+    per_page: per pagina
+    showing_results: "Visualizzazione da %from% a %to% di %total% risultati"
+    previous: Precedente
+    next: Successivo
+    pagination: Paginazione
+    type_to_confirm: 'Digitare "%text%" per confermare:'
+    name: Nome
+    notes: Note
+    view: Visualizza
+    dismiss: Chiudi
+    toast_success: Successo
+    toast_error: Errore
+    toast_warning: Avviso
+    toast_info: Informazione
+    all_statuses: Tutti gli stati
+    all_types: Tutti i tipi
+    all_roles: Tutti i ruoli
+    all_user_groups: Tutti i gruppi utente
+    none: Nessuno
+    sort: Ordina
+    sort_newest: Più recenti
+    sort_oldest: Meno recenti
+    sort_name_asc: Nome A–Z
+    sort_name_desc: Nome Z–A
+    sort_pattern_asc: Schema A–Z
+    sort_pattern_desc: Schema Z–A
+    clear_all: Cancella tutto
+    remove: Rimuovi
+    back_to_dashboard: Torna al pannello di controllo
+    status: Stato
+    open_menu: Apri menu
+    filter: Filtra
+    clear: Cancella
+    copy: Copia
+    copied: Copiato!
+    csrf_error: Token di sicurezza non valido. Riprovare.
+    rate_limit_exceeded: Troppe richieste. Riprovare più tardi.
+
+search:
+    placeholder: 'Cerca zone, pagine...'
+    type_zone: Zona
+    type_page: Pagina
+    hint_navigate: naviga
+    hint_open: apri
+
+auth:
+    account_suspended: Il Suo account è stato sospeso. Contatti l'assistenza.
+    account_deleted: Questo account è stato eliminato.
+    login: Accedi
+    register: Crea account
+    logout: Esci
+    forgot_password: Password dimenticata?
+    email: Indirizzo email
+    email_placeholder: lei@example.com
+    password: La Sua password
+    password_confirm: Conferma password
+    password_toggle: Mostra o nascondi la password
+    new_password: Nuova password
+    name: Nome completo
+    remember_me: Ricordami
+    login_title: Acceda al Suo account
+    login_subtitle: Inserisca le Sue credenziali per accedere al Suo account
+    register_title: Crei il Suo account
+    register_subtitle: Compili i Suoi dati per iniziare
+    forgot_title: Password dimenticata?
+    forgot_subtitle: Inserisca la Sua email e Le invieremo un link di reimpostazione
+    reset_title: Reimposti la Sua password
+    reset_subtitle: Inserisca la nuova password qui sotto
+    reset_password: Reimposta password
+    send_reset_link: Invia link di reimpostazione
+    tagline: 'Gestione DNS semplice e affidabile'
+    description: Gestisca le Sue zone DNS con un pannello di controllo potente e facile da usare. Progettato per sviluppatori e team
+    back_to_login: Torna all'accesso
+    no_account: Non ha un account?
+    have_account: Ha già un account?
+    registration_success: Account creato con successo. Ora può accedere.
+    registration_verify_email: Account creato. Verifichi la Sua email per confermare il Suo indirizzo.
+    email_verified: La Sua email è stata verificata. Ora può accedere.
+    verification_token_invalid: Questo link di verifica non è valido o è scaduto.
+    reset_link_sent: Se esiste un account con questa email, abbiamo inviato un link di reimpostazione della password.
+    password_reset_success: La Sua password è stata reimpostata. Ora può accedere.
+    reset_token_invalid: Questo link di reimpostazione non è valido o è scaduto.
+    invalid_csrf: Token di sicurezza non valido. Riprovare.
+    email_required: L'email è obbligatoria.
+    email_invalid: Inserire un indirizzo email valido.
+    email_already_exists: Esiste già un account con questa email.
+    name_required: Il nome è obbligatorio.
+    password_required: La password è obbligatoria.
+    password_min_length: La password deve contenere almeno 10 caratteri.
+    passwords_do_not_match: Le password non corrispondono.
+    account_cancelled: Il Suo account è stato cancellato.
+    register_success_title: Account creato
+    register_success_message: Il Suo account è stato creato con successo. Ora può accedere.
+    register_success_verify_message: Il Suo account è stato creato. Controlli la Sua casella di posta e faccia clic sul link di verifica per confermare il Suo indirizzo email.
+    didnt_receive_email: Non ha ricevuto l'email?
+    resend_link: Reinvia link di verifica
+    resend_verification_title: Reinvia email di verifica
+    resend_verification_subtitle: Inserisca il Suo indirizzo email e Le invieremo un nuovo link di verifica.
+    resend_verification_button: Reinvia email di verifica
+    resend_verification_sent: Se esiste un account con questa email che richiede la verifica, abbiamo inviato un nuovo link di verifica.
+    resend_verification_sent_success: Email di verifica inviata con successo.
+    resend_rate_limit: Attendere un minuto prima di richiedere un'altra email di verifica.
+    registration_disabled_title: Registrazione chiusa
+    registration_disabled_message: La registrazione di nuovi account è attualmente disabilitata. Contatti l'amministratore per l'accesso.
+    resend_available_in: 'Reinvio disponibile tra '
+    seconds_short: s
+    sending: Invio in corso...
+    verification_required_title: Verifichi la Sua email
+    verification_required_message: 'Per accedere al Suo account, verifichi il Suo indirizzo email facendo clic sul link che abbiamo inviato a:'
+    check_spam_folder: Controlli la cartella spam se non trova l'email.
+
+status:
+    active: Attivo
+    inactive: Inattivo
+    suspended: Sospeso
+    pending: In attesa
+    expired: Scaduto
+    failed: Non riuscito
+    completed: Completato
+    pending_delete: In attesa di eliminazione
+    processing: In elaborazione
+
+error:
+    back_home: Torna al pannello di controllo
+    generic_title: Errore
+    generic_message: Si è verificato un problema. Riprovare più tardi.
+    quota_exceeded: 'È stato raggiunto il limite di %limit% %resource%. Contatti l''amministratore per aumentarlo.'
+    403_title: Accesso negato
+    403_message: Non si dispone dei permessi necessari per accedere a questa pagina.
+    404_title: Pagina non trovata
+    404_message: La pagina cercata non esiste o è stata spostata.
+    429_title: Troppe richieste
+    429_message: Sono state effettuate troppe richieste. Attendere un momento e riprovare.
+    500_title: Errore del server
+    500_message: Si è verificato un errore interno. Il nostro team è stato avvisato.
+    503_title: Servizio non disponibile
+    503_message: Il servizio è temporaneamente non disponibile. Riprovare più tardi.
+    maintenance_title: In manutenzione
+    maintenance_message: Stiamo eseguendo una manutenzione programmata per migliorare il servizio. Riprovare a breve.
+    try_again: Riprova
+    unexpected_with_ref: 'Si è verificato un errore. Riferimento: %ref%. Contatta il supporto se il problema persiste.'
+    unauthorized: 'Accedi per continuare.'
+    dns_server_unavailable: 'Il server DNS è temporaneamente non disponibile. Riprova tra poco.'
+    network: 'Errore di rete. Controlla la connessione e riprova.'
+
+dashboard:
+    title: Pannello di controllo
+    welcome: 'Bentornato, %name%'
+    welcome_message: "Ecco lo stato delle Sue zone DNS."
+    total_zones: Zone totali
+    total_records: Record totali
+    queries_this_month: Query questo mese
+    admin:
+        attention_needed: Elementi che richiedono attenzione
+        suspended_users: '%count% utente/i sospeso/i'
+        active_users: Utenti attivi
+        new_users: Nuovi utenti questo mese
+        active_zones: Zone attive
+        new_zones: Nuove zone questo mese
+        vs_last_month: rispetto al mese scorso
+        of_total: 'di %total% totali'
+        user_growth_chart: Crescita utenti
+        recent_signups: Registrazioni recenti
+        no_chart_data: Dati insufficienti per visualizzare il grafico.
+
+zone:
+    title: Zone DNS
+    add: Aggiungi zona
+    create_title: Aggiungi zona
+    created: 'Zona "%name%" creata con successo.'
+    deleted: Zona eliminata.
+    not_found: Zona non trovata.
+    confirm_delete: 'Eliminare la zona "%name%"? Questa azione non può essere annullata.'
+    confirm_delete_title: Elimina zona
+    empty: Nessuna zona DNS ancora
+    empty_hint: Inizi aggiungendo la Sua prima zona DNS
+    empty_action: Aggiunga la prima zona
+    creation_unavailable: La creazione di zone è temporaneamente non disponibile. Riprovare più tardi.
+    creation_unavailable_hint: La creazione di zone è temporaneamente non disponibile. Riprovare più tardi
+    ns_group: Gruppo NS
+    ns_group_change:
+        action: 'Cambia gruppo NS'
+        title: 'Cambia il gruppo NS'
+        description: 'Scegli il gruppo di name server che servirà %name%.'
+        registrar_notice: 'Dopo la modifica aggiorna i name server presso il tuo registrar. I precedenti continuano a rispondere per %days% giorni.'
+        axfr_notice: 'Gli indirizzi di origine del trasferimento cambiano. Autorizza questi indirizzi nella lista allow-transfer del tuo server DNS primario prima di confermare:'
+        acknowledge: 'Ho autorizzato i nuovi indirizzi di origine del trasferimento sul mio server DNS primario.'
+        success: 'Gruppo NS modificato.'
+        queued: 'Gruppo NS modificato. I name server si stanno aggiornando e si allineeranno a breve.'
+        failed: 'Impossibile modificare il gruppo NS. Riprova.'
+        invalid: 'Questo gruppo NS non può essere usato per questa zona.'
+    field:
+        domain: Dominio
+        domain_placeholder: es. example.com
+        type: Tipo
+        status: Stato
+        created: Creata
+        updated: Aggiornata
+        user: Utente
+    form:
+        details: Dettagli della zona
+        details_description: Inserisca il nome di dominio e selezioni un gruppo NS per la zona
+        ns_group_hint: 'I server dei nomi che serviranno questa zona.'
+        ns_group_hint_slave: 'Il suo server DNS primario deve consentire i trasferimenti di zona (AXFR) dagli indirizzi di origine di questo gruppo:'
+        ns_group_axfr_unknown: 'Per questo gruppo non è ancora configurato un indirizzo di origine del trasferimento. Contatti l''assistenza prima di creare la zona.'
+        reverse_hint: 'Le serve una zona inversa (PTR)? La crei a partire da un indirizzo IP.'
+        reverse_link: Crea una zona inversa
+    type_master: Primaria
+    type_master_description: Zona primaria in cui gestisce i record DNS direttamente
+    type_slave: Secondaria
+    type_slave_description: Zona secondaria che sincronizza i record da un server primario
+    master_ip: IP del server primario
+    master_ip_placeholder: es. 192.168.1.1
+    read_only: Sola lettura
+    read_only_hint: I record sono gestiti dal server primario e non possono essere modificati qui.
+    slave_sync_pending: 'Sincronizzazione dal server primario in corso'
+    slave_sync_pending_hint: 'I record compaiono dopo il primo trasferimento di zona dal server primario. Aggiorna la pagina tra qualche istante; puoi anche avviare un trasferimento dal menu Azioni.'
+    slave_no_transfer_title: "Trasferimento di zona non ricevuto"
+    slave_no_transfer_message: "Questa zona secondaria non contiene ancora record. Se rimane vuota, il tuo server DNS primario sta rifiutando il trasferimento di zona (AXFR) verso Nimisto."
+    slave_no_transfer_action: "Aggiungi questi indirizzi di Nimisto alla lista allow-transfer sul tuo server DNS primario:"
+    retransfer:
+        action: Ritrasferisci
+        success: Retransfer della zona avviato con successo.
+        failed: Impossibile avviare il retransfer della zona. Riprovare.
+    import:
+        title: Importa zona
+        source: Dati della zona
+        source_description: Carichi un file di zona BIND o incolli il contenuto della zona qui sotto
+        file: Carica file di zona
+        upload_file: Carichi un file
+        or_drag: oppure trascini qui
+        file_types: File di zona BIND (.zone, .txt, .bind)
+        paste: Incolla contenuto della zona
+        paste_placeholder: "$TTL 3600\n@ IN SOA ns1.example.com. admin.example.com. ...\n; incollare qui il contenuto del file di zona"
+        paste_hint: È possibile incollare il contenuto della zona in formato BIND invece di caricare un file
+        options: Opzioni di importazione
+        options_description: È possibile sovrascrivere il nome di dominio rilevato dal file di zona
+        domain_override: Sostituzione del nome di dominio
+        domain_override_placeholder: es. example.com (lasciare vuoto per il rilevamento automatico)
+        domain_override_hint: Lasciare vuoto per rilevare automaticamente il nome di dominio dal file di zona
+        ns_group_hint: Selezioni il gruppo NS da utilizzare per questa zona
+        submit: Importa zona
+        success: 'Zona importata con successo con %count% record.'
+        partial_errors: '%count% record non importati.'
+        file_too_large: Il file caricato è troppo grande. La dimensione massima consentita è 2 MB.
+        invalid_file_type: 'Tipo di file non valido. Tipi consentiti: .txt, .zone, .bind, .db, .conf.'
+        error:
+            content_required: Caricare un file di zona o incollare il contenuto della zona.
+            domain_required: Impossibile rilevare il nome di dominio. Specificare una sostituzione del dominio.
+    export:
+        title: Esporta zona
+        download: Esporta
+        confirm_message: 'Scaricare il file di zona per %name%? Il file conterrà tutti i record DNS in formato BIND.'
+        failed: Esportazione della zona non riuscita. Riprovare.
+    error:
+        name_required: Il nome di dominio è obbligatorio.
+        name_invalid: Inserire un nome di dominio valido.
+        already_exists: Esiste già una zona con questo nome di dominio.
+        domain_conflict: "Questo dominio si sovrappone a una zona esistente e non può essere aggiunto. Se ti appartiene, contatta l'assistenza."
+        exists_on_server: 'Questa zona esiste già sul server DNS "%server%". Potrebbe essere gestita da un''altra istanza del pannello.'
+        creation_failed: Creazione della zona non riuscita. Riprovare.
+        deletion_failed: Eliminazione della zona non riuscita. Riprovare.
+        master_ip_invalid: Inserire un indirizzo IP valido del server primario.
+        ns_group_unavailable: 'Questo gruppo NS non è disponibile per il suo account.'
+        domain_blacklisted: Questo nome di dominio è riservato o nella blacklist e non può essere aggiunto.
+        zone_suspended: Questa zona è sospesa e non può essere modificata.
+        slave_zones_not_available: 'Le zone secondarie non sono abilitate per il Suo account.'
+    sync:
+        pending: Sincronizzazione in attesa
+        pending_short: In attesa
+        syncing: Sincronizzazione con i server DNS...
+        syncing_short: Sincronizzazione
+        synced: Sincronizzata
+        failed: Sincronizzazione non riuscita
+        failed_short: Non riuscita
+    nameservers: Server dei nomi
+    propagation:
+        check: Controlla
+        recheck: Ricontrolla
+        checking: Controllo in corso...
+        synced: Sincronizzata
+        missing: Mancante
+        error: Errore
+        pending: In attesa
+        title: Propagazione DNS
+        description: Verifichi se la Sua zona DNS è stata propagata a tutti i server dei nomi. Questo controlla che tutti i server NS abbiano ricevuto e stiano servendo la versione corrente dei dati della zona
+        check_action: Controlla la propagazione
+        reason:
+            not_found: Zona non trovata su questo server
+            unauthorized: Autenticazione API non riuscita – controlli la chiave API del server
+            unreachable: Server non raggiungibile – timeout o connessione rifiutata
+            server_error: Errore del server (HTTP %code%)
+            api_error: Errore API (HTTP %code%)
+    bulk:
+        selected: selezionati
+        delete: Elimina selezionati
+        none_selected: Nessuna zona selezionata per l'eliminazione.
+        deleted: '%count% zona/e eliminata/e con successo.'
+        confirm_title: Elimina le zone selezionate
+        confirm_message: 'Eliminare %count% zona/e selezionata/e? Questa azione non può essere annullata.'
+    suspended_warning_title: Zona sospesa
+    suspended_warning_message: Questa zona è stata sospesa. La risoluzione DNS è ancora attiva, ma non è possibile modificare record o impostazioni. Contattare il supporto per ripristinare l'accesso completo.
+    pending_delete_warning_title: Zona in attesa di eliminazione
+    pending_delete_warning_message: Questa zona è programmata per l'eliminazione. Il DNS è stato rimosso dai server. Contattare il supporto per ripristinare questa zona.
+    suspended_cannot_edit: Questa zona è sospesa e non può essere modificata.
+    sync_pending_warning_title: 'I record DNS sono in aggiornamento'
+    sync_pending_warning_message: 'Le tue modifiche sono in coda per la sincronizzazione con i server DNS. I record mostrati di seguito riflettono il loro stato attuale e verranno aggiornati automaticamente al termine della sincronizzazione.'
+    sync_failed_warning_title: Sincronizzazione DNS non riuscita
+    sync_failed_warning_message: La sincronizzazione di questa zona con i server DNS non è riuscita. Il nostro team riproverà automaticamente
+    clone:
+        title: Clona zona
+        action: Clona
+        description: 'Crei una copia della zona "%name%" con tutti i suoi record sotto un nuovo nome di dominio.'
+        new_domain: Nuovo nome di dominio
+        success: 'Zona clonata con successo come "%name%".'
+        partial: 'La zona "%name%" è stata creata, ma i record DNS non sono stati copiati. Aggiungere i record manualmente.'
+        invalid_domain: Inserire un nome di dominio valido.
+
+record:
+    title: Record
+    add: Aggiungi record
+    edit: Modifica record
+    create_title: Aggiungi record
+    edit_title: Modifica record
+    created: Record creato con successo.
+    updated: Record aggiornato con successo.
+    deleted: Record eliminato.
+    confirm_delete_title: Elimina record
+    confirm_delete: 'Eliminare il record %type% "%name%"?'
+    empty: Nessun record DNS ancora.
+    details: Dettagli del record
+    details_description: 'Configuri il record DNS per %zone%.'
+    filter:
+        all: Tutti
+        select_type: Seleziona tipo di record
+    field:
+        type: Tipo
+        name: Nome
+        name_placeholder: '@ o sottodominio'
+        content: Contenuto
+        ttl: TTL
+        address: Indirizzo
+        address_placeholder: es. 192.168.1.1
+        hostname: Nome host
+        hostname_placeholder: es. example.com.
+        priority: Priorità
+        mail_server: Server di posta
+        mail_server_placeholder: es. mail.example.com.
+        value: Valore
+        txt_placeholder: es. v=spf1 include:example.com ~all
+        weight: Peso
+        port: Porta
+        target: Destinazione
+        flags: Flag
+        caa_tag: Etichetta
+        caa_value: Valore
+        caa_value_placeholder: es. letsencrypt.org
+        keytag: Identificativo chiave
+        algorithm: Algoritmo
+        digest_type: Tipo di digest
+        digest: Impronta digest
+        tlsa_usage: Utilizzo
+        tlsa_selector: Selettore
+        tlsa_matching_type: Tipo di corrispondenza
+        certificate: Dati del certificato
+    ttl_preset:
+        5m: 5m
+        1h: 1h
+        1d: 1g
+    error:
+        name_required: Il nome del record è obbligatorio.
+        ttl_invalid: Il TTL deve essere compreso tra 0 e 2147483647.
+        type_invalid: Tipo di record non valido.
+        ipv4_invalid: Inserire un indirizzo IPv4 valido.
+        ipv6_invalid: Inserire un indirizzo IPv6 valido.
+        private_ip_not_allowed: Gli indirizzi IP privati e riservati non sono consentiti.
+        hostname_required: L'hostname è obbligatorio.
+        hostname_invalid: Inserire un hostname valido.
+        null_mx_priority: Null MX (.) richiede priorità 0.
+        priority_invalid: La priorità deve essere compresa tra 0 e 65535.
+        value_required: Il valore è obbligatorio.
+        txt_too_long: Il valore del record TXT non deve superare i 4096 caratteri.
+        txt_invalid_chars: Il valore del record TXT contiene caratteri di controllo non validi.
+        weight_invalid: Il peso deve essere compreso tra 0 e 65535.
+        port_invalid: La porta deve essere compresa tra 0 e 65535.
+        flags_invalid: I flag devono essere compresi tra 0 e 255.
+        caa_tag_invalid: Il tag deve essere issue, issuewild o iodef.
+        caa_value_invalid: Il valore CAA non deve contenere spazi o virgolette.
+        hex_invalid: Il valore deve essere una stringa esadecimale.
+        keytag_invalid: Il key tag deve essere compreso tra 0 e 65535.
+        algorithm_invalid: L'algoritmo deve essere compreso tra 0 e 255.
+        digest_type_invalid: Il tipo di digest deve essere compreso tra 0 e 255.
+        usage_invalid: L'utilizzo deve essere compreso tra 0 e 3.
+        selector_invalid: Il selettore deve essere 0 o 1.
+        matching_type_invalid: Il tipo di corrispondenza deve essere compreso tra 0 e 2.
+        cname_conflict: Un record CNAME non può coesistere con altri record sullo stesso nome.
+        duplicate: "Questo record esiste già."
+        cname_at_apex: Un record CNAME non può essere creato all'apice della zona.
+        alias_with_dnssec: 'I record ALIAS non funzionano in una zona con DNSSEC. Utilizzi record A e AAAA o disattivi DNSSEC.'
+        ns_at_apex_not_allowed: 'I record NS alla radice della zona sono gestiti dal gruppo di nameserver. Per delegare un sottodominio, usa un nome diverso da @.'
+        not_found: Record non trovato.
+        creation_failed: Creazione del record non riuscita. Riprovare.
+        update_failed: Aggiornamento del record non riuscito. Riprovare.
+        deletion_failed: Eliminazione del record non riuscita. Riprovare.
+        fetch_failed: Caricamento dei record DNS non riuscito.
+    bulk:
+        delete: Elimina selezionati
+        none_selected: Nessun record selezionato per l'eliminazione.
+        deleted: '%count% record eliminato/i con successo.'
+        confirm_title: Elimina i record selezionati
+        confirm_message: 'Eliminare %count% record selezionato/i? Questa azione non può essere annullata.'
+
+reverse:
+    create_title: Crea zona inversa
+    add: Zona inversa
+    form_title: Zona DNS inversa
+    form_description: Crei una zona DNS inversa per i record PTR. Inserisca un indirizzo IP per generare la zona
+    ip_address: Indirizzo IP
+    ip_placeholder: es. 192.168.1.1
+    create_action: Crea zona inversa
+    form_prefix: Dimensione della zona
+    prefix_auto: Automatico
+    prefix_hint: 'Quanta parte dell''intervallo di indirizzi copre questa zona. L''opzione automatica usa /24 per IPv4 e /48 per IPv6. IPv4 accetta /8, /16 e /24; IPv6 accetta da /32 a /64 con passi di 4.'
+    forward_hint: 'Le serve invece una zona per un nome di dominio?'
+    forward_link: Aggiungi una zona
+    created: Zona DNS inversa creata con successo.
+    error:
+        ip_required: Selezionare o inserire un indirizzo IP valido.
+        prefix_invalid: 'Questa dimensione della zona non può essere usata con l''indirizzo IP inserito.'
+
+dnssec:
+    title: DNSSEC
+    status: Stato
+    status_description: DNSSEC aggiunge firme crittografiche ai record DNS, consentendo la verifica dell'autenticità dei dati DNS
+    current_status: Stato attuale
+    enabled: Abilitato
+    disabled: Disabilitato
+    enabled_description: DNSSEC è attivo. Aggiunga i record DS presso il registrar del dominio per completare la catena di fiducia
+    disabled_description: DNSSEC non è abilitato. Lo abiliti per aggiungere firme crittografiche ai record DNS
+    enable_action: Abilita DNSSEC
+    disable_action: Disabilita DNSSEC
+    enabled_success: DNSSEC è stato abilitato per questa zona.
+    disabled_success: DNSSEC è stato disabilitato per questa zona.
+    ds_records: Record DS
+    ds_records_description: Aggiunga questi record DS presso il registrar del dominio per stabilire la catena di fiducia DNSSEC
+    ds_record_label: Record DS
+    recommended: Consigliato
+    full_record: Record completo
+    ds_key_tag: Tag chiave (Key Tag)
+    ds_digest_type: Tipo di digest
+    ds_digest: Valore digest
+    dnskey: DNSKEY (KSK)
+    dnskey_description: La chiave pubblica della Key Signing Key (KSK). Alcuni registrar richiedono il DNSKEY anziché il record DS per stabilire la catena di fiducia
+    dnskey_flags: Flag
+    dnskey_protocol: Protocollo
+    dnskey_public_key: Chiave pubblica
+    algorithm: Algoritmo
+    key_rotation: Rotazione delle chiavi
+    key_rotation_description: 'Dopo una rotazione entrambe le chiavi firmano la zona per un certo periodo, quindi resta sempre valida. La vecchia chiave viene poi eliminata automaticamente'
+    ksk: Key Signing Key (KSK)
+    ksk_description: Firma il set di record DNSKEY. Aggiornare i record DS presso il registrar dopo la rotazione
+    zsk: Zone Signing Key (ZSK)
+    zsk_description: Firma tutti gli altri set di record nella zona. Nessun aggiornamento del registrar necessario
+    rotate_ksk: Ruota KSK
+    rotate_zsk: Ruota ZSK
+    ksk_rotated: 'Nuova KSK creata. Ora sostituisca il record DS presso il registrar.'
+    zsk_rotated: 'Nuova ZSK creata. La vecchia chiave sarà eliminata automaticamente tra 7 giorni.'
+    ksk_completed: 'Rotazione completata. La vecchia KSK sarà eliminata automaticamente tra 7 giorni.'
+    rollover:
+        title: 'Sostituisca il record DS presso il registrar'
+        description: 'È stata creata una nuova KSK, che firma la zona insieme a quella vecchia. Inserisca presso il registrar il record DS mostrato qui sotto al posto di quello precedente. Confermi solo quando il registrar lo ha pubblicato: 7 giorni dopo la vecchia chiave viene eliminata e, senza il nuovo record DS, il dominio non verrebbe più risolto.'
+        confirm: 'Il nuovo record DS è pubblicato'
+        awaiting: 'In attesa del nuovo record DS presso il registrar'
+        retiring: 'La vecchia chiave firma ancora e sarà eliminata automaticamente. In seguito sarà possibile una nuova rotazione.'
+    error:
+        fetch_failed: Caricamento dello stato DNSSEC non riuscito.
+        feature_required: 'DNSSEC non è abilitato per il Suo account.'
+        enable_failed: Abilitazione di DNSSEC non riuscita. Riprovare.
+        disable_failed: Disabilitazione di DNSSEC non riuscita. Riprovare.
+        rotate_failed: Rotazione della chiave non riuscita. Riprovare.
+        alias_records: 'La zona contiene record ALIAS, che non possono essere firmati. Li sostituisca prima con record A e AAAA.'
+        rotation_in_progress: 'La rotazione precedente di questa chiave non è ancora completata.'
+        no_rotation: 'Nessuna rotazione della KSK è in attesa di conferma.'
+
+settings:
+    title: Impostazioni
+    profile_title: Profilo
+    security_title: Sicurezza
+    integrations_title: Integrazioni
+    api_keys:
+        title: Chiavi API
+        create: Crea chiave API
+        create_description: Generi una nuova chiave API per l'accesso programmatico al Suo account
+        name: Nome
+        name_placeholder: es. API Produzione
+        permissions: Permessi
+        permissions_description: Selezioni le operazioni che questa chiave può eseguire
+        expiration: Data di scadenza
+        expiration_placeholder: AAAA-MM-GG
+        no_expiration: Lasciare vuoto per una chiave senza scadenza.
+        key_created: Chiave API creata
+        key_created_description: Copi questa chiave ora. Non sarà più possibile visualizzarla in seguito
+        key_saved_confirmation: Ho salvato questa chiave in un luogo sicuro.
+        copy_key: Copia
+        copied: Copiata!
+        key_prefix: Chiave
+        created: Creata
+        last_used: Ultimo utilizzo
+        never_used: Mai
+        expires: Scadenza
+        no_expiration_set: Mai
+        revoke: Revoca
+        revoked: Chiave API revocata.
+        confirm_revoke_title: Revoca chiave API
+        confirm_revoke: 'Revocare la chiave API "%name%"? Le applicazioni che utilizzano questa chiave perderanno immediatamente l''accesso.'
+        empty: Nessuna chiave API ancora
+        empty_hint: Crei chiavi API per accedere all'API DNS in modo programmatico
+        empty_description: Crei una chiave API per iniziare con l'API
+        name_required: Il nome della chiave è obbligatorio.
+        name_too_long: Il nome della chiave deve contenere al massimo 255 caratteri.
+        permissions_required: Selezionare almeno un permesso.
+        expiration_invalid: Formato della data di scadenza non valido.
+        expiration_past: La data di scadenza deve essere nel futuro.
+        feature_required: 'L''accesso API non è abilitato per il Suo account.'
+        perm:
+            zones_read: Lettura zone
+            zones_read_description: Visualizza elenco e dettagli delle zone
+            zones_write: Scrittura zone
+            zones_write_description: Crea, aggiorna ed elimina zone
+            records_read: Lettura record
+            records_read_description: Visualizza record DNS nelle zone
+            records_write: Scrittura record
+            records_write_description: Crea, aggiorna ed elimina record DNS
+            webhooks_read: Lettura webhook
+            webhooks_read_description: Visualizza elenco, dettagli e storico delle consegne dei webhook
+            webhooks_write: Scrittura webhook
+            webhooks_write_description: Crea, aggiorna, elimina e testa i webhook
+            admin: Accesso amministratore completo
+            admin_description: 'Concede pieno accesso amministrativo all''API, inclusi gli endpoint riservati agli amministratori'
+    webhooks:
+        title: "Webhook"
+        create: "Crea webhook"
+        created: "Webhook creato con successo."
+        deleted: "Webhook eliminato."
+        activated: "Webhook attivato."
+        deactivated: "Webhook disattivato."
+        secret_regenerated: "Segreto del webhook rigenerato."
+        test_sent: "Evento di test accodato per la consegna."
+        empty: "Nessun webhook configurato."
+        empty_hint: "Crei un webhook per ricevere notifiche HTTP quando si verificano eventi."
+        no_description: "Webhook senza nome"
+        description_col: "Descrizione"
+        url_col: "URL"
+        events_col: "Eventi"
+        status_col: "Stato"
+        last_triggered_col: "Ultimo attivamento"
+        created_col: "Creato"
+        events_count: "eventi"
+        url_label: "URL dell'endpoint"
+        url_required: "L'URL è obbligatorio."
+        url_invalid: "Inserire un URL valido."
+        url_private: "Gli URL privati/locali non sono consentiti."
+        description_label: "Descrizione"
+        description_placeholder: "Il mio webhook"
+        events_label: "Eventi"
+        events_required: "Selezionare almeno un evento."
+        limit_reached: "Limite massimo di webhook raggiunto."
+        feature_required: 'I webhook non sono abilitati per il Suo account.'
+        details: "Dettagli del webhook"
+        configuration: "Configurazione"
+        secret_prefix_label: "Segreto"
+        secret_title: "Segreto del webhook"
+        secret_warning: "Questo segreto verrà mostrato solo una volta. Lo copi ora – non sarà più possibile visualizzarlo."
+        secret_acknowledge: "Ho copiato il segreto"
+        failure_count: "Errori consecutivi"
+        activate: "Attiva"
+        deactivate: "Disattiva"
+        send_test: "Invia evento di test"
+        send_test_title: "Inviare un evento di test?"
+        send_test_confirm: "Un evento di test sintetico verrà inviato a questo endpoint. Non vengono trasmessi dati reali."
+        regenerate_secret: "Rigenera segreto"
+        regenerate_title: "Rigenerare il segreto del webhook?"
+        regenerate_confirm: "Confermi? Il vecchio segreto smetterà di funzionare immediatamente."
+        delete_title: "Eliminare il webhook?"
+        delete_confirm: "Eliminare questo webhook? Tutto lo storico delle consegne andrà perso."
+        activate_title: "Attivare il webhook?"
+        activate_confirm: "Riattivare questo webhook? Gli eventi torneranno a essere consegnati."
+        deactivate_title: "Disattivare il webhook?"
+        deactivate_confirm: "Interrompere l'invio di eventi a questo endpoint? Potrai riattivarlo in seguito."
+        configuration_desc: "Endpoint, segreto di firma ed eventi a cui questo webhook è iscritto."
+        delivery_log_desc: "Tentativi di consegna recenti verso questo endpoint."
+        delivery_log: "Log delle consegne"
+        delivery_log_hint: "%count% consegne totali"
+        event_type: "Evento"
+        delivery_status: "Stato"
+        attempts: "Tentativi"
+        http_status: "Stato HTTP"
+        timestamp: "Ora"
+        no_deliveries: "Nessuna consegna ancora."
+    profile_info: Informazioni del profilo
+    profile_info_description: Aggiorni il nome, la lingua e il fuso orario
+    profile_updated: Profilo aggiornato con successo.
+    language: Lingua
+    language_en: Inglese
+    language_ru: Russo
+    language_de: Tedesco
+    language_tr: Turco
+    language_es: Spagnolo
+    language_cs: Ceco
+    language_pl: Polacco
+    language_fr: Francese
+    language_it: Italiano
+    timezone: Fuso orario
+    invalid_language: Selezione della lingua non valida.
+    invalid_timezone: Selezione del fuso orario non valida.
+    name_required: Il nome è obbligatorio.
+    email_change_contact_support: Per modificare il Suo indirizzo email, contatti l'assistenza.
+    integrations:
+        ispmanager_title: ISPmanager / DNSmanager
+        ispmanager_description: Colleghi un server DNS secondario di ISPmanager a Nimisto. ISPmanager resta il server primario e trasferisce ogni zona a Nimisto; aggiunga l’endpoint qui sotto come name server secondario, utilizzando il nome utente e il segreto di integrazione.
+        endpoint_label: URL dell’endpoint
+        endpoint_needs_domain: "L’API richiede un dominio. Il suo indirizzo comparirà qui quando il pannello funzionerà su un dominio."
+        axfr_ip_label: "Indirizzi di origine AXFR"
+        axfr_ip_hint: "Consenti il trasferimento di zona (AXFR) da questi indirizzi sul tuo server DNS primario. Senza, le zone secondarie restano vuote."
+        enable_label: Attiva l’accesso ISPmanager
+        login_label: Nome utente di integrazione
+        login_hint: Generato automaticamente e inserito in ISPmanager.
+        login_pending: Un nome utente viene creato quando genera il segreto.
+        secret_label: Segreto di integrazione
+        secret_hint: La password che ISPmanager usa con il nome utente di integrazione. Viene mostrata una sola volta al momento della generazione e archiviata sotto forma di hash, quindi ne conservi una copia.
+        secret_none: Nessun segreto ancora generato.
+        ip_label: Indirizzo IP consentito (facoltativo)
+        ip_hint: Se impostato, l’endpoint accetta connessioni solo da questo indirizzo IP. Lasciare vuoto per consentire qualsiasi indirizzo.
+        generate_secret: Genera segreto
+        regenerate_secret: Rigenera segreto
+        regenerate_confirm_title: Generare un nuovo segreto?
+        regenerate_confirm_message: Questo crea un nuovo segreto di integrazione e invalida quello attuale. Sarà necessario aggiornare il segreto in ISPmanager.
+        secret_modal_title: Segreto di integrazione creato
+        secret_modal_description: Copi il Suo segreto ora. Per sicurezza non verrà più mostrato.
+        secret_saved_confirmation: Ho copiato il mio segreto di integrazione
+        copy_secret: Copia segreto
+        copied: Copiato
+        saved: Impostazioni di integrazione salvate.
+        secret_generated: Nuovo segreto di integrazione generato.
+        invalid_ip: Inserisca un indirizzo IP valido.
+    delete_account:
+        title: Elimina account
+        description: Elimini definitivamente il Suo account e tutti i dati associati
+        warning: Questa azione è irreversibile. Tutte le Sue zone DNS verranno rimosse e i dati del Suo account verranno disattivati definitivamente.
+        button: Elimina il mio account
+        confirm_title: Eliminare il Suo account?
+        confirm_message: Questo eliminerà definitivamente il Suo account e rimuoverà tutte le zone DNS. Digitare il proprio indirizzo email per confermare.
+        admin_cannot_delete: Gli account admin non possono essere auto-eliminati.
+    ns_aliases:
+        title: Alias NS personalizzati
+        description: Associ i Suoi hostname personalizzati per i server dei nomi ai server Nimisto. Le nuove zone utilizzeranno i Suoi hostname personalizzati nei record NS
+        feature_required: 'Gli alias NS personalizzati non sono abilitati per il Suo account.'
+        feature_required_hint: 'Contatti l''amministratore per ottenere l''accesso.'
+        no_servers: Nessun server NS disponibile.
+        no_servers_hint: I server NS appariranno qui quando il Suo account sarà configurato
+        alias_placeholder: es. ns1.tuodominio.com
+        soa_email_title: "Email di contatto SOA"
+        soa_email_label: "Email di contatto"
+        soa_email_help: "L'email di contatto pubblicata nel record SOA delle Sue zone. Imposti la Sua per un white-label completo; altrimenti viene usato il contatto predefinito. La modifica si applica alle Sue zone esistenti."
+        soa_email_placeholder: "es. hostmaster@tuodominio.com"
+        soa_email_invalid: "Inserisca un indirizzo email valido."
+        saved: Alias NS salvati con successo.
+        instructions_title: Istruzioni di configurazione
+        instructions: 'Creare record CNAME presso il registrar del dominio che puntino ciascun alias al server Nimisto corrispondente.'
+        instructions_detail: 'Aggiungere i seguenti record CNAME presso il registrar:'
+        existing_zones_note: 'Per impostazione predefinita, le modifiche agli alias si applicano solo alle nuove zone. Usa «Applica alle zone esistenti» per aggiornare le zone attuali.'
+        reapply: Applica alle zone esistenti
+        reapply_confirm_title: Applicare gli alias alle zone esistenti?
+        reapply_confirm_message: 'I record NS di tutte le tue zone esistenti verranno ricostruiti con i tuoi hostname personalizzati (%count% in totale). La modifica viene applicata in pochi minuti.'
+        reapply_queued: 'Aggiornamento pianificato per le tue zone esistenti (%count% in totale). La modifica verrà applicata in pochi minuti.'
+        reapply_none: Nessuna zona esistente da aggiornare.
+    activity:
+        title: Registro attività
+        empty: Nessuna attività registrata ancora.
+        empty_hint: Le attività del Suo account appariranno qui quando inizierà a utilizzare il pannello
+        my_activity: La mia attività
+        all_users: Tutti gli utenti
+    api_logs:
+        title: Log delle richieste API
+        empty: Nessuna richiesta API registrata ancora.
+        empty_hint: I log delle richieste API appariranno qui quando inizierà a utilizzare l'API
+        all_methods: Tutti i metodi
+        method: Metodo
+        col_method: Metodo
+        col_endpoint: Percorso API
+        col_status: Stato
+        col_duration: Durata
+        request_body: Corpo della richiesta
+        details_title: "Dettagli della richiesta"
+        my_requests: Le mie richieste
+        all_users: Tutti gli utenti
+    change_password: Cambia password
+    change_password_description: Utilizzi una password complessa di almeno 8 caratteri
+    current_password: Password attuale
+    new_password: Nuova password
+    confirm_password: Conferma nuova password
+    current_password_required: La password attuale è obbligatoria.
+    current_password_wrong: La password attuale non è corretta.
+    password_changed: Password cambiata con successo.
+    confirm_password_change_title: Cambio password
+    confirm_password_change_message: Dopo aver cambiato la password, verrà disconnesso e dovrà accedere nuovamente con la nuova password.
+
+two_factor:
+    title: Autenticazione a due fattori
+    description: Aggiunga un ulteriore livello di sicurezza al Suo account utilizzando una password monouso basata sul tempo (TOTP)
+    status: Stato
+    status_enabled: Abilitata
+    status_disabled: Disabilitata
+    about: Informazioni
+    manage: Gestisci
+    enable: Abilita autenticazione a due fattori
+    disable: Disabilita
+    disable_full: Disabilita autenticazione a due fattori
+    confirm_disable_title: Disabilita autenticazione a due fattori
+    confirm_disable: Disabilitare l'autenticazione a due fattori? Il Suo account sarà meno sicuro.
+    disabled: L'autenticazione a due fattori è stata disabilitata.
+    not_enabled_description: L'autenticazione a due fattori non è abilitata. La abiliti per aggiungere un ulteriore livello di sicurezza al Suo account
+    recovery_codes: Codici di recupero
+    recovery_codes_info: "%count% codici inutilizzati. Li utilizzi per accedere se perde l'accesso alla Sua app di autenticazione."
+    regenerate_codes: Rigenera codici
+    confirm_regenerate: "I vecchi codici di recupero smetteranno subito di funzionare. Inserire la password per crearne di nuovi."
+    setup_title: Configurazione dell'autenticazione a due fattori
+    setup_description: Segua questi passaggi per abilitare l'autenticazione a due fattori sul Suo account
+    setup_expired: Sessione di configurazione scaduta. Riprovare.
+    step1_scan: "Passaggio 1: scansioni il codice QR"
+    scan_description: Scansioni questo codice QR con la Sua app di autenticazione (Google Authenticator, Authy, ecc.)
+    qr_code_alt: Codice QR per l'autenticazione a due fattori
+    step2_manual: "Passaggio 2: oppure inserisca il codice manualmente"
+    manual_description: "Se non riesce a scansionare il codice QR, inserisca questa chiave segreta nella Sua app di autenticazione:"
+    copy: Copia
+    copied: Copiato!
+    step3_verify: "Passaggio 3: verifichi"
+    verify_description: Inserisca il codice a 6 cifre dalla Sua app di autenticazione per completare la configurazione
+    verification_code: Codice di verifica
+    verify_and_enable: Verifica e abilita
+    invalid_code: Codice di verifica non valido. Riprovare.
+    too_many_attempts: Troppi tentativi di verifica. Riprovare più tardi.
+    recovery_codes_title: Codici di recupero
+    recovery_codes_description: Salvi questi codici di recupero in un luogo sicuro. Ogni codice può essere utilizzato una sola volta
+    recovery_codes_warning: "Questi codici non verranno mostrati di nuovo. Se perde l'accesso alla Sua app di autenticazione e non ha questi codici, non potrà più accedere al Suo account."
+    copy_codes: Copia tutti i codici
+    codes_copied: Copiati!
+    done: Fatto
+    verify_title: Verifica a due fattori
+    verify_prompt: Inserisca il codice a 6 cifre dalla Sua app di autenticazione.
+    recovery_prompt: Inserisca uno dei Suoi codici di recupero.
+    recovery_code: Codice di recupero
+    verify: Verifica
+    use_recovery_code: Utilizza un codice di recupero
+    use_authenticator: Utilizza l'app di autenticazione
+
+notification:
+    date: Data
+    account:
+        reactivated_title: Account riattivato
+        reactivated_message: Il Suo account è stato riattivato. Tutte le Sue zone sono ora attive.
+    title: Notifiche
+    empty: Nessuna notifica
+    empty_hint: Riceverà notifiche qui sugli aggiornamenti importanti del Suo account
+    mark_read: Segna come letta
+    mark_all_read: Segna tutte come lette
+    all_read: Tutte le notifiche contrassegnate come lette.
+    security:
+        password_changed_title: Password cambiata
+        password_changed_message: 'La Sua password è stata modificata e tutte le altre sessioni sono state disconnesse. Le chiavi API restano attive – le verifichi se non ha effettuato Lei questa modifica.'
+        two_factor_enabled_title: Autenticazione a due fattori abilitata
+        two_factor_enabled_message: L'autenticazione a due fattori è stata abilitata sul Suo account.
+        two_factor_disabled_title: Autenticazione a due fattori disabilitata
+        two_factor_disabled_message: L'autenticazione a due fattori è stata disabilitata sul Suo account.
+        recovery_code_used_title: Codice di recupero utilizzato
+        recovery_code_used_message: Un codice di recupero è stato utilizzato per accedere al Suo account.
+        api_key_created_title: Chiave API creata
+        api_key_created_message: 'È stata creata una nuova chiave API "%name%".'
+        api_key_revoked_title: Chiave API revocata
+        api_key_revoked_message: 'La chiave API "%name%" è stata revocata.'
+    dns:
+        zone_sync_failed_title: Sincronizzazione della zona non riuscita
+        zone_sync_failed_message: 'La sincronizzazione della zona per %domain% non è riuscita: %error%'
+        dnssec_enabled_title: DNSSEC abilitato
+        dnssec_enabled_message: 'DNSSEC è stato abilitato per %domain%.'
+        dnssec_disabled_title: DNSSEC disabilitato
+        dnssec_disabled_message: 'DNSSEC è stato disabilitato per %domain%.'
+security:
+    lockout:
+        notification_title: Attività di login sospetta
+        notification_message: 'Sono stati rilevati più tentativi di accesso non riusciti dall''IP %ip%. Il Suo account è stato temporaneamente bloccato per 15 minuti.'
+
+health:
+    zone_warnings: Avvisi sull'integrità delle zone
+    filter_all: Tutti
+    severity_critical: Critico
+    severity_high: Alto
+    severity_medium: Medio
+    severity_low: Basso
+    col_domain: Dominio
+    col_type: Tipo di problema
+    col_severity: Gravità
+    col_details: Dettagli
+    col_detected: Ultimo rilevamento
+    resolve: Risolvi
+    resolve_confirm_title: "Risolvere il problema?"
+    resolve_confirm: "Il problema verrà contrassegnato come risolto e rimosso dall'elenco. Se persiste, ricomparirà dopo il prossimo controllo DNS automatico."
+    problem_resolved: Problema contrassegnato come risolto.
+    problem_not_found: Problema non trovato.
+    no_problems: Nessun problema irrisolto trovato.
+    technical_details: "Dati tecnici"
+    problem_type:
+        zone_missing: "Zona assente in PowerDNS"
+        zone_error: "Errore di zona"
+        soa_missing: "Record SOA mancante"
+        soa_low_refresh: "SOA refresh troppo basso"
+        soa_low_expire: "SOA expire troppo basso"
+        ns_missing: "Record NS mancanti"
+        ns_insufficient: "Troppo pochi record NS"
+        ns_unreachable: "Server NS irraggiungibile"
+        dnssec_no_keys: "Chiavi DNSSEC mancanti"
+        dnssec_no_ksk: "KSK DNSSEC mancante"
+        dnssec_no_zsk: "ZSK DNSSEC mancante"
+        dnssec_check_error: "Errore di verifica DNSSEC"
+        slave_no_transfer: "La zona secondaria non si trasferisce"
+
+validator:
+    string:
+        too_long: 'Questo valore è troppo lungo.'
+    slug:
+        too_long: 'Lo slug è troppo lungo.'
+
+# ---- Client-facing namespaces (never admin.*, which exists in en and ru only) ----
+activity:
+    action: Azione
+    all_actions: 'Tutte le azioni'
+    date_range: 'Intervallo di date'
+    date_all_time: 'Tutto il periodo'
+    date_today: Oggi
+    date_last_7: 'Ultimi 7 giorni'
+    date_last_30: 'Ultimi 30 giorni'
+    date_custom: 'Intervallo personalizzato'
+    date_from: Dal
+    date_to: Al
+    apply_filters: Applica
+    search_placeholder: 'Cerca per utente...'
+    col_date: Data
+    col_user: Utente
+    col_action: Azione
+    col_entity: Entità
+    col_ip: 'Indirizzo IP'
+    col_details: Dettagli
+impersonation:
+    viewing_as: Impersonando
+    return: "Torna all'admin"

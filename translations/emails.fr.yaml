@@ -1,0 +1,78 @@
+# French translations – email subjects and text fragments
+
+email:
+    common:
+        alert_reason: "Vous recevez cet e-mail car votre adresse est définie comme destinataire des alertes système."
+        rights: Tous droits réservés.
+        reference: "Réf"
+        reason_default: "Cet e-mail a été envoyé à %email% dans le cadre de l'activité de votre compte."
+
+    welcome:
+        subject: Bienvenue sur Nimisto
+        heading: Bienvenue !
+        greeting: "Bonjour %name%,"
+        body: Votre adresse e-mail a été vérifiée et votre compte est désormais actif. Vous pouvez commencer à gérer vos zones DNS dès maintenant.
+        button: Accéder au tableau de bord
+        footer: Si vous avez des questions, n'hésitez pas à contacter notre équipe d'assistance.
+        reason: "Cet e-mail a été envoyé à %email% car votre compte a été vérifié avec succès."
+
+    verification:
+        subject: Vérifiez votre adresse e-mail
+        heading: Vérifiez votre adresse e-mail
+        greeting: "Bonjour %name%,"
+        body: Merci de vous être inscrit ! Veuillez vérifier votre adresse e-mail en cliquant sur le bouton ci-dessous.
+        action: Vérifier l'adresse e-mail
+        link_hint: "Ou copiez et collez ce lien dans votre navigateur :"
+        reason: "Cet e-mail a été envoyé à %email% car vous avez créé un compte et devez vérifier votre adresse e-mail."
+
+    password_reset:
+        subject: Réinitialisation de votre mot de passe
+        heading: Réinitialisez votre mot de passe
+        greeting: "Bonjour %name%,"
+        body: Nous avons reçu une demande de réinitialisation de votre mot de passe. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.
+        action: Réinitialiser le mot de passe
+        link_hint: "Ou copiez et collez ce lien dans votre navigateur :"
+        expiry: Ce lien expirera dans 1 heure.
+        ignore: Si vous n'avez pas demandé de réinitialisation de mot de passe, vous pouvez ignorer cet e-mail en toute sécurité.
+        reason: "Cet e-mail a été envoyé à %email% car une réinitialisation de mot de passe a été demandée pour votre compte."
+
+    account_suspended:
+        subject: Votre compte a été suspendu
+        heading: Compte suspendu
+        greeting: "Bonjour %name%,"
+        body: Votre compte a été suspendu. Vos zones DNS ne sont plus servies.
+        contact: Pour plus d'informations sur la raison de la suspension, veuillez contacter notre équipe d'assistance.
+        action: Contacter l'assistance
+        reason: "Cet e-mail a été envoyé à %email% car votre compte a été suspendu."
+
+    account_reactivated:
+        subject: Votre compte a été réactivé
+        heading: Compte réactivé
+        greeting: "Bonjour %name%,"
+        body: Votre compte a été réactivé. Toutes vos zones DNS sont de nouveau actives et servies.
+        action: Connexion à votre compte
+        reason: "Cet e-mail a été envoyé à %email% car votre compte a été réactivé."
+
+    zones_removed:
+        subject: "Vos zones DNS ont été supprimées"
+        heading: Zones DNS supprimées
+        greeting: "Bonjour %name%,"
+        body: "%count% zone(s) DNS liée(s) à votre compte ont été retirée(s) de nos serveurs de noms."
+        data_note: "Les données de zone restantes seront supprimées ultérieurement. Si ce n'était pas votre intention, contactez le support."
+        action: Ouvrir le panneau de contrôle
+        reason: "Cet e-mail a été envoyé à %email% car des zones DNS de votre compte ont été supprimées."
+
+    ns_server_health:
+        subject: "Serveur NS injoignable : %count% serveur(s) PowerDNS hors service"
+        heading: "PowerDNS du serveur NS injoignable"
+        intro: "Le contrôle automatique du %date% n'a pas pu joindre l'API PowerDNS sur %count% serveur(s) NS actif(s). Les serveurs concernés sont listés ci-dessous."
+        failures: "%count% contrôle(s) échoué(s) consécutif(s)"
+        how_to: "Vérifiez l'état du serveur dans le panneau d'administration sous Serveurs NS, ou lancez le test de connexion manuel sur le serveur concerné."
+    system_alert:
+        checked_at: "Vérifié le %date%."
+    dns_health:
+        subject: "Contrôle DNS : %count% problème(s) détecté(s)"
+        heading: "Le contrôle DNS a détecté des problèmes"
+        intro: "Le contrôle DNS automatique du %date% a signalé %count% problème(s). Détails ci-dessous ; diagnostic complet sur la page Problèmes du panneau."
+        powerdns_unreachable_label: "PowerDNS injoignable"
+        zone_problems_label: "Problèmes de cohérence des zones"

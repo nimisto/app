@@ -1,0 +1,49 @@
+{% extends 'layouts/auth.html.twig' %}
+
+{% block title %}{{ 'auth.verification_required_title'|trans }}{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h2 class="text-2xl font-bold text-gray-900">{{ 'auth.verification_required_title'|trans }}</h2>
+    <p class="mt-4 text-sm text-gray-600">{{ 'auth.verification_required_message'|trans }}</p>
+    <p class="mt-2 text-sm font-medium text-gray-900">{{ email }}</p>
+
+    <div class="mt-6" x-data="resendTimer({{ remaining_cooldown }})">
+        <form method="post" action="{{ path('app_resend_verification_authenticated') }}" @submit="submitting = true">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('resend_verification') }}">
+
+            <button type="submit"
+                    :disabled="countdown > 0 || submitting"
+                    class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nimisto-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                    :class="(countdown > 0 || submitting) ? 'bg-gray-100 text-gray-500' : 'bg-nimisto-600 text-white hover:bg-nimisto-500'">
+                <template x-if="submitting">
+                    <span class="flex items-center">
+                        <svg class="mr-2 h-4 w-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        {{ 'auth.sending'|trans }}
+                    </span>
+                </template>
+                <template x-if="!submitting && countdown > 0">
+                    <span>{{ 'auth.resend_available_in'|trans }}<span x-text="countdown"></span>{{ 'auth.seconds_short'|trans }}</span>
+                </template>
+                <template x-if="!submitting && countdown <= 0">
+                    <span>{{ 'auth.resend_verification_button'|trans }}</span>
+                </template>
+            </button>
+        </form>
+    </div>
+
+    <div class="mt-4">
+        <p class="text-sm text-gray-500">{{ 'auth.didnt_receive_email'|trans }}</p>
+        <p class="mt-1 text-xs text-gray-400">{{ 'auth.check_spam_folder'|trans }}</p>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+        <a href="{{ path('app_logout') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">
+            {{ 'auth.logout'|trans }}
+        </a>
+    </div>
+</div>
+{% endblock %}

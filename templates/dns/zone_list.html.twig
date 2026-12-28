@@ -1,0 +1,403 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'zone.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'zone.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% set is_truly_empty = zones is empty and search is null and status_filter == '' and type_filter == '' %}
+
+{# While the list is empty, the empty state offers the actions #}
+{% block page_actions %}
+    {% if can_create_zones|default(true) and not is_truly_empty %}
+        {% from 'components/button.html.twig' import button_link %}
+        {{ button_link('zone.import.title'|trans, path('zone_import'), 'secondary', 'default') }}
+        {{ button_link('reverse.add'|trans, path('reverse_zone_create'), 'secondary', 'default') }}
+        {{ button_link('zone.add'|trans, path('zone_create'), 'primary', 'default') }}
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+{% if is_truly_empty %}
+    {% if can_create_zones|default(true) %}
+        {# The page actions are left out while the list is empty, so
+           this empty state is the whole of a new account's zone-creation surface.
+           It carries the reverse-zone entry point as a secondary action for that
+           reason: without it, "Reverse zone" is missing exactly when the account
+           is new. Import stays out – it is the least likely first step and a third
+           button would blunt the primary one. #}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'globe',
+            message: 'zone.empty'|trans,
+            hint: 'zone.empty_hint'|trans,
+            action_label: 'zone.empty_action'|trans,
+            action_url: path('zone_create'),
+            secondary_action_label: 'reverse.add'|trans,
+            secondary_action_url: path('reverse_zone_create'),
+            centered: true,
+        } %}
+    {% else %}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'globe',
+            message: 'zone.empty'|trans,
+            hint: 'zone.creation_unavailable_hint'|trans,
+            centered: true,
+        } %}
+    {% endif %}
+{% else %}
+    <div class="space-y-4">
+        {# Filters and search #}
+        {% embed 'components/list_filter_bar.html.twig' %}
+            {% block filters %}
+                {# Sort #}
+                {% set sort_options = [
+                    { value: 'newest', label: 'common.sort_newest'|trans },
+                    { value: 'oldest', label: 'common.sort_oldest'|trans },
+                    { value: 'name_asc', label: 'common.sort_name_asc'|trans },
+                    { value: 'name_desc', label: 'common.sort_name_desc'|trans },
+                ] %}
+                {% set current_sort_label = '' %}
+                {% for opt in sort_options %}
+                    {% if opt.value == sort and sort != 'newest' %}
+                        {% set current_sort_label = opt.label %}
+                    {% endif %}
+                {% endfor %}
+                {% include 'components/list_filter_dropdown.html.twig' with {
+                    label: 'common.sort'|trans ~ (current_sort_label ? ': ' ~ current_sort_label : ''),
+                    options: sort_options|map(opt => {
+                        label: opt.label,
+                        url: path('zone_list', { search: search, status: status_filter, type: type_filter, sort: opt.value }),
+                        active: sort == opt.value,
+                    }),
+                } only %}
+                {# Status filter #}
+                {% set status_options = [
+                    { value: '', label: 'common.all_statuses'|trans },
+                    { value: 'active', label: 'status.active'|trans },
+                    { value: 'suspended', label: 'status.suspended'|trans },
+                    { value: 'pending_delete', label: 'status.pending_delete'|trans },
+                ] %}
+                {% include 'components/list_filter_dropdown.html.twig' with {
+                    label: 'zone.field.status'|trans,
+                    count: status_filter ? 1 : 0,
+                    options: status_options|map(opt => {
+                        label: opt.label,
+                        url: path('zone_list', { search: search, status: opt.value, type: type_filter, sort: sort }),
+                        active: status_filter == opt.value,
+                    }),
+                } only %}
+                {# Type filter #}
+                {% set type_options = [
+                    { value: '', label: 'common.all_types'|trans },
+                    { value: 'master', label: 'zone.type_master'|trans },
+                    { value: 'slave', label: 'zone.type_slave'|trans },
+                ] %}
+                {% include 'components/list_filter_dropdown.html.twig' with {
+                    label: 'zone.field.type'|trans,
+                    count: type_filter ? 1 : 0,
+                    options: type_options|map(opt => {
+                        label: opt.label,
+                        url: path('zone_list', { search: search, status: status_filter, type: opt.value, sort: sort }),
+                        active: type_filter == opt.value,
+                    }),
+                } only %}
+                {# Clear all #}
+                {% if status_filter or type_filter %}
+                    <div class="px-4">
+                        <a href="{{ path('zone_list', search ? { search: search } : {}) }}" class="text-sm text-gray-500">{{ 'common.clear_all'|trans }}</a>
+                    </div>
+                {% endif %}
+            {% endblock %}
+            {% block aside %}
+                {# Search #}
+                {% set search_keep = (status_filter ? { status: status_filter } : {})
+                    |merge(type_filter ? { type: type_filter } : {})
+                    |merge(sort != 'newest' ? { sort: sort } : {}) %}
+                {% include 'components/list_search.html.twig' with {
+                    action: path('zone_list'),
+                    value: search,
+                    hidden: search_keep,
+                    clear_url: path('zone_list', search_keep),
+                } only %}
+            {% endblock %}
+        {% endembed %}
+
+        {% if zones is empty %}
+            <div class="py-8 text-center">
+                <p class="text-sm text-gray-500">{{ 'common.no_results'|trans }}</p>
+                <p class="mt-1 text-sm text-gray-400">{{ 'common.try_different_filters'|trans }}</p>
+                <a href="{{ path('zone_list') }}" class="mt-3 inline-flex items-center text-sm font-medium text-nimisto-600 hover:text-nimisto-500">
+                    {{ 'common.clear_all_filters'|trans }}
+                </a>
+            </div>
+        {% else %}
+            <div class="mt-2 flow-root">
+                <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+                    <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.field.domain'|trans }}</th>
+                                    {% if is_admin is defined and is_admin %}
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.field.user'|trans }}</th>
+                                    {% endif %}
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.field.type'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.ns_group'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.field.status'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'zone.field.created'|trans }}</th>
+                                    <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                        <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                {% for zone in zones %}
+                                <tr class="hover:bg-gray-50/50">
+                                    <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm">
+                                        <a href="{{ path('zone_show', { publicId: public_id('zone', zone.id) }) }}" class="font-medium text-gray-900 hover:text-nimisto-600">{{ zone.domain_name|idn }}</a>
+                                    </td>
+                                    {% if is_admin is defined and is_admin %}
+                                    <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                        <div class="font-medium text-gray-900">{{ zone.user_name|default('–') }}</div>
+                                        <div class="text-gray-500">{{ zone.user_email|default('') }}</div>
+                                    </td>
+                                    {% endif %}
+                                    <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                        {% if zone.type == 'master' %}
+                                            <span class="inline-flex items-center rounded-md bg-nimisto-100 px-2 py-1 text-xs font-medium text-nimisto-700">{{ 'zone.type_master'|trans }}</span>
+                                        {% else %}
+                                            <span class="inline-flex items-center rounded-md bg-purple-100 px-2 py-1 text-xs font-medium text-purple-700">{{ 'zone.type_slave'|trans }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ zone.ns_group_name|default('–') }}</td>
+                                    <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                        {# Show sync status if not synced, otherwise show zone status #}
+                                        {% if zone.sync_status is defined and zone.sync_status != 'synced' %}
+                                            {% if zone.sync_status == 'pending' %}
+                                                <span class="inline-flex items-center rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700" title="{{ 'zone.sync.pending'|trans }}">{{ 'zone.sync.pending_short'|trans }}</span>
+                                            {% elseif zone.sync_status == 'syncing' %}
+                                                <span class="inline-flex items-center rounded-md bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700" title="{{ 'zone.sync.syncing'|trans }}">{{ 'zone.sync.syncing_short'|trans }}</span>
+                                            {% elseif zone.sync_status == 'failed' %}
+                                                <span class="inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700" title="{{ 'zone.sync.failed'|trans }}: {{ zone.sync_error|default('') }}">{{ 'zone.sync.failed_short'|trans }}</span>
+                                            {% endif %}
+                                        {% else %}
+                                            {% include 'components/badge.html.twig' with { status: zone.status } %}
+                                        {% endif %}
+                                    </td>
+                                    <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ zone.created_at|user_date(app.user.timezone) }}</td>
+                                    <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                        {% set zone_pid = public_id('zone', zone.id) %}
+                                        <div class="flex justify-end">
+                                            <button type="button"
+                                                    popovertarget="zone-menu-{{ zone_pid }}"
+                                                    style="anchor-name: --zone-anchor-{{ zone_pid }}"
+                                                    class="flex items-center rounded-full text-gray-400 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                                <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                                <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <path d="M10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM11.5 15.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div id="zone-menu-{{ zone_pid }}"
+                                             popover x-data
+                                             style="position-anchor: --zone-anchor-{{ zone_pid }}; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0 0;"
+                                             class="w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+                                            <a href="{{ path('zone_show', { publicId: zone_pid }) }}"
+                                               class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                {{ 'common.view'|trans }}
+                                            </a>
+                                            {% if zone.type == 'master' and zone.status == 'active' %}
+                                            <button type="button"
+                                                    popovertarget="zone-menu-{{ zone_pid }}" popovertargetaction="hide"
+                                                    @click="$dispatch('open-modal', 'clone-zone-{{ zone_pid }}')"
+                                                    class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                {{ 'zone.clone.action'|trans }}
+                                            </button>
+                                            {% endif %}
+                                            <button type="button"
+                                                    popovertarget="zone-menu-{{ zone_pid }}" popovertargetaction="hide"
+                                                    @click="$dispatch('open-modal', 'export-zone-{{ zone_pid }}')"
+                                                    class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                {{ 'zone.export.download'|trans }}
+                                            </button>
+                                            <div class="my-1 border-t border-gray-100"></div>
+                                            <button type="button"
+                                                    popovertarget="zone-menu-{{ zone_pid }}" popovertargetaction="hide"
+                                                    @click="$dispatch('open-modal', 'delete-zone-{{ zone_pid }}')"
+                                                    class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                                {{ 'common.delete'|trans }}
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {% include 'components/pagination.html.twig' with {
+                current_page: page,
+                total_pages: total_pages,
+                route: 'zone_list',
+                route_params: (search ? { search: search } : {})
+                    |merge(status_filter ? { status: status_filter } : {})
+                    |merge(type_filter ? { type: type_filter } : {})
+                    |merge(sort != 'newest' ? { sort: sort } : {}),
+            } %}
+
+            {# Per-zone delete confirmations #}
+            {% for zone in zones %}
+                {% include 'components/confirm_action.html.twig' with {
+                    id: 'delete-zone-' ~ public_id('zone', zone.id),
+                    title: 'zone.confirm_delete_title'|trans,
+                    message: 'zone.confirm_delete'|trans({ '%name%': zone.domain_name|idn }),
+                    action_url: path('zone_delete', { publicId: public_id('zone', zone.id) }),
+                    action_label: 'common.delete'|trans,
+                    csrf_token_id: 'zone_delete_' ~ public_id('zone', zone.id),
+                    destructive: true,
+                    centered: true,
+                } %}
+            {% endfor %}
+
+            {# Per-zone clone dialogs (master zones only) #}
+            {% for zone in zones %}
+                {% if zone.type == 'master' and zone.status == 'active' %}
+                <div x-data="{ show: false, loading: false }"
+                     x-on:open-modal.window="if ($event.detail === 'clone-zone-{{ public_id('zone', zone.id) }}') { show = true }"
+                     x-on:keydown.escape.window="if (!loading) show = false"
+                     x-show="show"
+                     x-cloak
+                     class="fixed inset-0 z-50"
+                     style="display: none;">
+                    <div x-show="show"
+                         x-transition:enter="transition ease-out duration-300"
+                         x-transition:enter-start="opacity-0"
+                         x-transition:enter-end="opacity-100"
+                         x-transition:leave="transition ease-in duration-200"
+                         x-transition:leave-start="opacity-100"
+                         x-transition:leave-end="opacity-0"
+                         class="fixed inset-0 bg-gray-500/75" @click="if (!loading) show = false"></div>
+                    <div class="fixed inset-0 overflow-y-auto">
+                        <div class="flex min-h-full items-center justify-center p-4">
+                            <div x-show="show"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                                 x-transition:leave="transition ease-in duration-200"
+                                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                                 @click.away="if (!loading) show = false">
+                                <form method="post" action="{{ path('zone_clone', { publicId: public_id('zone', zone.id) }) }}" @submit="loading = true">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('zone_clone_' ~ public_id('zone', zone.id)) }}">
+                                    <div>
+                                        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                                            <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                                            </svg>
+                                        </div>
+                                        <div class="mt-3 text-center sm:mt-5">
+                                            <h3 class="text-base font-semibold text-gray-900">{{ 'zone.clone.title'|trans }}</h3>
+                                            <p class="mt-2 text-sm text-gray-500">{{ 'zone.clone.description'|trans({ '%name%': zone.domain_name|idn }) }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-5 sm:mt-6">
+                                        <label for="clone_domain_name_{{ public_id('zone', zone.id) }}" class="block text-sm font-medium text-gray-700">{{ 'zone.clone.new_domain'|trans }}<span class="ml-0.5 text-red-500">*</span></label>
+                                        <div class="mt-2">
+                                            <input type="text" id="clone_domain_name_{{ public_id('zone', zone.id) }}" name="domain_name" required
+                                                   placeholder="{{ 'zone.field.domain_placeholder'|trans }}"
+                                                   :readonly="loading"
+                                                   class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 read-only:bg-gray-50 read-only:text-gray-500 sm:text-sm/6">
+                                        </div>
+                                    </div>
+                                    <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                                        <button @click="show = false" type="button"
+                                                :disabled="loading"
+                                                class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                                            {{ 'common.cancel'|trans }}
+                                        </button>
+                                        <button type="submit"
+                                                :disabled="loading"
+                                                class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                                            <svg x-show="loading" class="-ml-1 mr-2 h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            {{ 'zone.clone.action'|trans }}
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+
+            {# Per-zone export dialogs #}
+            {% for zone in zones %}
+                <div x-data="{ show: false }"
+                     x-on:open-modal.window="if ($event.detail === 'export-zone-{{ public_id('zone', zone.id) }}') { show = true }"
+                     x-on:keydown.escape.window="show = false"
+                     x-show="show"
+                     x-cloak
+                     class="fixed inset-0 z-50"
+                     style="display: none;">
+                    <div x-show="show"
+                         x-transition:enter="transition ease-out duration-300"
+                         x-transition:enter-start="opacity-0"
+                         x-transition:enter-end="opacity-100"
+                         x-transition:leave="transition ease-in duration-200"
+                         x-transition:leave-start="opacity-100"
+                         x-transition:leave-end="opacity-0"
+                         class="fixed inset-0 bg-gray-500/75" @click="show = false"></div>
+                    <div class="fixed inset-0 overflow-y-auto">
+                        <div class="flex min-h-full items-center justify-center p-4">
+                            <div x-show="show"
+                                 x-transition:enter="transition ease-out duration-300"
+                                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                                 x-transition:leave="transition ease-in duration-200"
+                                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                                 class="relative w-full max-w-lg transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 shadow-xl sm:p-6"
+                                 @click.away="show = false">
+                                <div>
+                                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                        </svg>
+                                    </div>
+                                    <div class="mt-3 text-center sm:mt-5">
+                                        <h3 class="text-base font-semibold text-gray-900">{{ 'zone.export.title'|trans }}</h3>
+                                        <p class="mt-2 text-sm text-gray-500">{{ 'zone.export.confirm_message'|trans({ '%name%': zone.domain_name|idn }) }}</p>
+                                    </div>
+                                </div>
+                                <div class="mt-5 flex justify-center gap-3 sm:mt-6">
+                                    <button @click="show = false" type="button"
+                                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                                        {{ 'common.cancel'|trans }}
+                                    </button>
+                                    <a href="{{ path('zone_export', { publicId: public_id('zone', zone.id) }) }}"
+                                       @click="show = false"
+                                       class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                        {{ 'zone.export.download'|trans }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

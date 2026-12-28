@@ -1,0 +1,7 @@
+/.env
+/.env.*
+!/.env.example
+/compose.override.yml
+/.ip-bootstrap
+/.update.lock
+/.update-state

@@ -1,0 +1,78 @@
+# Italian translations – email subjects and text fragments
+
+email:
+    common:
+        alert_reason: "Ricevi questo messaggio perché il tuo indirizzo è impostato come destinatario degli avvisi di sistema."
+        rights: Tutti i diritti riservati.
+        reference: "Rif"
+        reason_default: "Questa email è stata inviata a %email% nell'ambito dell'attività del Suo account."
+
+    welcome:
+        subject: Benvenuto su Nimisto
+        heading: Benvenuto!
+        greeting: "Gentile %name%,"
+        body: Il Suo indirizzo email è stato verificato e il Suo account è ora attivo. Può iniziare a gestire le Sue zone DNS immediatamente.
+        button: Vai al pannello di controllo
+        footer: Per qualsiasi domanda, non esiti a contattare il nostro team di assistenza.
+        reason: "Questa email è stata inviata a %email% perché il Suo account è stato verificato con successo."
+
+    verification:
+        subject: Verifica il Suo indirizzo email
+        heading: Verifica la Sua email
+        greeting: "Gentile %name%,"
+        body: Grazie per essersi registrato! Verifichi il Suo indirizzo email facendo clic sul pulsante sottostante.
+        action: Verifica indirizzo email
+        link_hint: "Oppure copi e incolli questo link nel Suo browser:"
+        reason: "Questa email è stata inviata a %email% perché ha creato un account e deve verificare il Suo indirizzo email."
+
+    password_reset:
+        subject: Reimposta la Sua password
+        heading: Reimposta la Sua password
+        greeting: "Gentile %name%,"
+        body: Abbiamo ricevuto una richiesta di reimpostazione della Sua password. Faccia clic sul pulsante sottostante per scegliere una nuova password.
+        action: Reimposta password
+        link_hint: "Oppure copi e incolli questo link nel Suo browser:"
+        expiry: Questo link scadrà tra 1 ora.
+        ignore: Se non ha richiesto la reimpostazione della password, può ignorare questa email.
+        reason: "Questa email è stata inviata a %email% perché è stata richiesta la reimpostazione della password per il Suo account."
+
+    account_suspended:
+        subject: Il Suo account è stato sospeso
+        heading: Account sospeso
+        greeting: "Gentile %name%,"
+        body: Il Suo account è stato sospeso. Le Sue zone DNS non vengono più servite.
+        contact: Per maggiori informazioni sul motivo della sospensione, contatti il nostro team di assistenza.
+        action: Contatta l'assistenza
+        reason: "Questa email è stata inviata a %email% perché il Suo account è stato sospeso."
+
+    account_reactivated:
+        subject: Il Suo account è stato riattivato
+        heading: Account riattivato
+        greeting: "Gentile %name%,"
+        body: Il Suo account è stato riattivato. Tutte le Sue zone DNS sono ora attive e vengono nuovamente servite.
+        action: Accedi al Suo account
+        reason: "Questa email è stata inviata a %email% perché il Suo account è stato riattivato."
+
+    zones_removed:
+        subject: "Le sue zone DNS sono state rimosse"
+        heading: Zone DNS rimosse
+        greeting: "Salve %name%,"
+        body: "%count% zona/e DNS collegata/e al suo account sono state rimosse dai nostri name server."
+        data_note: "I dati di zona rimanenti saranno eliminati in seguito. Se non era sua intenzione, contatti il supporto."
+        action: Apri il pannello di controllo
+        reason: "Questa email è stata inviata a %email% perché alcune zone DNS del suo account sono state rimosse."
+
+    ns_server_health:
+        subject: "Server NS irraggiungibile: %count% server PowerDNS non attivo/i"
+        heading: "PowerDNS del server NS irraggiungibile"
+        intro: "Il controllo automatico del %date% non è riuscito a raggiungere l'API PowerDNS su %count% server NS attivo/i. I server interessati sono elencati sotto."
+        failures: "%count% controllo/i fallito/i consecutivo/i"
+        how_to: "Controlla lo stato del server nel pannello di amministrazione in Server NS, oppure esegui il test di connessione manuale sul server interessato."
+    system_alert:
+        checked_at: "Controllato il %date%."
+    dns_health:
+        subject: "Controllo DNS: %count% problema/i rilevato/i"
+        heading: "Il controllo DNS ha rilevato problemi"
+        intro: "Il controllo DNS automatico del %date% ha segnalato %count% problema/i. Dettagli sotto; diagnostica completa nella pagina Problemi del pannello."
+        powerdns_unreachable_label: "PowerDNS irraggiungibile"
+        zone_problems_label: "Problemi di coerenza delle zone"

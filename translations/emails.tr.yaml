@@ -1,0 +1,71 @@
+email:
+    common:
+        alert_reason: "Bu e-postayı, adresiniz sistem uyarılarının alıcısı olarak ayarlandığı için alıyorsunuz."
+        rights: 'Tüm hakları saklıdır.'
+        reference: "Referans"
+        reason_default: 'Bu e-posta, hesap etkinliğinizin bir parçası olarak %email% adresine gönderilmiştir.'
+    welcome:
+        subject: "Nimisto'e Hoş Geldiniz"
+        heading: 'Hoş Geldiniz!'
+        greeting: 'Merhaba %name%,'
+        body: 'E-posta adresiniz doğrulandı ve hesabınız artık aktif. DNS bölgelerinizi hemen yönetmeye başlayabilirsiniz.'
+        button: 'Kontrol Paneline Git'
+        footer: 'Hizmetimizi tercih ettiğiniz için teşekkür ederiz.'
+        reason: 'Bu e-posta, hesabınız başarıyla doğrulandığı için %email% adresine gönderilmiştir.'
+    verification:
+        subject: 'E-posta adresinizi doğrulayın'
+        heading: 'E-postanızı doğrulayın'
+        greeting: 'Merhaba %name%,'
+        body: 'Lütfen aşağıdaki düğmeye tıklayarak e-posta adresinizi doğrulayın.'
+        action: 'E-postayı Doğrula'
+        link_hint: 'Veya bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:'
+        reason: 'Bu e-posta, bir hesap oluşturduğunuz ve e-posta adresinizi doğrulamanız gerektiği için %email% adresine gönderilmiştir.'
+    password_reset:
+        subject: 'Şifrenizi sıfırlayın'
+        heading: 'Şifrenizi sıfırlayın'
+        greeting: 'Merhaba %name%,'
+        body: 'Bu e-postayı hesabınız için bir şifre sıfırlama talebi aldığımız için alıyorsunuz.'
+        action: 'Şifreyi Sıfırla'
+        link_hint: 'Veya bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:'
+        expiry: 'Bu bağlantının süresi 1 saat içinde dolacaktır.'
+        ignore: 'Şifre sıfırlama talebinde bulunmadıysanız herhangi bir işlem yapmanız gerekmez.'
+        reason: 'Bu e-posta, hesabınız için şifre sıfırlama talep edildiği için %email% adresine gönderilmiştir.'
+    account_suspended:
+        subject: 'Hesabınız askıya alındı'
+        heading: 'Hesap Askıya Alındı'
+        greeting: 'Merhaba %name%,'
+        body: 'Hesabınız ödeme yapılmaması nedeniyle askıya alındı. DNS bölgeleriniz artık sunulmuyor.'
+        contact: 'Hesabınızı yeniden etkinleştirmek için lütfen destek ile iletişime geçin veya ödeme yapın.'
+        action: 'Destek ile İletişime Geçin'
+        reason: 'Bu e-posta, hesabınız askıya alındığı için %email% adresine gönderilmiştir.'
+    account_reactivated:
+        subject: 'Hesabınız yeniden etkinleştirildi'
+        heading: 'Hesap Yeniden Etkinleştirildi'
+        greeting: 'Merhaba %name%,'
+        body: 'Hesabınız yeniden etkinleştirildi. Tüm DNS bölgeleriniz artık aktif ve tekrar sunulmaktadır.'
+        action: 'Hesabınıza giriş yapın'
+        reason: 'Bu e-posta, hesabınız yeniden etkinleştirildiği için %email% adresine gönderilmiştir.'
+
+    zones_removed:
+        subject: "DNS bölgeleriniz kaldırıldı"
+        heading: DNS bölgeleri kaldırıldı
+        greeting: "Merhaba %name%,"
+        body: "Hesabınıza bağlı %count% DNS bölgesi ad sunucularımızdan kaldırıldı."
+        data_note: "Kalan bölge verileri daha sonra silinecektir. Bu istenmeyen bir durumsa lütfen destek ekibiyle iletişime geçin."
+        action: Kontrol panelini aç
+        reason: "Bu e-posta, hesabınızdaki DNS bölgeleri kaldırıldığı için %email% adresine gönderildi."
+
+    ns_server_health:
+        subject: "NS sunucusuna erişilemiyor: %count% PowerDNS sunucusu çevrimdışı"
+        heading: "NS sunucusunun PowerDNS'ine erişilemiyor"
+        intro: "%date% tarihli otomatik kontrol, %count% etkin NS sunucusunda PowerDNS API'sine erişemedi. Etkilenen sunucular aşağıda listelenmiştir."
+        failures: "%count% ardışık başarısız kontrol"
+        how_to: "Yönetim panelinde NS Sunucuları bölümünden sunucu durumunu kontrol edin veya etkilenen sunucuda manuel bağlantı testini çalıştırın."
+    system_alert:
+        checked_at: "%date% tarihinde kontrol edildi."
+    dns_health:
+        subject: "DNS kontrolü: %count% sorun bulundu"
+        heading: "DNS kontrolü sorunlar buldu"
+        intro: "%date% tarihli otomatik DNS kontrolü %count% sorun bildirdi. Ayrıntılar aşağıda; tam tanılama paneldeki Sorunlar sayfasındadır."
+        powerdns_unreachable_label: "PowerDNS'e erişilemiyor"
+        zone_problems_label: "Bölge tutarlılığı sorunları"

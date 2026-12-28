@@ -1,0 +1,114 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'zone.import.title'|trans }}{% endblock %}
+{% block page_title %}{{ 'zone.import.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: 'zone.import.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ path('zone_import_process') }}" enctype="multipart/form-data" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('zone_import') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Source section #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'zone.import.source'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'zone.import.source_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+                {# File upload #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="zone_file" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.import.file'|trans }}
+                    </label>
+                    {% include 'components/file_drop_zone.html.twig' with {
+                        id: 'zone_file',
+                        name: 'zone_file',
+                        accept: '.zone,.txt,.bind',
+                        choose_label: 'zone.import.upload_file'|trans,
+                        drag_label: 'zone.import.or_drag'|trans,
+                        hint: 'zone.import.file_types'|trans,
+                        class: 'mt-2 sm:col-span-2 sm:mt-0',
+                    } only %}
+                </div>
+
+                {# Zone content textarea #}
+                {% set content_value = form.zone_content|default('') %}
+                {% set content_error = errors.zone_content is defined ? errors.zone_content|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="zone_content" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.import.paste'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <textarea id="zone_content" name="zone_content" rows="12"
+                                  placeholder="{{ 'zone.import.paste_placeholder'|trans }}"
+                                  class="block w-full rounded-md bg-white px-3 py-1.5 font-mono text-base text-gray-900 outline-1 -outline-offset-1 {{ content_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-2xl sm:text-sm/6">{{ content_value }}</textarea>
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.import.paste_hint'|trans }}</p>
+                        {% if content_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ content_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {# Options section #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'zone.import.options'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'zone.import.options_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+                {# Domain override #}
+                {% set domain_value = form.domain_name|default('') %}
+                {% set domain_error = errors.domain_name is defined ? errors.domain_name|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="domain_name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.import.domain_override'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="domain_name" name="domain_name" value="{{ domain_value }}" maxlength="255"
+                               placeholder="{{ 'zone.import.domain_override_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 {{ domain_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.import.domain_override_hint'|trans }}</p>
+                        {% if domain_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ domain_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# NS Group selector #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="ns_group_id" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'zone.ns_group'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% include 'components/ns_group_select.html.twig' with {
+                            ns_groups: ns_groups,
+                            submitted: form.ns_group_id|default(null),
+                            error: errors.ns_group_id is defined ? errors.ns_group_id|trans : '',
+                        } only %}
+                        <p class="mt-3 text-sm/6 text-gray-600">{{ 'zone.import.ns_group_hint'|trans }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        <a href="{{ path('zone_list') }}" class="text-sm/6 font-semibold text-gray-900">{{ 'common.cancel'|trans }}</a>
+        {% from 'components/button.html.twig' import submit_button %}
+        {{ submit_button('zone.import.submit'|trans, 'primary') }}
+    </div>
+</form>
+{% endblock %}

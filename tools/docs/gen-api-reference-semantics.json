@@ -1,0 +1,53 @@
+{
+  "_comment": "Hand-authored semantics for the generated API endpoint matrix in docs/api/01-api-reference.md. Not derivable from a single route or docblock: the resource grouping, the display order, the section titles, and the framing blurb above each table. 'class' maps a controller's short class name to its group. Seeded once from the doc's prose; edit here (not the generated block) and rerun tools/docs/gen-api-reference.php. En dash only.",
+  "groups": [
+    {
+      "key": "zones",
+      "class": "ZoneController",
+      "title": "Zones",
+      "blurb": "DNS zone lifecycle. Per-zone access is enforced by the zone voter – a zone the caller cannot access returns 404, not 403, so foreign ids are never confirmed."
+    },
+    {
+      "key": "records",
+      "class": "RecordController",
+      "title": "Records",
+      "blurb": "DNS records, nested under a zone. Record IDs are content-derived: any change to a record's name, type, or content produces a new ID, and the old one stops resolving (404). Always read the `id` back from the create/update response."
+    },
+    {
+      "key": "dnssec",
+      "class": "DnssecController",
+      "title": "DNSSEC",
+      "blurb": "DNSSEC status and enable/disable, nested under a zone. The internal PowerDNS cryptokey id is stripped from every response."
+    },
+    {
+      "key": "ns-groups",
+      "class": "NsGroupController",
+      "title": "NS Groups",
+      "blurb": "Read-only catalog of the active nameserver groups the calling account may use, used to pick an `ns_group` slug when creating a zone. Groups are identified by slug, never a numeric id; a slug outside this list is rejected by `POST /api/v1/zones`."
+    },
+    {
+      "key": "account",
+      "class": "AccountController",
+      "title": "Account",
+      "blurb": "The caller's own profile and API keys. No scope check – any valid key may read its own account. A key may only mint another key whose scopes are a subset of its own; the raw key value is returned once, on create."
+    },
+    {
+      "key": "webhooks",
+      "class": "WebhookController",
+      "title": "Webhooks",
+      "blurb": "Outbound event-subscription management (the caller's own webhook endpoints). The signing secret is returned only once, on create. The events are listed in [Webhooks](../features/06-webhooks.md)."
+    },
+    {
+      "key": "admin",
+      "class": "AdminController",
+      "title": "Admin",
+      "blurb": "Operator-only surface. Every action requires `ROLE_ADMIN`, which an API key carries only when it holds the `admin` scope; lacking it yields 403 from the firewall. Users are addressed by `uuid`, NS groups by `slug`, NS servers by opaque public id."
+    },
+    {
+      "key": "compat",
+      "class": "CompatController",
+      "title": "Compat (legacy DNSmanager)",
+      "blurb": "Legacy ISPsystem DNSmanager-compatibility API. A single `/dnsmgr` endpoint multiplexes every operation through a `func` parameter and answers in DNSmanager's XML envelope (`out=json` switches to JSON). Authentication is the integration login and secret, or a token issued for them, not Bearer keys. Full function reference: [ISPmanager compatibility](02-ispmanager-compatibility.md)."
+    }
+  ]
+}

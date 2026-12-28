@@ -1,0 +1,142 @@
+{#
+    NS group selector – the `ns_group_id` control shared by the three zone-creation
+    forms: `dns/zone_create`, `dns/zone_import` and `dns/reverse_create`.
+
+    It renders the control and its field error, and nothing else. The row shell,
+    the `<label>` and the per-form hint stay in the caller, because those are what
+    legitimately differ between the three forms: `zone_create` separates rows with
+    `sm:border-b` while the other two use `sm:divide-y`, the hint key is
+    `zone.import.ns_group_hint` on the import form and `zone.form.ns_group_hint`
+    on the other two, and `zone_create` alone appends the slave AXFR-address block.
+
+    Usage:
+        {% include 'components/ns_group_select.html.twig' with {
+            ns_groups: ns_groups,
+            submitted: form.ns_group_id|default(null),
+            error: errors.ns_group_id is defined ? errors.ns_group_id|trans : '',
+        } only %}
+
+    Parameters:
+        ns_groups   - the `ns_groups` rows to offer, as returned by
+                      NsGroupService::getAvailableForUser(). Required.
+        submitted   - the submitted `ns_group_id` on an error re-render, null on a
+                      fresh form. A rejected id falls back – see selected_id().
+        error       - the already-translated field error, or '' when there is none
+                      (pre-translated, as `components/empty_state.html.twig` takes
+                      its strings, so the component never knows key names). A
+                      caller that forgets `|trans` prints a raw dotted key, which
+                      is why FunctionalTestCase::assertNsGroupSelectorFallsBackToFirstOption()
+                      also fails on one.
+        empty_message - the already-translated text to show instead of the control
+                      when there is nothing to offer at all. See the empty branch
+                      below.
+        width       - width utility for the control wrapper, default `sm:max-w-md`.
+                      All four callers pass the default today; the parameter keeps
+                      the difference expressible without editing the component.
+
+    Constraints this component exists to keep true, each of them a defect once:
+
+    - The hidden `<input name="ns_group_id">` lives inside this component's plain
+      root `<div>`, and a caller must never wrap the include in a
+      `<template x-if>`: Alpine removes such a node from the DOM, and the field is
+      then never submitted. That is what silently dropped the group on a slave
+      zone.
+    - The rejected-id fallback (selected_id()) is applied on every form, not only
+      the one that noticed the problem first.
+    - `id` and `name` are deliberately fixed to `ns_group_id`, the contract with
+      the controllers and with each caller's `<label for="ns_group_id">`.
+    - **No "Default group" placeholder option.** The reverse form used to lead
+      with an empty-valued "Default group" entry meaning "let ZoneService pick
+      the owner's first available group". It named the mechanism instead of the
+      outcome: the customer was asked to choose between a group and a word for a
+      group, and the confirmation of which nameservers the zone lands on was
+      deferred to after the create. Preselecting that same first group says the
+      same thing and shows its name, so the option was removed rather than
+      relabelled – and with it the `empty_label` parameter, so a future caller
+      cannot reintroduce the pattern without reintroducing the code.
+    - **An empty `ns_groups` renders no control at all.**
+      Handed nothing to offer, the combobox would render zero options, show a
+      blank label, and submit `''` - which `resolveNsGroupForUser()` turns into
+      the no-group RuntimeException, i.e. a silent dead end. The three creation
+      forms never reach it because their controllers redirect with
+      `zone.creation_unavailable` first, but that is a guard outside the
+      component: the zone page's change-NS-group modal renders inside an already
+      loaded page and inherits no such redirect. The branch lives here so no
+      caller has to remember it.
+
+    The control is the `customSelect` Alpine component from
+    `public/assets/js/app.js`, used unchanged – including its `select-change`
+    dispatch, which `zone_create` listens for at form level to drive its AXFR
+    source-address hint. Adding a second `customSelect` to a form that has such a
+    form-level listener would require scoping the listener to this wrapper.
+#}
+{%- import _self as ns_group_select -%}
+{#
+    The value the control starts on: the submitted one when it is still offered,
+    otherwise the first offered option. A rejected id must not stick across the
+    re-render – it is by definition not in the list, so `customSelect` would find
+    no matching option and show an empty label, and on `zone_create` the slave
+    hint would go on to claim the group has no AXFR source address.
+
+    "The first offered option" is the rule rather than a per-form constant
+    because it is self-maintaining: it is the first group the user is entitled
+    to, which is exactly the one `ZoneService::resolveNsGroupForUser()` falls
+    back to when no id is submitted, so the preselection and the server-side
+    default cannot drift apart.
+
+    Compared as strings: the option values come from the DB as ints and the
+    submitted value arrives as a string.
+#}
+{% macro selected_id(ns_groups, submitted) %}
+    {%- set offered = [] -%}
+    {%- for group in ns_groups -%}
+        {%- set offered = offered|merge([group.id ~ '']) -%}
+    {%- endfor -%}
+    {%- set value = submitted is not null ? submitted ~ '' : '' -%}
+    {{- value in offered ? value : offered|first|default('') -}}
+{% endmacro %}
+{% if ns_groups is empty %}
+    <p class="text-sm/6 text-gray-500">{{ empty_message|default('') }}</p>
+{% else %}
+{% set ns_group_options = [] %}
+{% for group in ns_groups %}
+    {% set ns_group_options = ns_group_options|merge([{ value: group.id, label: group.name }]) %}
+{% endfor %}
+{% set ns_group_error = error|default('') %}
+{% set selected_ns_group = ns_group_select.selected_id(ns_groups, submitted|default(null)) %}
+<div class="relative {{ width|default('sm:max-w-md') }}" x-data="customSelect({ value: '{{ selected_ns_group|e('js') }}', options: {{ ns_group_options|json_encode|e('html_attr') }} })">
+    <input type="hidden" name="ns_group_id" :value="value">
+    <button type="button" id="ns_group_id" @click="toggle()" @keydown="onKeydown($event)"
+            class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 outline-1 -outline-offset-1 {{ ns_group_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} focus:outline-2 focus:-outline-offset-2 sm:text-sm/6"
+            :aria-expanded="open" aria-haspopup="listbox">
+        <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+        <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+        </svg>
+    </button>
+    <div x-show="open" x-cloak @click.away="close()"
+         x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+         class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+         x-ref="listbox">
+        <template x-for="(option, index) in options" :key="index">
+            <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                 :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                 class="relative cursor-default select-none py-2 pl-3 pr-9">
+                <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'"
+                      class="block truncate" x-text="option.label"></span>
+                <span x-show="String(option.value) === value"
+                      :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'"
+                      class="absolute inset-y-0 right-0 flex items-center pr-4">
+                    <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                    </svg>
+                </span>
+            </div>
+        </template>
+    </div>
+</div>
+{% if ns_group_error %}
+    <p class="mt-2 text-sm/6 text-red-600">{{ ns_group_error }}</p>
+{% endif %}
+{% endif %}

@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+# Nimisto pre-commit hook – typography, links, translations, docblocks.
+#
+# Runs fast checks on the staged diff. Bypasses: `git commit --no-verify` (discouraged).
+#
+# Install via: tools/git-hooks/install.sh
+#
+# The checks that need PHP with its extensions run in the container NIMISTO_PHP_CONTAINER
+# (default nimisto_php) if it is running, otherwise with the php on PATH.
+
+set -euo pipefail
+
+# Colors for terminal output
+if [ -t 1 ]; then
+  RED=$'\033[31m'; YELLOW=$'\033[33m'; GREEN=$'\033[32m'; BOLD=$'\033[1m'; RESET=$'\033[0m'
+else
+  RED=''; YELLOW=''; GREEN=''; BOLD=''; RESET=''
+fi
+
+# Scratch directory for per-check output. Honours TMPDIR so the hook also
+# works where /tmp is not writable (sandboxed shells).
+LOG_DIR="${TMPDIR:-/tmp}"
+LOG_DIR="${LOG_DIR%/}"
+
+# Find app project root (the dir containing phpunit.dist.xml)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+if [ ! -f "$APP_DIR/phpunit.dist.xml" ]; then
+  echo "pre-commit: expected phpunit.dist.xml in $APP_DIR – skipping checks" >&2
+  exit 0
+fi
+
+PHP_CONTAINER="${NIMISTO_PHP_CONTAINER:-nimisto_php}"
+in_php() {
+  if docker inspect -f '{{.State.Running}}' "$PHP_CONTAINER" 2>/dev/null | grep -q true; then
+    docker exec "$PHP_CONTAINER" sh -c "cd /var/www/html/nimisto && $1"
+  else
+    (cd "$APP_DIR" && sh -c "$1")
+  fi
+}
+
+# Staged files relative to repo root (git cwd).
+CHANGED=$(git diff --cached --name-only --diff-filter=ACMR || true)
+if [ -z "$CHANGED" ]; then
+  exit 0
+fi
+
+# Which check a staged change triggers.
+TEMPLATES=$(echo "$CHANGED" | grep -E '^templates/' || true)
+ANY_TRANSLATIONS=$(echo "$CHANGED" | grep -E '^translations/(messages|public|emails|validators)\.[a-z]{2}\.yaml$' || true)
+SRC_PHP=$(echo "$CHANGED" | grep -E '^src/.*\.php$' || true)
+
+echo ""
+echo "${BOLD}pre-commit: staged changes – running sync checks${RESET}"
+echo ""
+
+FAILED=0
+
+# --- Check 0: en-dash typography (always) -----------------------------
+# En dash only (U+2013), never em dash (U+2014), in every file.
+echo "  → en-dash typography"
+if ! php "$APP_DIR/tools/typography/check-en-dash.php" > "$LOG_DIR/nimisto-pre-commit-endash.log" 2>&1; then
+  echo "    ${RED}✗ em dash found${RESET} – en dash only:"
+  grep -E '^- ' "$LOG_DIR/nimisto-pre-commit-endash.log" | head -30 | sed 's/^/      /'
+  echo ""
+  echo "      Fix: replace with an en dash, or rephrase without a dash."
+  echo "           If the character belongs, add an EXEMPT / ALLOWED_LINES entry"
+  echo "           with a reason in tools/typography/check-en-dash.php."
+  FAILED=$((FAILED+1))
+else
+  echo "    ${GREEN}✓ no em dashes${RESET}"
+fi
+
+# --- Check 0b: documentation dead links (always) ----------------------
+# Every relative Markdown link and #anchor must resolve.
+echo "  → documentation dead links"
+if ! php "$APP_DIR/tools/docs/check-links.php" > "$LOG_DIR/nimisto-pre-commit-links.log" 2>&1; then
+  echo "    ${RED}✗ dead link(s) found${RESET}:"
+  grep -E '^- ' "$LOG_DIR/nimisto-pre-commit-links.log" | head -30 | sed 's/^/      /'
+  echo ""
+  echo "      Fix: correct the path, or update the inbound references if a doc"
+  echo "           moved (CONTRIBUTING.md → Documentation)."
+  FAILED=$((FAILED+1))
+else
+  echo "    ${GREEN}✓ every relative link resolves${RESET}"
+fi
+
+# --- Check 0c: the CLI installer against the CLI's release config ------
+# The installer lives here, the archive names it fetches are set in the cli
+# repository. Runs only where that repository is checked out next to this one.
+CLAIMS="$APP_DIR/../scripts/check-public-claims.php"
+if echo "$CHANGED" | grep -E '^templates/public/install/' >/dev/null && [ -f "$CLAIMS" ]; then
+  echo "  → CLI installer against the release config"
+  if ! php "$CLAIMS" > "$LOG_DIR/nimisto-pre-commit-claims.log" 2>&1; then
+    echo "    ${RED}✗ the installer and the CLI release disagree${RESET}:"
+    tail -20 "$LOG_DIR/nimisto-pre-commit-claims.log" | sed 's/^/      /'
+    FAILED=$((FAILED+1))
+  else
+    echo "    ${GREEN}✓ archive names match${RESET}"
+  fi
+fi
+
+# The remaining checks are scoped to what was staged. Nothing touching
+# templates, translations or src/ PHP – stop after these gates.
+if [ -z "$TEMPLATES$ANY_TRANSLATIONS$SRC_PHP" ]; then
+  echo ""
+  if [ "$FAILED" -gt 0 ]; then
+    echo "${RED}${BOLD}pre-commit: $FAILED check(s) failed – commit blocked.${RESET}"
+    echo "  Bypass (discouraged): git commit --no-verify"
+    exit 1
+  fi
+  echo "${GREEN}${BOLD}pre-commit: OK${RESET}"
+  exit 0
+fi
+
+# --- Check 2: translation freshness (state-file drift) --------------
+# Detects EN edits that haven't been propagated to the other locales.
+# Triggered on any translation file change; fast (~1s).
+if [ -n "$ANY_TRANSLATIONS" ]; then
+  echo "  → translation freshness (state-file vs current EN)"
+  if ! in_php "composer check:translations:fresh --no-ansi 2>&1" > "$LOG_DIR/nimisto-pre-commit-fresh.log"; then
+    echo "    ${RED}✗ stale translations detected${RESET} – EN values changed without locale refresh:"
+    grep -E '(Stale|stale|^\s+-|^public/|^messages/|^emails/|^validators/)' "$LOG_DIR/nimisto-pre-commit-fresh.log" | head -30 | sed 's/^/      /' || tail -20 "$LOG_DIR/nimisto-pre-commit-fresh.log" | sed 's/^/      /'
+    echo ""
+    echo "      Fix: update the translations, then composer translations:update-state (see"
+    echo "           docs/guides/05-translation-guidelines.md) and stage both."
+    FAILED=$((FAILED+1))
+  else
+    echo "    ${GREEN}✓ all locales fresh${RESET}"
+  fi
+fi
+
+# --- Check 3: hardcoded-locale detector ------------------------------
+# Catches new hardcoded ['en','ru',...] arrays that would break
+# per-instance locale configurations.
+if [ -n "$TEMPLATES" ]; then
+  echo "  → hardcoded locale array detector"
+  # PHPUnit exits with 1 on config-level warnings even when all tests pass,
+  # so we determine pass/fail from the output summary rather than the exit
+  # code. Real test failures produce "FAILURES!" / "ERRORS!" / "Failed asserting".
+  in_php "php bin/phpunit --filter HardcodedLocaleArrayTest --no-progress 2>&1" > "$LOG_DIR/nimisto-pre-commit-locale.log" || true
+  if grep -qE '^(FAILURES|ERRORS)\!|Failed asserting' "$LOG_DIR/nimisto-pre-commit-locale.log"; then
+    echo "    ${RED}✗ hardcoded locale arrays detected${RESET} – see below:"
+    grep -E '(Hardcoded|Failed asserting)' "$LOG_DIR/nimisto-pre-commit-locale.log" | sed 's/^/      /' || tail -20 "$LOG_DIR/nimisto-pre-commit-locale.log"
+    FAILED=$((FAILED+1))
+  else
+    echo "    ${GREEN}✓ no new hardcoded locale arrays${RESET}"
+  fi
+fi
+
+# --- Check 4: docblock presence (code-reference sync contract) -------
+# When staged src/ PHP changes, every non-deprecated class-like and public
+# method in the touched files must carry a docblock (framework hooks + entity
+# accessors are exempt by rule). Keeps the generated API reference and the
+# per-subsystem narratives in docs/references/code/ from drifting. Scoped to
+# the staged files, so it is fast. Pure tokenizer (no vendor needed).
+# Standard + sync contract: CONTRIBUTING.md -> "Documentation".
+if [ -n "$SRC_PHP" ]; then
+  echo "  → docblock presence (staged src/ files)"
+  SRC_PHP_ARGS=$(echo "$SRC_PHP" | tr '\n' ' ')
+  if ! in_php "php tools/docs/check-docblocks.php $SRC_PHP_ARGS 2>&1" > "$LOG_DIR/nimisto-pre-commit-docblocks.log"; then
+    echo "    ${RED}✗ missing docblocks${RESET} – see below:"
+    grep -E ' - App\\' "$LOG_DIR/nimisto-pre-commit-docblocks.log" | sed 's/^/      /' || tail -20 "$LOG_DIR/nimisto-pre-commit-docblocks.log" | sed 's/^/      /'
+    echo ""
+    echo "      Fix: add a docblock per the standard, mark the symbol @deprecated,"
+    echo "           or - only if the standard genuinely does not apply - add it to"
+    echo "           ALLOW_LIST in tools/docs/check-docblocks.php."
+    FAILED=$((FAILED+1))
+  else
+    echo "    ${GREEN}✓ all public symbols documented${RESET}"
+  fi
+fi
+
+echo ""
+if [ "$FAILED" -gt 0 ]; then
+  echo "${RED}${BOLD}pre-commit: $FAILED check(s) failed – commit blocked.${RESET}"
+  echo "  Bypass (discouraged): git commit --no-verify"
+  exit 1
+fi
+
+echo "${GREEN}${BOLD}pre-commit: OK${RESET}"
+exit 0

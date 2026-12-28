@@ -1,0 +1,56 @@
+###> OS ###
+**/.DS_Store
+###< OS ###
+
+###> Reports ###
+# Generated artifacts, such as Playwright traces.
+/reports/
+###< Reports ###
+
+###> Storage ###
+/storage/
+###< Storage ###
+
+###> IDE ###
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+###< IDE ###
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> node ###
+/node_modules/
+###< node ###
+
+###> tailwind build ###
+/public/assets/css/compiled.css
+###< tailwind build ###
+
+###> tailwind standalone CLI ###
+/tailwindcss
+###< tailwind standalone CLI ###
+
+###> playwright ###
+/.playwright-mcp/
+/tests/e2e/.auth/*.json
+/tests/e2e/test-results/
+/tests/reports/
+/playwright-report/
+###< playwright ###
+/test-results/

@@ -1,0 +1,52 @@
+framework:
+    rate_limiter:
+        api_default:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
+        resend_verification:
+            policy: fixed_window
+            limit: 1
+            interval: '1 minute'
+        registration:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        password_reset:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        dns_operations:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
+        two_factor:
+            policy: sliding_window
+            limit: 5
+            interval: '5 minutes'
+        zone_import:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+        # Per zone, not per user: an operator moving many zones is legitimate,
+        # the same zone bouncing between NS groups is not - and every move
+        # re-provisions it across a whole set of nameservers.
+        zone_ns_group_change:
+            policy: sliding_window
+            limit: 3
+            interval: '1 day'
+when@dev:
+    framework:
+        rate_limiter:
+            registration:
+                limit: 100
+                interval: '1 minute'
+            password_reset:
+                limit: 100
+                interval: '1 minute'
+            two_factor:
+                limit: 100
+                interval: '1 minute'
+            zone_ns_group_change:
+                limit: 100
+                interval: '1 minute'

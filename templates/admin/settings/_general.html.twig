@@ -1,0 +1,107 @@
+<form method="post" action="{{ path('admin_settings_update', { section: 'general' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_settings') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# General #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_general'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_general_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="site_name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.site_name'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="site_name" id="site_name" value="{{ settings['site.name'] }}" maxlength="255"
+                               placeholder="Nimisto"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="site_support_email" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.support_email'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="email" name="site_support_email" id="site_support_email" value="{{ settings['site.support_email'] }}" maxlength="255"
+                               placeholder="support@example.com"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="alerts_email" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.alerts_email'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="email" name="alerts_email" id="alerts_email" value="{{ settings['alerts.email'] }}" maxlength="255"
+                               placeholder="{{ settings['site.support_email'] ?: 'alerts@example.com' }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                        <p class="mt-2 text-sm text-gray-500">{{ 'admin.settings.alerts_email_hint'|trans }}</p>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="site_website_url" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.website_url'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="url" name="site_website_url" id="site_website_url" value="{{ settings['site.website_url'] }}" maxlength="500"
+                               placeholder="https://dns.example.com"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                        <p class="mt-2 text-sm text-gray-500">{{ 'admin.settings.website_url_hint'|trans }}</p>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="site_company_name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.company_name'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="site_company_name" id="site_company_name" value="{{ settings['site.company_name'] }}" maxlength="255"
+                               placeholder="Nimisto Inc."
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                        <p class="mt-2 text-sm text-gray-500">{{ 'admin.settings.company_name_hint'|trans }}</p>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="site_company_address" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.company_address'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="site_company_address" id="site_company_address" value="{{ settings['site.company_address'] }}" maxlength="500"
+                               placeholder="123 Main St, City, Country"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                        <p class="mt-2 text-sm text-gray-500">{{ 'admin.settings.company_address_hint'|trans }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {# Maintenance Mode #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_maintenance'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_maintenance_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:gap-4 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.settings.maintenance_mode'|trans }}</div>
+                    <div class="mt-4 sm:col-span-2 sm:mt-0">
+                        <div class="max-w-lg">
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="system_maintenance_mode" type="checkbox" name="system_maintenance_mode" value="1"
+                                               {% if settings['system.maintenance_mode'] == '1' %}checked{% endif %}
+                                               aria-describedby="maintenance-mode-description"
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-sm/6">
+                                    <label for="system_maintenance_mode" class="font-medium text-gray-900">{{ 'admin.settings.maintenance_mode_label'|trans }}</label>
+                                    <p id="maintenance-mode-description" class="text-gray-500">{{ 'admin.settings.maintenance_mode_desc'|trans }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'admin/settings/_save_button.html.twig' %}
+</form>

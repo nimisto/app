@@ -1,0 +1,451 @@
+{
+  "sections": [
+    {
+      "title": "Users & Authentication",
+      "items": [
+        {
+          "table": "users"
+        },
+        {
+          "table": "two_factor_recovery_codes"
+        },
+        {
+          "table": "api_keys"
+        },
+        {
+          "table": "password_resets"
+        },
+        {
+          "table": "login_attempts"
+        }
+      ]
+    },
+    {
+      "title": "User Groups & Organization",
+      "items": [
+        {
+          "table": "user_groups"
+        }
+      ]
+    },
+    {
+      "title": "DNS Management",
+      "items": [
+        {
+          "table": "user_domains"
+        },
+        {
+          "table": "dns_problems"
+        },
+        {
+          "table": "dnssec_retired_keys"
+        },
+        {
+          "table": "zone_ns_group_migrations"
+        },
+        {
+          "table": "user_ns_aliases"
+        },
+        {
+          "table": "ns_groups"
+        },
+        {
+          "table": "ns_servers"
+        },
+        {
+          "table": "ns_group_servers"
+        },
+        {
+          "table": "ns_group_user_groups"
+        },
+        {
+          "table": "dns_blacklist"
+        }
+      ]
+    },
+    {
+      "title": "System & Administration",
+      "items": [
+        {
+          "table": "audit_log"
+        },
+        {
+          "table": "settings"
+        },
+        {
+          "table": "notifications"
+        },
+        {
+          "prose": "#### Rate Limiting\n\nRate limiting uses the **Symfony Rate Limiter** component with cache-based storage (filesystem or Redis). No dedicated database table is needed -- rate limit counters are stored in the Symfony cache pool configured in `config/packages/framework.yaml`."
+        },
+        {
+          "table": "api_request_logs"
+        },
+        {
+          "table": "webhooks"
+        },
+        {
+          "table": "webhook_deliveries"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "users": {
+      "description": "Primary user table for all account types.",
+      "columns": {
+        "id": "User ID",
+        "uuid": "Public identifier",
+        "email": "Login email",
+        "password": "Argon2id hash (Symfony PasswordHasher)",
+        "name": "Full name",
+        "role": "Access level",
+        "status": "Account status",
+        "language": "Preferred language",
+        "timezone": "Preferred timezone",
+        "country": "ISO 3166-1 alpha-2 country code (auto-detected by GeoIP at registration, editable in profile)",
+        "user_group_id": "Assigned user group (NULL for admins)",
+        "two_factor_enabled": "2FA status",
+        "two_factor_secret": "TOTP secret",
+        "email_verified_at": "Email verification timestamp",
+        "email_verification_token": "Email verification token",
+        "email_verification_sent_at": "When verification email was sent",
+        "last_login_at": "Last successful login",
+        "last_login_ip": "Last login IP (IPv4/IPv6)",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update timestamp",
+        "deleted_at": "Soft delete timestamp",
+        "original_email": "Original email before soft delete (email is scrambled on delete)",
+        "suspension_reason": "Reason for account suspension",
+        "suspended_at": "When user was suspended",
+        "soa_admin_email": "Custom SOA contact (RNAME) for the user's zones; part of the white-label configuration, so it reverts on the same code path as the NS aliases",
+        "two_factor_last_used_step": "Last accepted TOTP time step; a code at or below it is rejected as a replay",
+        "compat_access_enabled": "Whether the ISPmanager-compatible `/dnsmgr` channel is open for this account. Off by default and re-checked on every request; it deliberately bypasses 2FA, which is why it is opt-in",
+        "compat_allowed_ip": "Optional source-IP pin for the `/dnsmgr` channel; re-checked on every request, so a change takes effect at once even mid-token",
+        "compat_username": "Dedicated login for the `/dnsmgr` channel; the account email and password are not accepted there",
+        "compat_secret_hash": "HMAC-SHA256 hash of the compat secret, keyed by `APP_SECRET`",
+        "compat_secret_prefix": "Leading characters of the compat secret, kept so the panel can show which secret is in use without storing it"
+      },
+      "notes": []
+    },
+    "two_factor_recovery_codes": {
+      "description": "One-time recovery codes for 2FA backup access.",
+      "columns": {
+        "id": "Code ID",
+        "user_id": "Code owner",
+        "code_hash": "SHA-256 hash of recovery code",
+        "used_at": "When code was used (NULL = unused)",
+        "created_at": "Creation timestamp"
+      },
+      "notes": []
+    },
+    "api_keys": {
+      "description": "API authentication keys for programmatic access.",
+      "columns": {
+        "id": "Key ID",
+        "user_id": "Owner",
+        "name": "Key label",
+        "key_hash": "SHA-256 hash of the API key",
+        "key_prefix": "First 8 chars for identification",
+        "permissions": "Allowed operations",
+        "last_used_at": "Last usage",
+        "expires_at": "Expiration date (NULL = no expiry)",
+        "created_at": "Creation timestamp"
+      },
+      "notes": []
+    },
+    "password_resets": {
+      "description": "",
+      "columns": {
+        "id": "Reset ID",
+        "email": "User email",
+        "token": "Reset token hash",
+        "created_at": "Token creation time"
+      },
+      "notes": []
+    },
+    "login_attempts": {
+      "description": "Tracks login attempts for security monitoring and lockout notifications.",
+      "columns": {
+        "id": "Attempt ID",
+        "email": "Email attempted",
+        "ip_address": "Client IP",
+        "user_agent": "Client user agent",
+        "success": "0 = failed, 1 = success",
+        "created_at": "Attempt timestamp"
+      },
+      "notes": [
+        "**Notes**: Login throttling itself is handled by Symfony's built-in `login_throttling` (cache-based, 5 attempts / 15 min). This table provides DB persistence for admin visibility and security notifications via `LoginSecuritySubscriber`."
+      ]
+    },
+    "user_groups": {
+      "description": "User groups set the limits and features of their members and control which NS groups are available to them.",
+      "columns": {
+        "id": "Group ID",
+        "slug": "URL-safe identifier (e.g., \"partners\")",
+        "name": "Display name",
+        "description": "Description",
+        "allows_registration": "A registration link (`/register?group=<slug>`) may lead to this group",
+        "max_domains": "Zones a member may have (NULL = unlimited)",
+        "max_records": "Records a member may have across all zones (NULL = unlimited)",
+        "api_rate_limit": "API requests per minute a member may send (NULL = unlimited)",
+        "features": "Optional features granted, a list of UserGroupService::FEATURES (NULL = all)",
+        "is_default": "Default group for new users (only one)",
+        "is_active": "Available for selection",
+        "sort_order": "Display order",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update"
+      },
+      "notes": []
+    },
+    "user_domains": {
+      "description": "Maps users to their DNS zones (links to PowerDNS `domains` table).",
+      "columns": {
+        "id": "Mapping ID",
+        "user_id": "Zone owner",
+        "domain_name": "Domain name (matches PowerDNS domains.name)",
+        "pdns_domain_id": "Reference to PowerDNS domains.id (NULL during async sync)",
+        "ns_group_id": "Assigned NS server group",
+        "type": "Zone type",
+        "master_ip": "Master server IP (for slave zones)",
+        "dnssec_enabled": "DNSSEC status",
+        "status": "Zone status",
+        "sync_status": "Async DNS sync status",
+        "sync_error": "Last sync error message",
+        "synced_at": "Last successful sync timestamp",
+        "status_changed_at": "When status last changed",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update"
+      },
+      "notes": []
+    },
+    "dnssec_retired_keys": {
+      "description": "Tracks DNSSEC cryptokeys superseded by a KSK/ZSK rotation, so they can be deleted after a grace period in which they still sign. PowerDNS keeps no such timestamp, so `DnssecService` records one row per superseded key here (a ZSK with the rotation, a KSK when the user confirms the new DS record) and the `app:dns:cleanup-dnssec-keys` cron deletes the tracked keys once their grace has elapsed (default 7 days).",
+      "columns": {
+        "id": "Tracking row ID",
+        "user_domain_id": "Owning zone (FK user_domains, cascade delete)",
+        "pdns_zone_name": "PowerDNS canonical zone name (with trailing dot)",
+        "pdns_key_id": "PowerDNS cryptokey id that was superseded",
+        "key_type": "Key type: `ksk` or `zsk`",
+        "retired_at": "Start of the grace period (UTC)"
+      },
+      "notes": [
+        "Cleanup re-checks the live PowerDNS cryptokeys before deleting: it removes a key only if a newer active key of its type exists, so a stale row can never break signing."
+      ]
+    },
+    "dns_problems": {
+      "description": "Detected DNS configuration problems for user domains.",
+      "columns": {
+        "id": "Problem ID",
+        "user_domain_id": "Related domain",
+        "domain_name": "Domain name",
+        "problem_type": "Problem type identifier",
+        "details": "Problem details",
+        "severity": "Severity level",
+        "first_detected_at": "When problem was first found",
+        "last_detected_at": "When problem was last confirmed",
+        "resolved_at": "When problem was resolved",
+        "notified_at": "When user was notified"
+      },
+      "notes": []
+    },
+    "user_ns_aliases": {
+      "description": "Custom NS hostname aliases allowing users to use their own domain names as nameservers (vanity NS).",
+      "columns": {
+        "id": "Alias ID",
+        "user_id": "Alias owner",
+        "ns_server_id": "Target NS server",
+        "alias_hostname": "Custom NS hostname (e.g., \"ns1.example.com\")",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update"
+      },
+      "notes": []
+    },
+    "ns_groups": {
+      "description": "Named sets of nameservers that users select when creating zones. Managed by administrators.",
+      "columns": {
+        "id": "Group ID",
+        "slug": "URL-safe identifier (e.g., \"ru\", \"eu\")",
+        "name": "Display name (e.g., \"Russia\", \"Europe\")",
+        "description": "Description shown to users",
+        "admin_email": "Default SOA admin email for zones in this group",
+        "master_server_ip": "Master server IP for slave zone AXFR configuration",
+        "default_ttl": "Default TTL in seconds for zones in this group",
+        "is_active": "Available for selection",
+        "sort_order": "Display order",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update",
+        "master_server_ipv6": "Group-level IPv6 of the panel master. Used for the AXFR source list and the zone's masters when the group has no member master"
+      },
+      "notes": []
+    },
+    "ns_servers": {
+      "description": "Individual PowerDNS slave servers. Each server can belong to multiple NS groups.",
+      "columns": {
+        "id": "Server ID",
+        "name": "Display name (e.g., \"Frankfurt 1\")",
+        "hostname": "NS hostname (e.g., \"ns1.example.com\")",
+        "ip_address": "Server IP address",
+        "api_url": "PowerDNS API URL (e.g., \"https://203.0.113.10:8443\")",
+        "api_tls_pin": "Base64 SHA-256 of the public key the API presents, for a self-signed certificate; NULL trusts certificate authorities",
+        "api_key": "PowerDNS API key",
+        "location": "Geographic location label",
+        "is_active": "Server operational status",
+        "is_master": "Master server flag (receives no slave zones, only listed in NS records)",
+        "sort_order": "Position in the NS lists of the groups this server belongs to, ascending (hostname breaks ties). The first server of a group is published as the SOA MNAME of every zone in that group",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update",
+        "ipv6_address": "IPv6 address of the server. Published in the AXFR allow-list next to the IPv4, because a transfer leaves from the family the primary was reached on",
+        "health_status": "Result of the last probe: `unknown`, `ok` or `error`",
+        "health_checked_at": "Timestamp of the last health probe",
+        "health_error": "Error from the last failed probe, truncated to 500 characters",
+        "health_consecutive_failures": "Failed probes in a row, reset to 0 on success. The alert fires on the run that reaches the threshold, and recovery only after the threshold had been crossed"
+      },
+      "notes": []
+    },
+    "ns_group_servers": {
+      "description": "Many-to-many relationship between NS groups and servers.",
+      "columns": {
+        "ns_group_id": "Group",
+        "ns_server_id": "Server"
+      },
+      "notes": []
+    },
+    "ns_group_user_groups": {
+      "description": "Many-to-many relationship between NS groups and user groups. Controls which NS groups are available to which user groups.",
+      "columns": {
+        "ns_group_id": "NS group",
+        "user_group_id": "User group"
+      },
+      "notes": []
+    },
+    "dns_blacklist": {
+      "description": "Forbidden domain names that cannot be added by users.",
+      "columns": {
+        "id": "Entry ID",
+        "domain_pattern": "Domain name or pattern",
+        "reason": "Reason for blacklisting",
+        "created_at": "Creation timestamp"
+      },
+      "notes": []
+    },
+    "audit_log": {
+      "description": "Activity log for all user actions.",
+      "columns": {
+        "id": "Log entry ID",
+        "user_id": "Acting user (NULL = system)",
+        "action": "Action type (e.g., domain.create, record.edit)",
+        "entity_type": "Target entity type",
+        "entity_id": "Target entity ID",
+        "details": "Action details / changes",
+        "ip_address": "Client IP",
+        "user_agent": "Client user agent",
+        "created_at": "Action timestamp"
+      },
+      "notes": []
+    },
+    "settings": {
+      "description": "Global system settings (key-value store).",
+      "columns": {
+        "id": "Setting ID",
+        "key": "Setting name",
+        "value": "Setting value",
+        "updated_at": "Last update"
+      },
+      "notes": []
+    },
+    "notifications": {
+      "description": "User notifications.",
+      "columns": {
+        "id": "Notification ID",
+        "user_id": "Recipient",
+        "type": "Notification type",
+        "title": "Notification title",
+        "message": "Notification body",
+        "read_at": "Read timestamp",
+        "created_at": "Creation timestamp"
+      },
+      "notes": []
+    },
+    "api_request_logs": {
+      "description": "Audit trail for API interactions. Tracks all API requests for monitoring and debugging.",
+      "columns": {
+        "id": "Log entry ID",
+        "user_id": "Requesting user",
+        "api_key_id": "API key used",
+        "method": "HTTP method (GET, POST, etc.)",
+        "path": "Request path",
+        "query_string": "Query string",
+        "request_body": "Request body",
+        "status_code": "HTTP response status code",
+        "response_size": "Response body size in bytes",
+        "ip_address": "Client IP address (IPv4/IPv6)",
+        "user_agent": "Client user agent",
+        "duration_ms": "Request duration in milliseconds",
+        "firewall": "Symfony firewall that handled the request",
+        "created_at": "Request timestamp"
+      },
+      "notes": []
+    },
+    "webhooks": {
+      "description": "User-configured outgoing webhook subscriptions. Receives HTTP POST notifications when events occur (zone/record changes, DNSSEC, health alerts).",
+      "columns": {
+        "id": "Webhook ID",
+        "user_id": "Owner",
+        "url": "Delivery endpoint URL",
+        "secret_encrypted": "AES-encrypted HMAC secret (via CredentialEncryptionService)",
+        "secret_prefix": "First 8 chars for UI display",
+        "events": "Array of subscribed event types",
+        "description": "Optional label",
+        "is_active": "Active toggle",
+        "last_triggered_at": "When last event was dispatched",
+        "failure_count": "Consecutive delivery failures (auto-disable at 10)",
+        "created_at": "Creation timestamp",
+        "updated_at": "Last update timestamp"
+      },
+      "notes": [
+        "**Event types**: `zone.created`, `zone.updated`, `zone.deleted`, `record.created`, `record.updated`, `record.deleted`, `dnssec.enabled`, `dnssec.disabled`, `zone.health.problem`, `zone.health.resolved`"
+      ]
+    },
+    "webhook_deliveries": {
+      "description": "Delivery queue and attempt log for outgoing webhooks. Processed by `app:webhooks:deliver` cron command.",
+      "columns": {
+        "id": "Delivery ID",
+        "webhook_id": "Parent webhook",
+        "event_id": "Unique event identifier (`evt_` prefix)",
+        "event_type": "Event type string",
+        "payload": "Full JSON payload delivered to the endpoint",
+        "status": "Delivery status",
+        "attempts": "Number of delivery attempts",
+        "max_attempts": "Maximum attempts (1 initial + 5 retries)",
+        "next_attempt_at": "When to attempt next delivery",
+        "last_attempt_at": "When last attempt was made",
+        "last_status_code": "HTTP status from last attempt",
+        "last_response_body": "Truncated response body (max 1024 chars)",
+        "last_error": "Error message from last attempt",
+        "created_at": "Creation timestamp",
+        "delivered_at": "Successful delivery timestamp"
+      },
+      "notes": [
+        "**Retry backoff**: 1min → 5min → 30min → 2h → 24h. After 5 retries (6 total attempts), delivery is marked `failed`."
+      ]
+    },
+    "zone_ns_group_migrations": {
+      "description": "Tracks a zone's pending removal from the NS group it has just left. Moving a zone into another NS group changes the nameservers it publishes, and resolvers keep following the delegation registered at the customer's registrar until it is updated - so the old group's copies are drained only after a grace period (7 days, `ZoneService::NS_GROUP_DRAIN_GRACE_DAYS`). `ZoneService::changeNsGroup()` opens one row per move and the `app:zone:lifecycle` cron drains the due ones. A row is open while `drained_at` is NULL.",
+      "columns": {
+        "id": "Tracking row ID",
+        "user_domain_id": "The zone that moved (FK user_domains, cascade delete)",
+        "old_ns_group_id": "The NS group the zone left, whose servers still hold a copy. No FK; `NsGroupService::deleteGroup()` refuses while a move is open",
+        "new_ns_group_id": "The NS group the zone moved into; its member servers are excluded from the drain, because two groups may share members",
+        "drain_after": "When the old group's copies may be removed (UTC): the move time plus the grace period",
+        "drained_at": "When the copies were actually removed (UTC); NULL while the drain is still pending. Set only when the drain cleared every server it asked about - a nameserver that could not be reached leaves it NULL, so the row is due again on the next nightly run",
+        "created_at": "When the move was recorded (UTC)"
+      },
+      "notes": [
+        "A table rather than a column pair on `user_domains`: an A -> B -> C move inside the window needs two open drains, and losing the A row would leave a copy on A's servers forever.",
+        "No unique key on the open rows - MySQL treats NULLs as distinct, so it would not dedupe them. Deduplication is `deleteOpen()` before `open()`, and the drain itself is idempotent (deleting an absent zone is a swallowed 404).",
+        "`ZoneService::delete()` and `markZonesForDeletion()` drain every open group before removing the zone, because the FK cascade would otherwise destroy the only record of those copies. `reconcileGroup()` reports the covered servers as `deferred` instead of pruning them as orphans."
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+includes:
+    # Redundant defensive checks that PHPStan 2 reports. Shrink it, never grow it.
+    - phpstan-baseline.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+    excludePaths:
+        - src/Kernel.php

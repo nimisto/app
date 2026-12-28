@@ -1,0 +1,58 @@
+{# Command Palette – Cmd+K global search #}
+<div x-data="commandPalette" x-show="open" x-cloak
+     class="fixed inset-0 z-50 flex items-start justify-center pt-[20vh]"
+     style="display: none;">
+    <div x-show="open" x-transition.opacity class="fixed inset-0 bg-black/50" @click="close()"></div>
+    <div x-show="open"
+         x-transition:enter="transition ease-out duration-150"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-100"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="relative w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-gray-950/5"
+         @click.away="close()">
+        <div class="flex items-center gap-2 border-b border-gray-200 px-4 py-3">
+            <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <input x-ref="searchInput" type="text" x-model="query" @input="onInput()" @keydown="onKeydown($event)"
+                   placeholder="{{ 'search.placeholder'|trans }}"
+                   class="flex-1 border-0 bg-transparent text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-0">
+            <kbd class="hidden rounded border border-gray-200 px-1.5 py-0.5 text-[10px] font-medium text-gray-400 sm:inline">Esc</kbd>
+        </div>
+        <div class="max-h-72 overflow-y-auto">
+            <template x-if="loading">
+                <div class="px-4 py-6 text-center text-sm text-gray-400">{{ 'common.loading'|trans }}</div>
+            </template>
+            <template x-if="!loading && query.length >= 2 && results.length === 0">
+                <div class="px-4 py-6 text-center text-sm text-gray-400">{{ 'common.no_results'|trans }}</div>
+            </template>
+            <template x-if="!loading && results.length > 0">
+                <ul class="py-1">
+                    <template x-for="(result, index) in results" :key="index">
+                        <li @click="navigate(result.url)" @mouseenter="selectedIndex = index"
+                            :class="index === selectedIndex ? 'bg-nimisto-50 text-nimisto-700' : ''"
+                            class="flex cursor-pointer items-center gap-3 px-4 py-2 transition-colors hover:bg-nimisto-50">
+                            <svg class="h-4 w-4 flex-shrink-0 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" :d="typeIcon(result.type)" />
+                            </svg>
+                            <div class="min-w-0 flex-1">
+                                <p class="truncate text-sm font-medium text-gray-900" x-text="result.label"></p>
+                                <p class="truncate text-xs text-gray-500" x-text="result.description" x-show="result.description"></p>
+                            </div>
+                            <span class="flex-shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500 ring-1 ring-inset ring-gray-500/20"
+                                  x-text="result.type === 'zone' ? '{{ 'search.type_zone'|trans }}' : '{{ 'search.type_page'|trans }}'"></span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+        <div class="border-t border-gray-100 px-4 py-2">
+            <div class="flex items-center gap-3 text-[10px] text-gray-400">
+                <span><kbd class="rounded border border-gray-200 px-1 py-0.5 font-medium">↑↓</kbd> {{ 'search.hint_navigate'|trans }}</span>
+                <span><kbd class="rounded border border-gray-200 px-1 py-0.5 font-medium">↵</kbd> {{ 'search.hint_open'|trans }}</span>
+            </div>
+        </div>
+    </div>
+</div>

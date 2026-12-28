@@ -1,0 +1,27 @@
+{#
+    Dropdown menu – Alpine.js powered.
+
+    Usage:
+        {% embed 'components/dropdown.html.twig' with { label: 'Actions' } %}
+            {% block dropdown_items %}
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">{{ 'common.edit'|trans }}</a>
+                <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">{{ 'common.delete'|trans }}</a>
+            {% endblock %}
+        {% endembed %}
+
+    Optional `width`: the panel's width utility (default `w-48`); a wider one for longer
+    (e.g. Russian) item labels, which otherwise wrap.
+#}
+
+<div x-data="{ open: false }" class="relative">
+    <button @click="open = !open" type="button"
+            class="inline-flex items-center gap-1 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+        {{ label|default('common.actions'|trans) }}
+        <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+    </button>
+    <div x-show="open" x-transition @click.away="open = false"
+         class="absolute right-0 z-10 mt-2 {{ width|default('w-48') }} rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5"
+         style="display: none;">
+        {% block dropdown_items %}{% endblock %}
+    </div>
+</div>

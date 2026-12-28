@@ -1,0 +1,112 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'admin.ns_group.title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'admin.ns_group.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'admin.ns_group.title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+{% if groups is not empty %}
+    {% from 'components/button.html.twig' import button_link %}
+    {{ button_link('admin.ns_group.create_title'|trans, path('admin_ns_group_create'), 'primary', 'default') }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if groups is empty %}
+    {% include 'components/empty_state.html.twig' with {
+        icon: 'globe',
+        message: 'admin.ns_group.empty'|trans,
+        hint: 'admin.ns_group.empty_hint'|trans,
+        action_label: 'admin.ns_group.create'|trans,
+        action_url: path('admin_ns_group_create'),
+        centered: true,
+    } %}
+{% else %}
+    <div class="mt-2 flow-root">
+        <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+            <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'common.name'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_group.slug'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_group.servers'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'admin.ns_group.status'|trans }}</th>
+                            <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        {% for group in groups %}
+                        <tr class="hover:bg-gray-50/50">
+                            <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm font-medium text-gray-900">
+                                <a href="{{ path('admin_ns_group_edit', { slug: group.slug }) }}" class="hover:text-nimisto-600">{{ group.name }}</a>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ group.slug }}</td>
+                            <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ group.server_count }}</td>
+                            <td class="whitespace-nowrap px-3 py-3">
+                                {% if group.is_active %}
+                                    {% include 'components/badge.html.twig' with { status: 'active' } %}
+                                {% else %}
+                                    {% include 'components/badge.html.twig' with { label: 'status.suspended'|trans, variant: 'neutral' } %}
+                                {% endif %}
+                            </td>
+                            <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                <div class="flex justify-end">
+                                    <button type="button"
+                                            popovertarget="ns-group-menu-{{ group.slug }}"
+                                            style="anchor-name: --ns-group-anchor-{{ group.slug }}"
+                                            class="flex items-center rounded-full text-gray-400 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                        <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                        <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM11.5 15.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="ns-group-menu-{{ group.slug }}"
+                                     popover x-data
+                                     style="position-anchor: --ns-group-anchor-{{ group.slug }}; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0 0;"
+                                     class="w-56 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+                                    <a href="{{ path('admin_ns_group_edit', { slug: group.slug }) }}"
+                                       class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                        {{ 'common.edit'|trans }}
+                                    </a>
+                                    <div class="my-1 border-t border-gray-100"></div>
+                                    <button type="button"
+                                            popovertarget="ns-group-menu-{{ group.slug }}" popovertargetaction="hide"
+                                            @click="$dispatch('open-modal', 'delete-group-{{ group.slug }}')"
+                                            class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                        {{ 'common.delete'|trans }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% for group in groups %}
+        {% include 'components/confirm_dialog.html.twig' with {
+            id: 'delete-group-' ~ group.slug,
+            title: 'admin.ns_group.confirm_delete_title'|trans,
+            message: 'admin.ns_group.confirm_delete'|trans({ '%name%': group.name }),
+            confirm_text: group.slug,
+            action_url: path('admin_ns_group_delete', { slug: group.slug }),
+            action_label: 'common.delete'|trans,
+            csrf_token_id: 'ns_group_delete_' ~ group.slug,
+        } %}
+    {% endfor %}
+{% endif %}
+{% endblock %}

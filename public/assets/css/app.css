@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@source "../js";
+@source "../../../templates";
+
+@theme {
+  /* The blue of links, buttons and focus rings. The logo has blues of its own: tools/brand/logo/kit.mjs. */
+  --color-nimisto-50: #e6f0ff;
+  --color-nimisto-100: #b3d1ff;
+  --color-nimisto-200: #80b3ff;
+  --color-nimisto-300: #4d94ff;
+  --color-nimisto-400: #1a75ff;
+  --color-nimisto-500: #0066ff;
+  --color-nimisto-600: #0052cc;
+  --color-nimisto-700: #003d99;
+  --color-nimisto-800: #002966;
+  --color-nimisto-900: #001433;
+
+  --color-surface-800: #161822;
+  --color-surface-900: #0f1117;
+  --color-surface-950: #0a0b0f;
+
+  /* The panel links fonts.css from layouts/base.html.twig; without that stylesheet
+     this declaration falls through to the platform UI font. --default-font-family is set because Tailwind's preflight reads
+     that one for html/body and falls back to its own stack when undefined. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --default-font-family: var(--font-sans);
+}
+

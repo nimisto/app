@@ -1,0 +1,331 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ server ? 'admin.ns_server.edit_title'|trans : 'admin.ns_server.create_title'|trans }}{% endblock %}
+
+{% block page_title %}{{ server ? 'admin.ns_server.edit_title'|trans : 'admin.ns_server.create_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'admin.ns_server.title'|trans, url: path('admin_ns_server_list') },
+            { label: server ? 'common.edit'|trans : 'common.create'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+{% set is_master_checked = form.is_master is defined ? form.is_master : (server ? server.is_master|default(false) : false) %}
+<form method="post" action="{{ server ? path('admin_ns_server_update', { publicId: public_id('ns_server', server.id) }) : path('admin_ns_server_store') }}" x-data="{ submitting: false, action: 'save', isMaster: {{ is_master_checked ? 'true' : 'false' }} }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('ns_server') }}">
+    <input type="hidden" name="action" value="save" x-model="action">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Details section #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.ns_server.details'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.ns_server.details_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+                {# Name #}
+                {% set name_value = form.name is defined ? form.name : (server ? server.name : '') %}
+                {% set name_error = errors.name is defined ? errors.name|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'common.name'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="name" name="name" value="{{ name_value }}" required maxlength="255"
+                               placeholder="{{ 'admin.ns_server.name_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ name_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if name_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ name_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Hostname #}
+                {% set hostname_value = form.hostname is defined ? form.hostname : (server ? server.hostname : '') %}
+                {% set hostname_error = errors.hostname is defined ? errors.hostname|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="hostname" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'admin.ns_server.hostname'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="hostname" name="hostname" value="{{ hostname_value }}" required maxlength="255"
+                               placeholder="{{ 'admin.ns_server.hostname_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ hostname_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if hostname_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ hostname_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# IPv4 address #}
+                {% set ip_value = form.ip_address is defined ? form.ip_address : (server ? server.ip_address : '') %}
+                {% set ip_error = errors.ip_address is defined ? errors.ip_address|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="ip_address" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'admin.ns_server.ipv4_address'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="ip_address" name="ip_address" value="{{ ip_value }}" required maxlength="45"
+                               placeholder="{{ 'admin.ns_server.ip_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ ip_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-xs sm:text-sm/6">
+                        {% if ip_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ ip_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# IPv6 address (optional) #}
+                {% set ipv6_value = form.ipv6_address is defined ? form.ipv6_address : (server ? server.ipv6_address|default('') : '') %}
+                {% set ipv6_error = errors.ipv6_address is defined ? errors.ipv6_address|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="ipv6_address" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'admin.ns_server.ipv6_address'|trans }}
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="ipv6_address" name="ipv6_address" value="{{ ipv6_value }}" maxlength="45"
+                               placeholder="{{ 'admin.ns_server.ipv6_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ ipv6_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-xs sm:text-sm/6">
+                        {% if ipv6_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ ipv6_error }}</p>
+                        {% else %}
+                            <p class="mt-2 text-sm/6 text-gray-500">{{ 'admin.ns_server.ipv6_hint'|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Location #}
+                {% set location_value = form.location is defined ? form.location : (server ? server.location|default('') : '') %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="location" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.ns_server.location'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="location" name="location" value="{{ location_value }}" maxlength="100"
+                               placeholder="{{ 'admin.ns_server.location_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-xs sm:text-sm/6">
+                    </div>
+                </div>
+
+                {# Sort order – decides the NS list order and the SOA MNAME #}
+                {% set sort_order_value = form.sort_order is defined ? form.sort_order : (server ? server.sort_order|default(0) : 0) %}
+                {% set sort_order_error = errors.sort_order is defined ? errors.sort_order|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="sort_order" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.ns_server.sort_order'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="number" id="sort_order" name="sort_order" value="{{ sort_order_value }}" min="0" max="9999" step="1"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ sort_order_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-[8rem] sm:text-sm/6">
+                        {% if sort_order_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ sort_order_error }}</p>
+                        {% else %}
+                            <p class="mt-2 text-sm/6 text-gray-500">{{ 'admin.ns_server.sort_order_hint'|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Active checkbox #}
+                {% set is_active_checked = form.is_active is defined ? form.is_active : (server ? server.is_active : true) %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.ns_server.is_active'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="hidden" name="is_active" value="0">
+                        <div class="flex gap-3">
+                            <div class="flex h-6 shrink-0 items-center">
+                                <div class="group grid size-4 grid-cols-1">
+                                    <input id="is_active" type="checkbox" name="is_active" value="1"
+                                           {{ is_active_checked ? 'checked' : '' }}
+                                           class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                    <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                        <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-sm/6">
+                                <label for="is_active" class="font-medium text-gray-900">{{ 'admin.ns_server.is_active_label'|trans }}</label>
+                                <p class="text-gray-500">{{ 'admin.ns_server.is_active_description'|trans }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Master server checkbox #}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.ns_server.is_master'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="hidden" name="is_master" value="0">
+                        <div class="flex gap-3">
+                            <div class="flex h-6 shrink-0 items-center">
+                                <div class="group grid size-4 grid-cols-1">
+                                    <input id="is_master" type="checkbox" name="is_master" value="1"
+                                           x-model="isMaster"
+                                           {{ is_master_checked ? 'checked' : '' }}
+                                           class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                    <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                        <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-sm/6">
+                                <label for="is_master" class="font-medium text-gray-900">{{ 'admin.ns_server.is_master_label'|trans }}</label>
+                                <p class="text-gray-500">{{ 'admin.ns_server.is_master_description'|trans }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {# API settings section #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.ns_server.api_settings'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.ns_server.api_settings_description'|trans }}</p>
+
+            {# Per-row sm:border-t (instead of divide-y) so x-show-hidden rows do
+               not leave a phantom border; the box bottom is closed by sm:border-b. #}
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:border-b sm:border-gray-200">
+
+                {# Master note: API settings inherited from the panel config #}
+                <div x-show="isMaster" x-cloak class="sm:border-t sm:border-gray-200 sm:py-4">
+                    <p class="text-sm/6 text-gray-600">{{ 'admin.ns_server.api_settings_master_note'|trans }}</p>
+                </div>
+
+                {# API URL #}
+                {% set api_url_value = form.api_url is defined ? form.api_url : (server ? server.api_url : '') %}
+                {% set api_url_error = errors.api_url is defined ? errors.api_url|trans : '' %}
+                <div x-show="!isMaster" x-cloak class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:py-4">
+                    <label for="api_url" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'admin.ns_server.api_url'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="api_url" name="api_url" value="{{ api_url_value }}" :required="!isMaster" maxlength="512"
+                               placeholder="{{ 'admin.ns_server.api_url_placeholder'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ api_url_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if api_url_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ api_url_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Certificate pin #}
+                {% set api_tls_pin_value = form.api_tls_pin is defined ? form.api_tls_pin : (server ? server.api_tls_pin : '') %}
+                {% set api_tls_pin_error = errors.api_tls_pin is defined ? errors.api_tls_pin|trans : '' %}
+                <div x-show="!isMaster" x-cloak class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:py-4">
+                    <label for="api_tls_pin" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.ns_server.api_tls_pin'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="api_tls_pin" name="api_tls_pin" value="{{ api_tls_pin_value }}" autocomplete="off" maxlength="64"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ api_tls_pin_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if api_tls_pin_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ api_tls_pin_error }}</p>
+                        {% endif %}
+                        <p class="mt-2 text-sm/6 text-gray-500">{{ 'admin.ns_server.api_tls_pin_hint'|trans }}</p>
+                    </div>
+                </div>
+
+                {# API Key #}
+                {% set api_key_value = form.api_key is defined ? form.api_key : '' %}
+                {% set api_key_error = errors.api_key is defined ? errors.api_key|trans : '' %}
+                <div x-show="!isMaster" x-cloak class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:border-t sm:border-gray-200 sm:py-4">
+                    <label for="api_key" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'admin.ns_server.api_key'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" id="api_key" name="api_key" value="{{ api_key_value }}" autocomplete="off" {% if not server %}:required="!isMaster"{% endif %} maxlength="255"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 outline-1 -outline-offset-1 {{ api_key_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:max-w-md sm:text-sm/6">
+                        {% if api_key_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ api_key_error }}</p>
+                        {% elseif server %}
+                            <p class="mt-2 text-sm/6 text-gray-500">{{ 'admin.ns_server.api_key_keep'|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Last automated health check #}
+                {% if server %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-center sm:gap-4 sm:border-t sm:border-gray-200 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.ns_server.health'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% if server.health_status == 'ok' %}
+                            {% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_ok'|trans, variant: 'success' } %}
+                        {% elseif server.health_status == 'error' %}
+                            {% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_error'|trans, variant: 'danger' } %}
+                        {% else %}
+                            {% include 'components/badge.html.twig' with { label: 'admin.ns_server.health_unknown'|trans, variant: 'neutral' } %}
+                        {% endif %}
+                        <p class="mt-2 text-sm text-gray-500">
+                            {% if server.health_checked_at %}
+                                {{ 'admin.ns_server.health_checked_at'|trans({ '%time%': server.health_checked_at|date('Y-m-d H:i') ~ ' UTC' }) }}
+                            {% else %}
+                                {{ 'admin.ns_server.health_never_checked'|trans }}
+                            {% endif %}
+                        </p>
+                        {% if server.health_status == 'error' and server.health_error %}
+                            <p class="mt-1 text-sm text-red-600">{{ server.health_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {# Test connection #}
+                {% if server %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-center sm:gap-4 sm:border-t sm:border-gray-200 sm:py-4" x-data="{ testing: false, result: null }">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.ns_server.test_connection'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <button type="button"
+                                @click="testing = true; result = null; fetch('{{ path('admin_ns_server_test', { publicId: public_id('ns_server', server.id) }) }}', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ _csrf_token: '{{ csrf_token('admin_ns_server_test') }}' }) }).then(r => r.json()).then(data => { result = data; testing = false; }).catch(() => { result = { success: false, error: 'Request failed' }; testing = false; })"
+                                :disabled="testing"
+                                class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50">
+                            <span x-show="!testing">{{ 'admin.ns_server.test_connection'|trans }}</span>
+                            <span x-show="testing" x-cloak>{{ 'common.loading'|trans }}</span>
+                        </button>
+                        <div x-show="result" x-cloak class="mt-2">
+                            <template x-if="result && result.success">
+                                <p class="text-sm text-green-600">
+                                    {{ 'admin.ns_server.test_success'|trans }} –
+                                    <span x-text="result.daemon_type"></span>
+                                    <span x-text="result.version"></span>
+                                </p>
+                            </template>
+                            <template x-if="result && !result.success">
+                                <p class="text-sm text-red-600">
+                                    {{ 'admin.ns_server.test_failed'|trans }}:
+                                    <span x-text="result.error"></span>
+                                </p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-6">
+        <a href="{{ path('admin_ns_server_list') }}" class="text-sm/6 font-semibold text-gray-900">{{ 'common.cancel'|trans }}</a>
+        <button type="submit" @click="action = 'save'" :disabled="submitting"
+                class="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none">
+            <span x-show="!submitting">{{ 'common.save'|trans }}</span>
+            <span x-show="submitting" x-cloak class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                {{ 'common.loading'|trans }}
+            </span>
+        </button>
+        <button type="submit" @click="action = 'save_and_close'" :disabled="submitting"
+                class="inline-flex items-center justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:pointer-events-none">
+            <span x-show="!submitting">{{ 'common.save_and_close'|trans }}</span>
+            <span x-show="submitting" x-cloak class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                {{ 'common.loading'|trans }}
+            </span>
+        </button>
+    </div>
+</form>
+{% endblock %}

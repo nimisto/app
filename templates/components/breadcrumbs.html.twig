@@ -1,0 +1,139 @@
+{#
+    Breadcrumb navigation – displayed in the sticky header bar.
+    Dashboard (home) is always prepended as the first item.
+
+    Mobile (< sm): icon-only, icons resolved automatically from item URL.
+    Desktop (≥ sm): full text labels.
+
+    Usage:
+        {% include 'components/breadcrumbs.html.twig' with {
+            items: [
+                { label: 'nav.zones'|trans, url: path('zone_list') },
+                { label: zone.name },
+            ]
+        } %}
+#}
+
+{% set all_items = [{ label: 'nav.dashboard'|trans, url: path('app_dashboard'), home: true }] %}
+{% if items is defined and items|length > 0 %}
+    {% set all_items = all_items|merge(items) %}
+{% endif %}
+
+{# Terminal item is a sub-page (vs the section listing itself) when the breadcrumb
+   has more than one provided item, OR the current page is the dashboard itself
+   (which would otherwise duplicate the prepended home icon). In those cases the
+   icon must NOT mirror the parent's section icon – render a generic leaf icon. #}
+{% set has_intermediate = items|default([])|length > 1 %}
+{% set on_home = app.request.pathinfo == path('app_dashboard') %}
+
+<nav class="flex items-center gap-x-2 text-sm" aria-label="Breadcrumb">
+    {% for item in all_items %}
+        {% set is_terminal_leaf = loop.last and item.url is not defined and (has_intermediate or on_home) %}
+        {% set icon_url = item.url|default(app.request.pathinfo) %}
+
+        {% if not loop.last %}
+            {% if item.home is defined and item.home %}
+                <a href="{{ item.url }}" class="text-gray-400 hover:text-gray-500" aria-label="{{ item.label }}">
+                    {{ _self.icon_home() }}
+                    <span class="sr-only">{{ item.label }}</span>
+                </a>
+            {% elseif item.url is defined %}
+                <a href="{{ item.url }}" class="flex items-center text-gray-500 hover:text-gray-700" aria-label="{{ item.label }}">
+                    <span class="sm:hidden text-gray-400">{{ _self.icon_for_url(icon_url) }}</span>
+                    <span class="hidden sm:inline">{{ item.label }}</span>
+                </a>
+            {% else %}
+                <span class="flex items-center text-gray-500" aria-label="{{ item.label }}">
+                    <span class="sm:hidden text-gray-400">{{ _self.icon_for_url(icon_url) }}</span>
+                    <span class="hidden sm:inline">{{ item.label }}</span>
+                </span>
+            {% endif %}
+            <svg class="size-4 shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+        {% else %}
+            <span class="flex items-center font-medium text-gray-700" aria-current="page" aria-label="{{ item.label }}">
+                <span class="sm:hidden">{% if is_terminal_leaf %}{{ _self.icon_document() }}{% else %}{{ _self.icon_for_url(icon_url) }}{% endif %}</span>
+                <span class="hidden sm:inline">{{ item.label }}</span>
+            </span>
+        {% endif %}
+    {% endfor %}
+</nav>
+
+{# --- URL → icon dispatcher --- #}
+
+{% macro icon_for_url(url) %}
+    {# Strip query string and locale prefix so matching works regardless of locale or query parameters. #}
+    {% set path = url|split('?')|first %}
+    {% if path matches '#^/[a-z]{2}/#' %}
+        {% set path = path|slice(3) %}
+    {% endif %}
+    {%- if path starts with '/zones' -%}{{ _self.icon_globe() }}
+    {%- elseif path starts with '/settings/profile' -%}{{ _self.icon_user() }}
+    {%- elseif path starts with '/settings/api-keys' -%}{{ _self.icon_key() }}
+    {%- elseif path starts with '/settings/api-logs' -%}{{ _self.icon_api_log() }}
+    {%- elseif path starts with '/settings/webhooks' -%}{{ _self.icon_signal() }}
+    {%- elseif path starts with '/settings/security' -%}{{ _self.icon_shield() }}
+    {%- elseif path starts with '/settings/notifications' -%}{{ _self.icon_bell() }}
+    {%- elseif path starts with '/settings/activity' -%}{{ _self.icon_activity() }}
+    {%- elseif path starts with '/settings/ns-aliases' -%}{{ _self.icon_arrows_right_left() }}
+    {%- elseif path starts with '/admin/settings' -%}{{ _self.icon_settings() }}
+    {%- elseif path starts with '/admin/users' -%}{{ _self.icon_users() }}
+    {%- elseif path starts with '/admin/user-groups' -%}{{ _self.icon_user_group() }}
+    {%- elseif path starts with '/admin/ns-groups' -%}{{ _self.icon_folder() }}
+    {%- elseif path starts with '/admin/ns-servers' -%}{{ _self.icon_server() }}
+    {%- elseif path starts with '/admin/blacklist' -%}{{ _self.icon_ban() }}
+    {%- elseif path starts with '/admin/audit-log' -%}{{ _self.icon_clipboard() }}
+    {%- elseif path starts with '/admin/problems' -%}{{ _self.icon_document() }}
+    {%- elseif path starts with '/admin/analytics' -%}{{ _self.icon_chart() }}
+    {%- elseif path starts with '/admin' -%}{{ _self.icon_settings() }}
+    {%- elseif path starts with '/dashboard' -%}{{ _self.icon_home() }}
+    {%- elseif path starts with '/notifications' -%}{{ _self.icon_bell() }}
+    {%- else -%}{{ _self.icon_document() }}
+    {%- endif -%}
+{% endmacro %}
+
+{# --- Icon library (Heroicons, size-5 to match breadcrumb height) --- #}
+
+{% macro icon_home() %}<svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clip-rule="evenodd" /></svg>{% endmacro %}
+
+{% macro icon_globe() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>{% endmacro %}
+
+
+{% macro icon_document() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>{% endmacro %}
+
+{% macro icon_user() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>{% endmacro %}
+
+{% macro icon_key() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" /></svg>{% endmacro %}
+
+{% macro icon_signal() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 0 0 4.5 9.75v7.5a2.25 2.25 0 0 0 2.25 2.25h7.5a2.25 2.25 0 0 0 2.25-2.25v-7.5a2.25 2.25 0 0 0-2.25-2.25h-.75m0-3-3-3m0 0-3 3m3-3v11.25m6-2.25h.75a2.25 2.25 0 0 1 2.25 2.25v7.5a2.25 2.25 0 0 1-2.25 2.25h-7.5a2.25 2.25 0 0 1-2.25-2.25v-.75" /></svg>{% endmacro %}
+
+{% macro icon_shield() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>{% endmacro %}
+
+{% macro icon_users() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>{% endmacro %}
+
+
+{% macro icon_server() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" /></svg>{% endmacro %}
+
+{% macro icon_ban() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>{% endmacro %}
+
+{% macro icon_clipboard() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15a2.25 2.25 0 012.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg>{% endmacro %}
+
+{% macro icon_bell() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>{% endmacro %}
+
+{% macro icon_activity() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>{% endmacro %}
+
+{% macro icon_api_log() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" /></svg>{% endmacro %}
+
+{% macro icon_chart() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>{% endmacro %}
+
+{% macro icon_settings() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>{% endmacro %}
+
+
+
+{% macro icon_user_group() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>{% endmacro %}
+
+
+{% macro icon_folder() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" /></svg>{% endmacro %}
+
+{% macro icon_arrows_right_left() %}<svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>{% endmacro %}
+
+

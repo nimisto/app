@@ -1,0 +1,64 @@
+monolog:
+    channels:
+        - deprecation
+        # One line per outgoing email (EmailService::send) and per lost contact-form
+        # submission; persisted in prod by the `mail` handler below.
+        - mail
+
+when@dev:
+    monolog:
+        handlers:
+            main:
+                type: rotating_file
+                path: '%kernel.logs_dir%/app.log'
+                level: debug
+                max_files: 30
+                channels: ['!event']
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ['!event', '!doctrine', '!console']
+
+when@test:
+    monolog:
+        handlers:
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                channels: ['!event']
+            nested:
+                type: stream
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                level: debug
+
+when@prod:
+    monolog:
+        handlers:
+            main:
+                type: rotating_file
+                path: '%kernel.logs_dir%/app.log'
+                level: error
+                max_files: 30
+                # The mail channel carries recipient addresses; it stays in mail.log.
+                channels: ['!mail']
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ['!event', '!doctrine', '!mail']
+            # The main handler keeps only errors; this one keeps the full send log.
+            mail:
+                type: rotating_file
+                path: '%kernel.logs_dir%/mail.log'
+                level: info
+                max_files: 30
+                channels: [mail]
+                # A console command run by hand as root may create the day's file;
+                # php-fpm (www-data) must still be able to append to it.
+                file_permission: 0o666
+            deprecation:
+                type: stream
+                channels: [deprecation]
+                path: php://stderr
+                formatter: monolog.formatter.json

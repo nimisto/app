@@ -1,0 +1,36 @@
+# Only what the images need. Everything else stays out, local secrets first.
+# deploy/ holds the .env, certificates and database dumps of an installation.
+deploy
+**/.env.local
+**/.env.*.local
+.env.local.php
+.env.test
+.env.prod
+**/.DS_Store
+**/*.pem
+.git
+.github
+.gitignore
+.gitlab-ci.yml
+.idea
+.vscode
+.editorconfig
+.phpunit.cache
+AGENTS.md
+artifacts
+docs
+maintenance
+node_modules
+backups
+phpdoc.dist.xml
+phpstan*.neon
+phpunit*.xml
+playwright-report
+reports
+scripts
+storage
+test-results
+tests
+tools
+var
+vendor

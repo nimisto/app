@@ -1,0 +1,24 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ 'email.ns_server_health.subject'|trans({'%count%': down_servers|length}, 'emails', locale) }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ 'email.ns_server_health.heading'|trans({}, 'emails', locale) }}</h1>
+    <p class="email-text">{{ 'email.ns_server_health.intro'|trans({'%count%': down_servers|length, '%date%': checked_at}, 'emails', locale) }}</p>
+
+    {% for item in down_servers %}
+        <div style="background: #1a1c24; border: 1px solid rgba(239,68,68,0.35); border-radius: 8px; padding: 16px; margin: 16px 0;">
+            <p style="color: #f87171; font-size: 14px; font-weight: 600; margin: 0 0 4px 0;">{{ item.server.name }}</p>
+            <p style="color: #9ca3af; font-size: 13px; margin: 0 0 8px 0;">{{ item.server.hostname }} <span style="color: #6b7280;">({{ item.server.ip_address }})</span></p>
+            <p class="email-code" style="color: #d1d5db; font-size: 13px; font-family: monospace; margin: 2px 0; word-break: break-word; overflow-wrap: anywhere;">{{ item.error }}</p>
+            <p style="color: #6b7280; font-size: 12px; margin: 6px 0 0 0;">{{ 'email.ns_server_health.failures'|trans({'%count%': item.consecutive_failures}, 'emails', locale) }}</p>
+        </div>
+    {% endfor %}
+
+    <p class="email-text-small">{{ 'email.ns_server_health.how_to'|trans({}, 'emails', locale) }}</p>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.common.alert_reason'|trans({}, 'emails', locale) }}{% endblock %}
+
+{# Addressed to the operator: no customer footer. #}
+{% block footer %}{% endblock %}

@@ -1,0 +1,478 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.security_title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'settings.security_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'nav.security'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+{% from 'components/input.html.twig' import password_toggle %}
+<div class="space-y-10 sm:space-y-10"
+     x-data="{
+         showSetupModal: false,
+         showRecoveryModal: {{ recovery_codes is not null ? 'true' : 'false' }},
+         showPasswordConfirm: false,
+         copied: false,
+         codesCopied: false,
+         newPassword: '',
+         confirmPassword: '',
+         get passwordsMismatch() { return this.newPassword !== '' && this.confirmPassword !== '' && this.newPassword !== this.confirmPassword; }
+     }">
+    {# Change Password section #}
+    <form method="post" action="{{ path('security_settings') }}" id="password-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('change_password') }}">
+
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'settings.change_password'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.change_password_description'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+                {# Current Password #}
+                {% set current_error = errors.current_password is defined ? errors.current_password|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="current_password" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.current_password'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <div class="relative sm:max-w-md" x-data="{ show: false }">
+                            <input :type="show ? 'text' : 'password'" id="current_password" name="current_password" required
+                                   autocomplete="current-password"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 pr-10 text-gray-900 outline-1 -outline-offset-1 {{ current_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6">
+                            {{ password_toggle() }}
+                        </div>
+                        {% if current_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ current_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# New Password #}
+                {% set new_error = errors.new_password is defined ? errors.new_password|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="new_password" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.new_password'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <div class="relative sm:max-w-md" x-data="{ show: false }">
+                            <input :type="show ? 'text' : 'password'" id="new_password" name="new_password" required
+                                   autocomplete="new-password" x-model="newPassword"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 pr-10 text-gray-900 outline-1 -outline-offset-1 {{ new_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6">
+                            {{ password_toggle() }}
+                        </div>
+                        {% if new_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ new_error }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Confirm Password #}
+                {% set confirm_error = errors.confirm_password is defined ? errors.confirm_password|trans : '' %}
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="confirm_password" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">
+                        {{ 'settings.confirm_password'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <div class="relative sm:max-w-md" x-data="{ show: false }">
+                            <input :type="show ? 'text' : 'password'" id="confirm_password" name="confirm_password" required
+                                   autocomplete="new-password" x-model="confirmPassword"
+                                   class="block w-full rounded-md bg-white px-3 py-1.5 pr-10 text-gray-900 outline-1 -outline-offset-1 {{ confirm_error ? 'outline-red-300 focus:outline-red-500' : 'outline-gray-300 focus:outline-nimisto-600' }} placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6"
+                                   :class="passwordsMismatch ? 'outline-red-300 focus:outline-red-500' : ''">
+                            {{ password_toggle() }}
+                        </div>
+                        {% if confirm_error %}
+                            <p class="mt-2 text-sm/6 text-red-600">{{ confirm_error }}</p>
+                        {% endif %}
+                        <p x-show="passwordsMismatch" x-cloak class="mt-2 text-sm/6 text-red-600">{{ 'auth.passwords_do_not_match'|trans }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-end">
+            <button type="button"
+                    @click="passwordsMismatch ? document.getElementById('confirm_password').focus() : showPasswordConfirm = true"
+                    :class="passwordsMismatch ? 'opacity-50' : ''"
+                    class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                {{ 'settings.change_password'|trans }}
+            </button>
+        </div>
+    </form>
+
+    {# Password Change Confirmation Modal #}
+    <div x-show="showPasswordConfirm"
+         x-cloak
+         class="fixed inset-0 z-50"
+         style="display: none;"
+         @keydown.escape.window="showPasswordConfirm = false">
+        <div x-show="showPasswordConfirm"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-gray-500/75"
+             @click="showPasswordConfirm = false"></div>
+        <div class="fixed inset-0 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div x-show="showPasswordConfirm"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-lg sm:p-6"
+                     @click.away="showPasswordConfirm = false">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex size-12 shrink-0 items-center justify-center rounded-full bg-yellow-100 sm:mx-0 sm:size-10">
+                            <svg class="size-6 text-yellow-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-base font-semibold text-gray-900">{{ 'settings.confirm_password_change_title'|trans }}</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">{{ 'settings.confirm_password_change_message'|trans }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 sm:mt-4 sm:ml-10 sm:flex sm:pl-4">
+                        <button type="button"
+                                @click="showPasswordConfirm = false; if (!passwordsMismatch) document.getElementById('password-form').submit();"
+                                class="inline-flex w-full justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 sm:w-auto">
+                            {{ 'settings.change_password'|trans }}
+                        </button>
+                        <button @click="showPasswordConfirm = false" type="button"
+                                class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto">
+                            {{ 'common.cancel'|trans }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Two-Factor Authentication section #}
+    <div>
+        <h2 class="text-base/7 font-semibold text-gray-900">{{ 'two_factor.title'|trans }}</h2>
+        <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'two_factor.description'|trans }}</p>
+
+        <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+
+            {# Status row #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-center sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900">{{ 'two_factor.status'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    {% if two_factor_enabled %}
+                        <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+                            {{ 'two_factor.status_enabled'|trans }}
+                        </span>
+                    {% else %}
+                        <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+                            {{ 'two_factor.status_disabled'|trans }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if two_factor_enabled %}
+            {# Recovery codes row #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'two_factor.recovery_codes'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <p class="text-sm/6 text-gray-500">{{ 'two_factor.recovery_codes_info'|trans({'%count%': recovery_code_count}) }}</p>
+                    <button type="button" @click="$dispatch('open-modal', 'regenerate-codes')" class="mt-3 rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        {{ 'two_factor.regenerate_codes'|trans }}
+                    </button>
+                </div>
+            </div>
+            {% else %}
+            {# Description when disabled #}
+            <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                <div class="text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'two_factor.about'|trans }}</div>
+                <div class="mt-2 sm:col-span-2 sm:mt-0">
+                    <p class="text-sm/6 text-gray-500">{{ 'two_factor.not_enabled_description'|trans }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {# Action button at bottom #}
+        <div class="mt-6 flex items-center justify-end gap-x-6">
+            {% if two_factor_enabled %}
+                <button type="button"
+                        @click="$dispatch('open-modal', 'disable-2fa')"
+                        class="inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                    {{ 'two_factor.disable_full'|trans }}
+                </button>
+            {% else %}
+                <button type="button"
+                        @click="showSetupModal = true"
+                        class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                    {{ 'two_factor.enable'|trans }}
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Delete Account section #}
+    {% if not app.user.admin %}
+    <div>
+        <h2 class="text-base/7 font-semibold text-red-600">{{ 'settings.delete_account.title'|trans }}</h2>
+        <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'settings.delete_account.description'|trans }}</p>
+
+        <div class="mt-6 border-t border-gray-200 pt-6">
+            <div class="rounded-lg bg-red-50 p-4">
+                <div class="flex">
+                    <div class="shrink-0">
+                        <svg class="size-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-700">{{ 'settings.delete_account.warning'|trans }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+                <button type="button"
+                        @click="$dispatch('open-modal', 'delete-account')"
+                        class="inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                    {{ 'settings.delete_account.button'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {# Delete Account Confirmation Modal #}
+    {% include 'components/confirm_dialog.html.twig' with {
+        id: 'delete-account',
+        title: 'settings.delete_account.confirm_title'|trans,
+        message: 'settings.delete_account.confirm_message'|trans,
+        confirm_text: app.user.email,
+        action_url: path('settings_delete_account'),
+        action_label: 'settings.delete_account.button'|trans,
+        csrf_token_id: 'delete-account',
+    } %}
+    {% endif %}
+
+    {# Disable 2FA Confirmation Modal #}
+    {% if two_factor_enabled %}
+        {% include 'components/confirm_action.html.twig' with {
+            id: 'disable-2fa',
+            title: 'two_factor.confirm_disable_title'|trans,
+            message: 'two_factor.confirm_disable'|trans,
+            action_url: path('settings_two_factor_disable'),
+            action_label: 'two_factor.disable'|trans,
+            csrf_token_id: 'two_factor_disable',
+            destructive: true,
+            ask_password: true,
+        } %}
+        {% include 'components/confirm_action.html.twig' with {
+            id: 'regenerate-codes',
+            title: 'two_factor.regenerate_codes'|trans,
+            message: 'two_factor.confirm_regenerate'|trans,
+            action_url: path('settings_two_factor_regenerate'),
+            action_label: 'two_factor.regenerate_codes'|trans,
+            csrf_token_id: 'two_factor_regenerate',
+            variant: 'info',
+            ask_password: true,
+        } %}
+    {% endif %}
+
+    {# 2FA Setup Modal #}
+    {% if not two_factor_enabled and two_factor_secret %}
+    <div x-show="showSetupModal"
+         x-cloak
+         class="fixed inset-0 z-50"
+         style="display: none;">
+        <div x-show="showSetupModal"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-gray-500/75"
+             @click="showSetupModal = false"></div>
+        <div class="fixed inset-0 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div x-show="showSetupModal"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     class="relative w-full max-w-lg rounded-lg bg-white shadow-xl max-h-[90vh] overflow-y-auto"
+                     @click.away="showSetupModal = false">
+            <div class="p-6">
+                <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                    <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                    </svg>
+                </div>
+                <div class="mt-3 text-center sm:mt-5">
+                    <h3 class="text-base font-semibold text-gray-900">{{ 'two_factor.setup_title'|trans }}</h3>
+                    <p class="mt-2 text-sm text-gray-500">{{ 'two_factor.setup_description'|trans }}</p>
+                </div>
+
+                <div class="mt-6 space-y-6">
+                    {# Step 1: Scan QR #}
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">{{ 'two_factor.step1_scan'|trans }}</h4>
+                        <p class="text-sm text-gray-600 mb-3">{{ 'two_factor.scan_description'|trans }}</p>
+                        <div class="flex justify-center p-4 bg-white rounded-lg">
+                            <div class="w-44 h-44">{{ two_factor_qr_svg|raw }}</div>
+                        </div>
+                    </div>
+
+                    {# Step 2: Manual entry #}
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">{{ 'two_factor.step2_manual'|trans }}</h4>
+                        <p class="text-sm text-gray-600 mb-2">{{ 'two_factor.manual_description'|trans }}</p>
+                        <div class="flex items-center gap-2">
+                            <code class="flex-1 rounded-md bg-gray-50 px-3 py-2 text-xs font-mono text-gray-900 select-all ring-1 ring-gray-200 break-all">{{ two_factor_secret }}</code>
+                            <button type="button"
+                                    data-copy-text="{{ two_factor_secret }}"
+                                    @click="navigator.clipboard.writeText($el.dataset.copyText); copied = true; setTimeout(() => copied = false, 2000)"
+                                    :title="copied ? '{{ 'two_factor.copied'|trans|e('js') }}' : '{{ 'two_factor.copy'|trans|e('js') }}'"
+                                    :aria-label="copied ? '{{ 'two_factor.copied'|trans|e('js') }}' : '{{ 'two_factor.copy'|trans|e('js') }}'"
+                                    class="inline-flex shrink-0 items-center justify-center rounded-md bg-white p-2 text-gray-700 shadow-sm ring-1 ring-gray-300 hover:bg-gray-50">
+                                <svg x-show="!copied" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" />
+                                </svg>
+                                <svg x-show="copied" x-cloak class="size-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    {# Step 3: Verify #}
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">{{ 'two_factor.step3_verify'|trans }}</h4>
+                        <p class="text-sm text-gray-600 mb-3">{{ 'two_factor.verify_description'|trans }}</p>
+
+                        <form method="post" action="{{ path('settings_two_factor_setup') }}" x-data="{ submitting: false }" @submit="submitting = true">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('two_factor_setup') }}">
+
+                            <div>
+                                <label for="code" class="block text-sm font-medium text-gray-700">{{ 'two_factor.verification_code'|trans }}</label>
+                                <div class="mt-2">
+                                    <input type="text" id="code" name="code" required
+                                           autocomplete="one-time-code"
+                                           placeholder="000000"
+                                           pattern="[0-9]{6}"
+                                           inputmode="numeric"
+                                           maxlength="6"
+                                           class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+                                </div>
+                            </div>
+
+                            <div class="mt-5 flex justify-center gap-3">
+                                <button type="button" @click="showSetupModal = false"
+                                        class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                                    {{ 'common.cancel'|trans }}
+                                </button>
+                                <button type="submit" :disabled="submitting"
+                                        class="inline-flex items-center justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 disabled:opacity-50 disabled:pointer-events-none">
+                                    <span x-show="!submitting">{{ 'two_factor.verify_and_enable'|trans }}</span>
+                                    <span x-show="submitting" x-cloak class="flex items-center">
+                                        <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        {{ 'common.loading'|trans }}
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {# Recovery Codes Modal #}
+    {% if recovery_codes %}
+    <div x-show="showRecoveryModal"
+         x-cloak
+         class="fixed inset-0 z-50"
+         style="display: none;">
+        <div x-show="showRecoveryModal"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-gray-500/75"></div>
+        <div class="fixed inset-0 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div x-show="showRecoveryModal"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                     x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                     class="relative w-full max-w-lg rounded-lg bg-white shadow-xl">
+                    <div class="p-6">
+                        <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-green-100">
+                            <svg class="size-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-base font-semibold text-gray-900">{{ 'two_factor.recovery_codes_title'|trans }}</h3>
+                            <p class="mt-2 text-sm text-gray-500">{{ 'two_factor.recovery_codes_description'|trans }}</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <div class="bg-amber-50 rounded-lg p-4 mb-4">
+                                <p class="text-sm text-amber-800">{{ 'two_factor.recovery_codes_warning'|trans }}</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2 bg-gray-100 rounded-lg p-4">
+                                {% for code in recovery_codes %}
+                                    <code class="text-sm font-mono text-gray-700 text-center">{{ code }}</code>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex justify-center gap-3">
+                            <button type="button"
+                                    data-copy-text="{{ recovery_codes|join("\n") }}"
+                                    @click="navigator.clipboard.writeText($el.dataset.copyText); codesCopied = true; setTimeout(() => codesCopied = false, 2000)"
+                                    class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                                <span x-text="codesCopied ? '{{ 'two_factor.codes_copied'|trans|e('js') }}' : '{{ 'two_factor.copy_codes'|trans|e('js') }}'"></span>
+                            </button>
+                            <button type="button"
+                                    @click="showRecoveryModal = false"
+                                    class="inline-flex justify-center rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-green-500">
+                                {{ 'two_factor.done'|trans }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

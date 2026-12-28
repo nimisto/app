@@ -1,0 +1,20 @@
+framework:
+    cache:
+        # Unique name of your app: used to compute stable namespaces for cache keys.
+        #prefix_seed: your_vendor_name/app_name
+
+        # The "app" cache stores to the filesystem by default.
+        # In production, Redis is used (see when@prod below).
+
+        pools:
+            # Content hashes of the asset files (App\Asset\FileVersionStrategy), keyed
+            # by path, mtime and size. `cache.system` is local to the release (no network
+            # round trip per asset URL) and is wiped with its var/cache on deploy.
+            cache.asset_version:
+                adapter: cache.system
+
+when@prod:
+    framework:
+        cache:
+            app: cache.adapter.redis
+            default_redis_provider: '%env(REDIS_URL)%'

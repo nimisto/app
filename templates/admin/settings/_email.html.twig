@@ -1,0 +1,176 @@
+<form method="post" action="{{ path('admin_settings_update', { section: 'email' }) }}" x-data="{ submitting: false }" @submit="submitting = true">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_settings') }}">
+
+    <div class="space-y-10 sm:space-y-10">
+        {# Email #}
+        <div>
+            <h2 class="text-base/7 font-semibold text-gray-900">{{ 'admin.settings.section_email'|trans }}</h2>
+            <p class="mt-1 max-w-2xl text-sm/6 text-gray-600">{{ 'admin.settings.section_email_desc'|trans }}</p>
+
+            <div class="mt-6 space-y-6 sm:space-y-0 sm:divide-y sm:divide-gray-200 sm:border-y sm:border-gray-200">
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_from_address" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_from_address'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="email" name="mailer_from_address" id="mailer_from_address" value="{{ settings['mailer.from_address'] }}" maxlength="255"
+                               placeholder="noreply@example.com"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_from_name" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_from_name'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="mailer_from_name" id="mailer_from_name" value="{{ settings['mailer.from_name'] }}" maxlength="100"
+                               placeholder="Nimisto"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_host" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_host'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="mailer_host" id="mailer_host" value="{{ settings['mailer.host'] }}" maxlength="255"
+                               placeholder="smtp.example.com"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_port" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_port'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="number" name="mailer_port" id="mailer_port" value="{{ settings['mailer.port'] }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-xs sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_encryption" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_encryption'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        {% set encryption_options = [
+                            { value: 'tls', label: 'admin.settings.mailer_encryption_tls'|trans },
+                            { value: 'ssl', label: 'admin.settings.mailer_encryption_ssl'|trans },
+                            { value: 'none', label: 'admin.settings.mailer_encryption_none'|trans },
+                        ] %}
+                        <div class="relative sm:max-w-xs" x-data="customSelect({ value: '{{ settings['mailer.encryption']|e('js') }}', options: {{ encryption_options|json_encode|e('html_attr') }} })">
+                            <input type="hidden" name="mailer_encryption" value="{{ settings['mailer.encryption']|default('tls') }}" :value="value">
+                            <button type="button" id="mailer_encryption" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || ' '"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                        <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'"
+                                              class="block truncate" x-text="option.label"></span>
+                                        <span x-show="String(option.value) === value"
+                                              :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'"
+                                              class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:gap-4 sm:py-4">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.settings.mailer_verify_peer'|trans }}</div>
+                    <div class="mt-4 sm:col-span-2 sm:mt-0">
+                        <div class="max-w-lg">
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="mailer_verify_peer" type="checkbox" name="mailer_verify_peer" value="1"
+                                               {% if settings['mailer.verify_peer'] == '1' %}checked{% endif %}
+                                               aria-describedby="mailer-verify-peer-description"
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600 forced-colors:appearance-auto">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-sm/6">
+                                    <label for="mailer_verify_peer" class="font-medium text-gray-900">{{ 'admin.settings.mailer_verify_peer_label'|trans }}</label>
+                                    <p id="mailer-verify-peer-description" class="text-gray-500">{{ 'admin.settings.mailer_verify_peer_desc'|trans }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_username" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_username'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="text" name="mailer_username" id="mailer_username" value="{{ settings['mailer.username'] }}" maxlength="255"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4">
+                    <label for="mailer_password" class="block text-sm/6 font-medium text-gray-900 sm:pt-1.5">{{ 'admin.settings.mailer_password'|trans }}</label>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <input type="password" name="mailer_password" id="mailer_password" value="" maxlength="255"
+                               placeholder="{{ 'admin.settings.mailer_password_hint'|trans }}"
+                               class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-nimisto-600 sm:max-w-md sm:text-sm/6">
+                    </div>
+                </div>
+
+                <div class="sm:grid sm:grid-cols-3 sm:items-center sm:gap-4 sm:py-4" x-data="{ testing: false }">
+                    <div class="text-sm/6 font-medium text-gray-900">{{ 'admin.settings.mailer_test'|trans }}</div>
+                    <div class="mt-2 sm:col-span-2 sm:mt-0">
+                        <button type="button"
+                                @click="
+                                    testing = true;
+                                    fetch('{{ path('admin_settings_test_smtp') }}', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                                        body: JSON.stringify({
+                                            _csrf_token: '{{ csrf_token('admin_test_smtp') }}',
+                                            host: document.getElementById('mailer_host').value,
+                                            port: document.getElementById('mailer_port').value,
+                                            encryption: document.querySelector('input[name=mailer_encryption]').value,
+                                            verify_peer: document.getElementById('mailer_verify_peer').checked ? '1' : '0',
+                                            username: document.getElementById('mailer_username').value,
+                                            password: document.getElementById('mailer_password').value,
+                                        })
+                                    })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            $store.toasts.add('success', '{{ 'admin.settings.mailer_test_success'|trans|e('js') }}');
+                                        } else {
+                                            $store.toasts.add('error', data.error || 'Connection failed');
+                                        }
+                                        testing = false;
+                                    })
+                                    .catch(() => {
+                                        $store.toasts.add('error', 'Request failed');
+                                        testing = false;
+                                    })
+                                "
+                                :disabled="testing"
+                                class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50">
+                            <span x-show="!testing">{{ 'admin.settings.mailer_test'|trans }}</span>
+                            <span x-show="testing" x-cloak>{{ 'common.loading'|trans }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'admin/settings/_save_button.html.twig' %}
+</form>

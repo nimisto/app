@@ -1,0 +1,276 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'record.edit_title'|trans }}{% endblock %}
+{% block page_title %}{{ 'record.edit_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'zone.title'|trans, url: path('zone_list') },
+            { label: zone.domain_name|idn, url: path('zone_show', { publicId: public_id('zone', zone.id) }) },
+            { label: 'record.edit_title'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl" x-data="recordEditor('{{ form.type|e('js') }}', {{ form.ttl|default(3600) }})">
+    <form method="post" action="{{ path('record_update', { zonePublicId: public_id('zone', zone.id), recordId: record.id }) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('record_edit') }}">
+        <input type="hidden" name="type" value="{{ form.type }}">
+
+        <div class="rounded-lg bg-white shadow-sm ring-1 ring-gray-950/5">
+            <div class="border-b border-gray-200 px-6 py-4">
+                <h2 class="text-base/7 font-semibold text-gray-900">{{ 'record.details'|trans }}</h2>
+                <p class="mt-1 text-sm/6 text-gray-600">{{ 'record.details_description'|trans({ '%zone%': zone.domain_name|idn }) }}</p>
+            </div>
+            <div class="space-y-4 px-6 py-5">
+                {# Type (read-only) #}
+                <div>
+                    <label class="block text-sm/6 font-medium text-gray-900">
+                        {{ 'record.field.type'|trans }}
+                    </label>
+                    <input type="text" value="{{ form.type }}" disabled
+                           class="block w-full rounded-md border-0 bg-gray-50 px-3 py-1.5 text-gray-500 ring-1 ring-inset ring-gray-200 sm:text-sm/6">
+                </div>
+
+                {# Name #}
+                {% from 'components/input.html.twig' import input %}
+                {{ input('name', 'record.field.name'|trans, {
+                    required: true,
+                    value: form.name|default('@'),
+                    placeholder: 'record.field.name_placeholder'|trans,
+                    error: errors.name is defined ? errors.name|trans : '',
+                }) }}
+
+                {# TTL #}
+                <div>
+                    <label for="ttl" class="block text-sm/6 font-medium text-gray-900">
+                        {{ 'record.field.ttl'|trans }}<span class="text-red-500 ml-0.5">*</span>
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="ttl" name="ttl" x-model.number="ttl" min="0" max="2147483647"
+                               class="block w-full rounded-md border-0 px-3 py-1.5 text-gray-900 ring-1 ring-inset {{ errors.ttl is defined ? 'ring-red-300 focus:ring-red-500' : 'ring-gray-300' }} placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                               required>
+                        <div class="flex gap-1">
+                            <button type="button" @click="setTtl(300)" class="rounded-md border-0 px-2 py-1.5 text-xs text-gray-600 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 300 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.5m'|trans }}</button>
+                            <button type="button" @click="setTtl(3600)" class="rounded-md border-0 px-2 py-1.5 text-xs text-gray-600 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 3600 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1h'|trans }}</button>
+                            <button type="button" @click="setTtl(86400)" class="rounded-md border-0 px-2 py-1.5 text-xs text-gray-600 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50" :class="ttl === 86400 ? 'bg-gray-100 font-medium' : ''">{{ 'record.ttl_preset.1d'|trans }}</button>
+                        </div>
+                    </div>
+                    {% if errors.ttl is defined %}
+                        <p class="mt-1 text-xs text-red-600">{{ errors.ttl|trans }}</p>
+                    {% endif %}
+                </div>
+
+                {# A / AAAA fields #}
+                {% if form.type == 'A' or form.type == 'AAAA' %}
+                    {{ input('address', 'record.field.address'|trans, {
+                        required: true,
+                        value: form.address|default(''),
+                        placeholder: 'record.field.address_placeholder'|trans,
+                        error: errors.address is defined ? errors.address|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# CNAME / NS / PTR / ALIAS / DNAME fields #}
+                {% if form.type in ['CNAME', 'NS', 'PTR', 'ALIAS', 'DNAME'] %}
+                    {{ input('hostname', 'record.field.hostname'|trans, {
+                        required: true,
+                        value: form.hostname|default(''),
+                        placeholder: 'record.field.hostname_placeholder'|trans,
+                        error: errors.hostname is defined ? errors.hostname|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# MX fields #}
+                {% if form.type == 'MX' %}
+                    {{ input('priority', 'record.field.priority'|trans, {
+                        type: 'number',
+                        required: true,
+                        value: form.priority|default('10'),
+                        error: errors.priority is defined ? errors.priority|trans : '',
+                    }) }}
+                    {{ input('host', 'record.field.mail_server'|trans, {
+                        required: true,
+                        value: form.host|default(''),
+                        placeholder: 'record.field.mail_server_placeholder'|trans,
+                        error: errors.host is defined ? errors.host|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# TXT fields #}
+                {% if form.type == 'TXT' %}
+                    {% from 'components/input.html.twig' import textarea %}
+                    {{ textarea('value', 'record.field.value'|trans, {
+                        required: true,
+                        value: form.value|default(''),
+                        placeholder: 'record.field.txt_placeholder'|trans,
+                        rows: 3,
+                        error: errors.value is defined ? errors.value|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# SRV fields #}
+                {% if form.type == 'SRV' %}
+                    <div class="grid grid-cols-3 gap-4">
+                        {{ input('priority', 'record.field.priority'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.priority|default('0'),
+                            error: errors.priority is defined ? errors.priority|trans : '',
+                        }) }}
+                        {{ input('weight', 'record.field.weight'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.weight|default('0'),
+                            error: errors.weight is defined ? errors.weight|trans : '',
+                        }) }}
+                        {{ input('port', 'record.field.port'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.port|default(''),
+                            error: errors.port is defined ? errors.port|trans : '',
+                        }) }}
+                    </div>
+                    {{ input('target', 'record.field.target'|trans, {
+                        required: true,
+                        value: form.target|default(''),
+                        placeholder: 'record.field.hostname_placeholder'|trans,
+                        error: errors.target is defined ? errors.target|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# CAA fields #}
+                {% if form.type == 'CAA' %}
+                    {{ input('flags', 'record.field.flags'|trans, {
+                        type: 'number',
+                        value: form.flags|default('0'),
+                        error: errors.flags is defined ? errors.flags|trans : '',
+                    }) }}
+                    <div>
+                        <label for="tag" class="block text-sm/6 font-medium text-gray-900">
+                            {{ 'record.field.caa_tag'|trans }}
+                        </label>
+                        {% set caa_tag_options = [
+                            { value: 'issue', label: 'issue' },
+                            { value: 'issuewild', label: 'issuewild' },
+                            { value: 'iodef', label: 'iodef' },
+                        ] %}
+                        <div class="relative mt-2" x-data="customSelect({ value: '{{ form.tag|default('issue')|e('js') }}', options: {{ caa_tag_options|json_encode|e('html_attr') }} })">
+                            <input type="hidden" name="tag" :value="value">
+                            <button type="button" id="tag" @click="toggle()" @keydown="onKeydown($event)"
+                                    class="grid w-full cursor-default grid-cols-1 rounded-md bg-white py-1.5 pr-2 pl-3 text-left text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6"
+                                    :aria-expanded="open" aria-haspopup="listbox">
+                                <span class="col-start-1 row-start-1 truncate pr-6" x-text="selectedLabel || '\u00a0'"></span>
+                                <svg class="col-start-1 row-start-1 size-5 self-center justify-self-end text-gray-500 sm:size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="close()"
+                                 x-transition:enter="transition ease-out duration-100" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                                 x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                 class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+                                 x-ref="listbox">
+                                <template x-for="(option, index) in options" :key="index">
+                                    <div @click="select(option)" @mouseenter="highlightedIndex = index"
+                                         :class="highlightedIndex === index ? 'bg-nimisto-600 text-white' : 'text-gray-900'"
+                                         class="relative cursor-default select-none py-2 pl-3 pr-9">
+                                        <span :class="String(option.value) === value ? 'font-semibold' : 'font-normal'"
+                                              class="block truncate" x-text="option.label"></span>
+                                        <span x-show="String(option.value) === value"
+                                              :class="highlightedIndex === index ? 'text-white' : 'text-nimisto-600'"
+                                              class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        {% if errors.tag is defined %}
+                            <p class="mt-1 text-xs text-red-600">{{ errors.tag|trans }}</p>
+                        {% endif %}
+                    </div>
+                    {{ input('value', 'record.field.caa_value'|trans, {
+                        required: true,
+                        value: form.value|default(''),
+                        placeholder: 'record.field.caa_value_placeholder'|trans,
+                        error: errors.value is defined ? errors.value|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# DS fields #}
+                {% if form.type == 'DS' %}
+                    <div class="grid grid-cols-3 gap-4">
+                        {{ input('keytag', 'record.field.keytag'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.keytag|default(''),
+                            error: errors.keytag is defined ? errors.keytag|trans : '',
+                        }) }}
+                        {{ input('algorithm', 'record.field.algorithm'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.algorithm|default(''),
+                            error: errors.algorithm is defined ? errors.algorithm|trans : '',
+                        }) }}
+                        {{ input('digest_type', 'record.field.digest_type'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.digest_type|default(''),
+                            error: errors.digest_type is defined ? errors.digest_type|trans : '',
+                        }) }}
+                    </div>
+                    {{ input('digest', 'record.field.digest'|trans, {
+                        required: true,
+                        value: form.digest|default(''),
+                        error: errors.digest is defined ? errors.digest|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# TLSA fields #}
+                {% if form.type == 'TLSA' %}
+                    <div class="grid grid-cols-3 gap-4">
+                        {{ input('usage', 'record.field.tlsa_usage'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.usage|default(''),
+                            error: errors.usage is defined ? errors.usage|trans : '',
+                        }) }}
+                        {{ input('selector', 'record.field.tlsa_selector'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.selector|default(''),
+                            error: errors.selector is defined ? errors.selector|trans : '',
+                        }) }}
+                        {{ input('matching_type', 'record.field.tlsa_matching_type'|trans, {
+                            type: 'number',
+                            required: true,
+                            value: form.matching_type|default(''),
+                            error: errors.matching_type is defined ? errors.matching_type|trans : '',
+                        }) }}
+                    </div>
+                    {{ input('certificate', 'record.field.certificate'|trans, {
+                        required: true,
+                        value: form.certificate|default(''),
+                        error: errors.certificate is defined ? errors.certificate|trans : '',
+                    }) }}
+                {% endif %}
+
+                {# General error #}
+                {% if errors.general is defined %}
+                    <p class="text-sm text-red-600">{{ errors.general|trans }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3">
+            {% from 'components/button.html.twig' import button, button_link %}
+            {{ button('common.save'|trans, 'primary', 'default', { type: 'submit' }) }}
+            {{ button_link('common.cancel'|trans, path('zone_show', { publicId: public_id('zone', zone.id) }), 'secondary') }}
+        </div>
+    </form>
+</div>
+{% endblock %}

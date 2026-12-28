@@ -1,0 +1,71 @@
+email:
+    common:
+        alert_reason: "Sie erhalten diese E-Mail, weil Ihre Adresse als Empfänger für Systemwarnungen eingetragen ist."
+        rights: 'Alle Rechte vorbehalten.'
+        reference: 'Ref.-Nr.'
+        reason_default: 'Diese E-Mail wurde an %email% im Rahmen Ihrer Kontoaktivität gesendet.'
+    welcome:
+        subject: 'Willkommen bei Nimisto'
+        heading: Willkommen!
+        greeting: 'Hallo %name%,'
+        body: 'Ihre E-Mail-Adresse wurde bestätigt und Ihr Konto ist jetzt aktiv. Sie können sofort mit der Verwaltung Ihrer DNS-Zonen beginnen.'
+        button: 'Zum Dashboard'
+        footer: 'Vielen Dank, dass Sie unseren Dienst nutzen.'
+        reason: 'Diese E-Mail wurde an %email% gesendet, da Ihr Konto erfolgreich bestätigt wurde.'
+    verification:
+        subject: 'Bestätigen Sie Ihre E-Mail-Adresse'
+        heading: 'E-Mail bestätigen'
+        greeting: 'Hallo %name%,'
+        body: 'Bitte bestätigen Sie Ihre E-Mail-Adresse, indem Sie auf die Schaltfläche unten klicken.'
+        action: 'E-Mail bestätigen'
+        link_hint: 'Oder kopieren Sie diesen Link und fügen Sie ihn in Ihren Browser ein:'
+        reason: 'Diese E-Mail wurde an %email% gesendet, da Sie ein Konto erstellt haben und Ihre E-Mail-Adresse bestätigen müssen.'
+    password_reset:
+        subject: 'Passwort zurücksetzen'
+        heading: 'Passwort zurücksetzen'
+        greeting: 'Hallo %name%,'
+        body: 'Sie erhalten diese E-Mail, weil wir eine Anfrage zum Zurücksetzen des Passworts für Ihr Konto erhalten haben.'
+        action: 'Passwort zurücksetzen'
+        link_hint: 'Oder kopieren Sie diesen Link und fügen Sie ihn in Ihren Browser ein:'
+        expiry: 'Dieser Link läuft in 1 Stunde ab.'
+        ignore: 'Wenn Sie kein Zurücksetzen des Passworts angefordert haben, ist keine weitere Aktion erforderlich.'
+        reason: 'Diese E-Mail wurde an %email% gesendet, da eine Passwortzurücksetzung für Ihr Konto angefordert wurde.'
+    account_suspended:
+        subject: 'Ihr Konto wurde gesperrt'
+        heading: 'Konto gesperrt'
+        greeting: 'Hallo %name%,'
+        body: 'Ihr Konto wurde aufgrund ausstehender Zahlungen gesperrt. Ihre DNS-Zonen werden nicht mehr bereitgestellt.'
+        contact: 'Bitte kontaktieren Sie den Support oder leisten Sie eine Zahlung, um Ihr Konto zu reaktivieren.'
+        action: 'Support kontaktieren'
+        reason: 'Diese E-Mail wurde an %email% gesendet, da Ihr Konto gesperrt wurde.'
+    account_reactivated:
+        subject: 'Ihr Konto wurde reaktiviert'
+        heading: 'Konto reaktiviert'
+        greeting: 'Hallo %name%,'
+        body: 'Ihr Konto wurde reaktiviert. Alle Ihre DNS-Zonen sind jetzt aktiv und werden wieder bereitgestellt.'
+        action: 'In Ihr Konto anmelden'
+        reason: 'Diese E-Mail wurde an %email% gesendet, da Ihr Konto reaktiviert wurde.'
+
+    zones_removed:
+        subject: "Ihre DNS-Zonen wurden entfernt"
+        heading: DNS-Zonen entfernt
+        greeting: "Hallo %name%,"
+        body: "%count% mit Ihrem Konto verknüpfte DNS-Zone(n) wurden von unseren Nameservern entfernt."
+        data_note: "Die verbleibenden Zonendaten werden später gelöscht. Falls dies nicht beabsichtigt war, kontaktieren Sie bitte den Support."
+        action: Bedienpanel öffnen
+        reason: "Diese E-Mail wurde an %email% gesendet, weil DNS-Zonen Ihres Kontos entfernt wurden."
+
+    ns_server_health:
+        subject: "NS-Server nicht erreichbar: %count% PowerDNS-Server ausgefallen"
+        heading: "PowerDNS des NS-Servers nicht erreichbar"
+        intro: "Die automatische Prüfung am %date% konnte die PowerDNS-API auf %count% aktiven NS-Servern nicht erreichen. Betroffene Server sind unten aufgeführt."
+        failures: "%count% aufeinanderfolgende fehlgeschlagene Prüfung(en)"
+        how_to: "Prüfen Sie den Serverstatus im Admin-Bereich unter NS-Server oder führen Sie den manuellen Verbindungstest für den betroffenen Server aus."
+    system_alert:
+        checked_at: "Geprüft am %date%."
+    dns_health:
+        subject: "DNS-Prüfung: %count% Problem(e) gefunden"
+        heading: "DNS-Prüfung hat Probleme gefunden"
+        intro: "Die automatische DNS-Prüfung am %date% meldete %count% Problem(e). Details unten; vollständige Diagnose im Admin-Bereich unter Probleme."
+        powerdns_unreachable_label: "PowerDNS nicht erreichbar"
+        zone_problems_label: "Probleme der Zonenkonsistenz"

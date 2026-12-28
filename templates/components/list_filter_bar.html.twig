@@ -1,0 +1,43 @@
+{#
+    List filter bar – the bar every list page opens with (/zones is the reference): on the left
+    a row of filter triggers divided by thin rules – a sort, one
+    components/list_filter_dropdown.html.twig per filter, "Clear all" last – and on the right
+    the search box. Below `sm` the row and the right side stack; from `sm` they share a line.
+    The page fills the two blocks, so it is used with `embed`:
+
+        {% embed 'components/list_filter_bar.html.twig' with { wrap: true } %}
+            {% block filters %}
+                {% include 'components/list_filter_dropdown.html.twig' with { … } only %}
+                <div class="px-4"><a href="…" class="text-sm text-gray-500">{{ 'common.clear_all'|trans }}</a></div>
+            {% endblock %}
+            {% block aside %}
+                {% include 'components/list_search.html.twig' with { … } only %}
+            {% endblock %}
+        {% endembed %}
+
+    Parameters:
+        wrap - optional; true lets the row wrap, for a bar with more triggers than a narrow
+               screen holds (a filtered state adds badges and "Clear all"). Without it the
+               row is one `divide-x` line, as on /zones.
+
+    Blocks:
+        filters - the triggers, each a `px-4` item (a list_filter_dropdown, "Clear all")
+        aside   - optional right side: the search box, a caption
+
+    The wrapping row keeps the /zones look: every trigger carries its divider as a start
+    border, the row starts 1 px further left (-17 px + the 1 px border + the trigger's 16 px
+    = the content edge, where "Sort" starts on /zones), and a 1 px white strip over its first
+    pixel column – under the menus (z-10) – hides the divider each row begins with.
+    `divide-x` cannot wrap cleanly: it draws the line at the end of every item but the last,
+    which leaves one at the end of each full row, where nothing can cover it. When the right
+    side no longer fits beside the row it moves under it and stays on the right edge.
+#}
+{% set wrap = wrap|default(false) %}
+<div class="space-y-3 border-b border-gray-200 pb-4 sm:flex {{ wrap ? 'sm:flex-wrap ' }}sm:items-center sm:justify-between {{ wrap ? 'sm:gap-x-6 sm:gap-y-3 ' }}sm:space-y-0{{ wrap ? ' sm:*:not-first:ml-auto' }}">
+    <div class="flow-root">
+        <div class="{{ wrap ? 'relative -mr-4 -ml-[calc(1rem+1px)] flex flex-wrap items-center gap-y-2 *:border-l *:border-gray-200 before:absolute before:inset-y-0 before:left-0 before:z-1 before:w-px before:bg-white' : '-mx-4 flex items-center divide-x divide-gray-200' }}">
+            {% block filters %}{% endblock %}
+        </div>
+    </div>
+    {% block aside %}{% endblock %}
+</div>

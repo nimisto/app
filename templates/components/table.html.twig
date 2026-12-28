@@ -1,0 +1,47 @@
+{#
+    Data table wrapper – Tailwind Plus Application UI pattern.
+
+    Usage:
+        {% include 'components/table.html.twig' with { headers: ['Name', 'Type', 'Status'], rows: rows_html } %}
+
+    Or use the structure directly:
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+                <tr>
+                    <th class="whitespace-nowrap py-2.5 pl-6 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">...</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50/50">
+                    <td class="whitespace-nowrap py-3 pl-6 pr-3 text-sm font-medium text-gray-900">...</td>
+                </tr>
+            </tbody>
+        </table>
+#}
+
+<div class="flow-root">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            {% if headers is defined and headers is not empty %}
+            <thead>
+                <tr>
+                    {% for header in headers %}
+                        {% if loop.first %}
+                            <th class="whitespace-nowrap py-2.5 pl-6 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ header }}</th>
+                        {% elseif loop.last %}
+                            <th class="whitespace-nowrap py-2.5 pl-3 pr-6 text-right text-xs font-medium uppercase tracking-wide text-gray-500">{{ header }}</th>
+                        {% else %}
+                            <th class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ header }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+            {% endif %}
+            <tbody class="divide-y divide-gray-100">
+                {% block table_body %}
+                    {{ rows|default('')|raw }}
+                {% endblock %}
+            </tbody>
+        </table>
+    </div>
+</div>

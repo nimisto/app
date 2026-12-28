@@ -1,0 +1,284 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}{{ 'settings.webhooks.title'|trans }}{% endblock %}
+
+{% block page_title %}{{ 'settings.webhooks.title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include 'components/breadcrumbs.html.twig' with {
+        items: [
+            { label: 'nav.webhooks'|trans },
+        ]
+    } %}
+{% endblock %}
+
+{% block page_actions %}
+{% if webhooks is not empty and has_api_access|default(false) %}
+    {% from 'components/button.html.twig' import button %}
+    {{ button('settings.webhooks.create'|trans, 'primary', 'default', { command: 'show-modal', commandfor: 'create-webhook-dialog' }) }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% set created_secret = app.session.get('_created_webhook_secret') %}
+{% if created_secret %}
+    {% do app.session.remove('_created_webhook_secret') %}
+{% endif %}
+
+<div class="space-y-4"
+     x-data="{ showSecretModal: {{ created_secret ? 'true' : 'false' }}, createdSecret: '{{ created_secret|default('')|e('js') }}', acknowledged: false, copied: false }">
+
+    {# Webhooks the account already holds stay listed even without the
+       feature: they are the user's own configuration and delete/toggle are
+       always allowed (only creation is gated). Hiding the table would leave
+       the account unable to see or remove an endpoint that keeps firing. The
+       notice replaces the create action, not
+       the list. #}
+    {% if webhooks is not empty and not has_api_access|default(false) %}
+        <div class="rounded-md bg-yellow-50 p-4">
+            <div class="flex items-start gap-3">
+                <svg class="size-5 shrink-0 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+                <p class="text-sm text-yellow-700">{{ 'settings.webhooks.feature_required'|trans }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if webhooks is empty and not has_api_access|default(false) %}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'signal',
+            message: 'settings.webhooks.empty'|trans,
+            hint: 'settings.webhooks.feature_required'|trans,
+            centered: true,
+        } %}
+    {% elseif webhooks is empty %}
+        {% include 'components/empty_state.html.twig' with {
+            icon: 'signal',
+            message: 'settings.webhooks.empty'|trans,
+            hint: 'settings.webhooks.empty_hint'|trans,
+            action_label: 'settings.webhooks.create'|trans,
+            action_command: 'show-modal',
+            action_commandfor: 'create-webhook-dialog',
+            centered: true,
+        } %}
+    {% else %}
+        <div class="mt-2 flow-root">
+            <div class="overflow-x-auto sm:-mx-6 sm:-my-2 lg:-mx-8">
+                <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="whitespace-nowrap py-2.5 pl-0 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.description_col'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.url_col'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.events_col'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.status_col'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500">{{ 'settings.webhooks.last_triggered_col'|trans }}</th>
+                                <th scope="col" class="whitespace-nowrap relative py-2.5 pl-3 pr-0">
+                                    <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            {% for webhook in webhooks %}
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="whitespace-nowrap py-3 pl-0 pr-3 text-sm">
+                                    <div class="font-medium text-gray-900">{{ webhook.description|default('settings.webhooks.no_description'|trans) }}</div>
+                                </td>
+                                <td class="px-3 py-3 text-sm text-gray-500 max-w-xs truncate font-mono text-xs">
+                                    {{ webhook.url|length > 50 ? webhook.url[:50] ~ '...' : webhook.url }}
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+                                        {{ webhook.events|length }} {{ 'settings.webhooks.events_count'|trans }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm">
+                                    {% if webhook.is_active %}
+                                        {% include 'components/badge.html.twig' with { status: 'active' } %}
+                                    {% else %}
+                                        {% include 'components/badge.html.twig' with { label: 'status.inactive'|trans, variant: 'neutral' } %}
+                                    {% endif %}
+                                </td>
+                                <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
+                                    {{ webhook.last_triggered_at ? webhook.last_triggered_at|date('Y-m-d H:i') : '–' }}
+                                </td>
+                                <td class="relative whitespace-nowrap py-3 pl-3 pr-0 text-right text-sm font-medium">
+                                    <div class="flex justify-end">
+                                        <button type="button"
+                                                popovertarget="webhook-menu-{{ webhook.public_id }}"
+                                                style="anchor-name: --webhook-anchor-{{ webhook.public_id }}"
+                                                class="flex items-center rounded-full text-gray-400 hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                            <span class="sr-only">{{ 'common.actions'|trans }}</span>
+                                            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM11.5 15.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div id="webhook-menu-{{ webhook.public_id }}"
+                                         popover x-data
+                                         style="position-anchor: --webhook-anchor-{{ webhook.public_id }}; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0 0;"
+                                         class="w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+                                        <a href="{{ path('webhook_show', {publicId: webhook.public_id}) }}"
+                                           class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                            {{ 'common.view'|trans }}
+                                        </a>
+                                        <button type="button"
+                                                popovertarget="webhook-menu-{{ webhook.public_id }}" popovertargetaction="hide"
+                                                @click="$dispatch('open-modal', 'webhook-toggle-{{ webhook.public_id }}')"
+                                                class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                            {{ webhook.is_active ? 'settings.webhooks.deactivate'|trans : 'settings.webhooks.activate'|trans }}
+                                        </button>
+                                        <div class="my-1 border-t border-gray-100"></div>
+                                        <button type="button"
+                                                popovertarget="webhook-menu-{{ webhook.public_id }}" popovertargetaction="hide"
+                                                @click="$dispatch('open-modal', 'webhook-delete-{{ webhook.public_id }}')"
+                                                class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                            {{ 'common.delete'|trans }}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {# Per-webhook confirmation modals (toggle + delete) – same styling as on /settings/webhooks/{id} #}
+        {% for webhook in webhooks %}
+            {% include 'components/confirm_action.html.twig' with {
+                id: 'webhook-toggle-' ~ webhook.public_id,
+                title: webhook.is_active ? 'settings.webhooks.deactivate_title'|trans : 'settings.webhooks.activate_title'|trans,
+                message: webhook.is_active ? 'settings.webhooks.deactivate_confirm'|trans : 'settings.webhooks.activate_confirm'|trans,
+                action_url: path('webhook_toggle', {publicId: webhook.public_id}),
+                action_label: webhook.is_active ? 'settings.webhooks.deactivate'|trans : 'settings.webhooks.activate'|trans,
+                csrf_token_id: 'webhook-toggle-' ~ webhook.public_id,
+                variant: webhook.is_active ? 'warning' : 'info',
+                centered: true,
+            } %}
+            {% include 'components/confirm_action.html.twig' with {
+                id: 'webhook-delete-' ~ webhook.public_id,
+                title: 'settings.webhooks.delete_title'|trans,
+                message: 'settings.webhooks.delete_confirm'|trans,
+                action_url: path('webhook_delete', {publicId: webhook.public_id}),
+                action_label: 'common.delete'|trans,
+                csrf_token_id: 'webhook-delete-' ~ webhook.public_id,
+                destructive: true,
+                centered: true,
+            } %}
+        {% endfor %}
+    {% endif %}
+
+    {# Secret reveal modal (Alpine.js – shown programmatically after create/regenerate) #}
+    <div x-show="showSecretModal" x-cloak class="relative z-50" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-gray-500/75 transition-opacity"></div>
+        <div class="fixed inset-0 z-50 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 w-full max-w-lg sm:p-6" @click.outside="acknowledged && (showSecretModal = false)">
+                    <h3 class="text-base font-semibold text-gray-900">{{ 'settings.webhooks.secret_title'|trans }}</h3>
+                    <p class="mt-2 text-sm text-gray-500">{{ 'settings.webhooks.secret_warning'|trans }}</p>
+                    <div class="mt-4 rounded-md bg-gray-50 p-3 font-mono text-sm break-all" x-text="createdSecret"></div>
+                    <div class="mt-4 flex gap-x-3">
+                        <button type="button" @click="navigator.clipboard.writeText(createdSecret).then(() => { copied = true; setTimeout(() => copied = false, 2000) })"
+                                class="inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                            <span x-text="copied ? '{{ 'common.copied'|trans }}' : '{{ 'common.copy'|trans }}'"></span>
+                        </button>
+                        <button type="button" @click="acknowledged = true; showSecretModal = false"
+                                class="inline-flex items-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-nimisto-500">
+                            {{ 'settings.webhooks.secret_acknowledge'|trans }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if has_api_access|default(false) %}
+{# Create webhook dialog #}
+<dialog id="create-webhook-dialog" aria-labelledby="create-webhook-title" class="modal">
+    <div tabindex="0" class="flex min-h-full items-end justify-center p-4 text-center focus:outline-none sm:items-center sm:p-0">
+        <div data-modal-panel class="relative w-full max-w-2xl rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl sm:my-8 sm:p-6">
+            <form method="post" action="{{ path('webhook_create') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('webhook_create') }}">
+
+                <div>
+                    <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-nimisto-100">
+                        <svg class="size-6 text-nimisto-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 0 0 4.5 9.75v7.5a2.25 2.25 0 0 0 2.25 2.25h7.5a2.25 2.25 0 0 0 2.25-2.25v-7.5a2.25 2.25 0 0 0-2.25-2.25h-.75m0-3-3-3m0 0-3 3m3-3v11.25m6-2.25h.75a2.25 2.25 0 0 1 2.25 2.25v7.5a2.25 2.25 0 0 1-2.25 2.25h-7.5a2.25 2.25 0 0 1-2.25-2.25v-.75" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 id="create-webhook-title" class="text-base font-semibold text-gray-900">{{ 'settings.webhooks.create'|trans }}</h3>
+                    </div>
+                </div>
+
+                <div class="mt-5 sm:mt-6 space-y-5">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="webhook_url" class="block text-sm font-medium text-gray-700">{{ 'settings.webhooks.url_label'|trans }}<span class="text-red-500 ml-0.5">*</span></label>
+                            <div class="mt-2">
+                                <input type="url" name="url" id="webhook_url" value="{{ form_url|default('') }}" placeholder="https://example.com/webhook" required
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+                            </div>
+                            {% if errors.url is defined %}
+                                <p class="mt-1 text-sm text-red-600">{{ errors.url|trans }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <label for="webhook_description" class="block text-sm font-medium text-gray-700">{{ 'settings.webhooks.description_label'|trans }}</label>
+                            <div class="mt-2">
+                                <input type="text" name="description" id="webhook_description" value="{{ form_description|default('') }}" placeholder="{{ 'settings.webhooks.description_placeholder'|trans }}"
+                                       class="block w-full rounded-md bg-white px-3 py-1.5 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-nimisto-600 sm:text-sm/6">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">{{ 'settings.webhooks.events_label'|trans }}<span class="text-red-500 ml-0.5">*</span></label>
+                        <div class="mt-2 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+                            {% for event in available_events %}
+                            <div class="flex gap-3">
+                                <div class="flex h-6 shrink-0 items-center">
+                                    <div class="group grid size-4 grid-cols-1">
+                                        <input id="event_{{ event|replace({'.': '_'}) }}" type="checkbox" name="events[]" value="{{ event }}"
+                                               {% if event in (form_events|default([])) %}checked{% endif %}
+                                               class="col-start-1 row-start-1 appearance-none rounded-sm border border-gray-300 bg-white checked:border-nimisto-600 checked:bg-nimisto-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                                        <svg viewBox="0 0 14 14" fill="none" class="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white">
+                                            <path d="M3 8L6 11L11 3.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-has-checked:opacity-100" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <label for="event_{{ event|replace({'.': '_'}) }}" class="text-sm text-gray-700 font-mono cursor-pointer">{{ event }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if errors.events is defined %}
+                            <p class="mt-2 text-sm text-red-600">{{ errors.events|trans }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if errors._global is defined %}
+                    <p class="mt-4 text-sm text-red-600">{{ errors._global|trans }}</p>
+                {% endif %}
+
+                <div class="mt-5 sm:mt-6 flex justify-center gap-3">
+                    <button type="button" command="close" commandfor="create-webhook-dialog"
+                            class="inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        {{ 'common.cancel'|trans }}
+                    </button>
+                    <button type="submit"
+                            class="inline-flex justify-center rounded-md bg-nimisto-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-nimisto-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nimisto-600">
+                        {{ 'settings.webhooks.create'|trans }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</dialog>
+{% endif %}
+{% endblock %}

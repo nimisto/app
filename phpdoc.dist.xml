@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<phpdocumentor
+    configVersion="3"
+    xmlns="https://www.phpdoc.org"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://www.phpdoc.org/latest/phpdoc.xsd">
+    <title>Nimisto Code Reference</title>
+    <paths>
+        <output>var/phpdoc</output>
+        <cache>var/cache/phpdoc</cache>
+    </paths>
+    <version number="latest">
+        <api>
+            <source dsn=".">
+                <path>src</path>
+            </source>
+            <ignore>
+                <path>src/Kernel.php</path>
+            </ignore>
+            <!-- Include private/protected: this is an internal code map, and the
+                 standard documents non-obvious private methods. -->
+            <visibility>public</visibility>
+            <visibility>protected</visibility>
+            <visibility>private</visibility>
+        </api>
+    </version>
+</phpdocumentor>

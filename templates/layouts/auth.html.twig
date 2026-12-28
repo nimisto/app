@@ -1,0 +1,40 @@
+{# Auth layout – split-screen: left dark branding + right white form #}
+{% extends 'layouts/base.html.twig' %}
+
+{% block body %}
+<div class="flex min-h-screen">
+    {# Left panel – dark with hero mesh gradient #}
+    <div class="hidden lg:flex lg:w-1/2 lg:flex-col lg:justify-between relative overflow-hidden" style="background: #0a0b0f;">
+        <div class="mesh-gradient"></div>
+        <div class="dot-grid absolute inset-0"></div>
+        <div class="relative z-10 flex flex-1 flex-col justify-between p-12 pb-8">
+            <div>
+                <a href="/" style="text-decoration: none;">
+                    <img src="{{ asset('assets/images/logo-white.svg') }}" alt="Nimisto" width="120" height="30">
+                </a>
+            </div>
+            <div style="max-width: 360px;">
+                <h2 style="color: #fff; font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -0.75px;">{{ 'auth.tagline'|trans }}</h2>
+                <p style="color: rgba(255,255,255,0.4); font-size: 16px; margin-top: 16px; line-height: 1.6;">{{ 'auth.description'|trans }}</p>
+            </div>
+            <div style="color: rgba(255,255,255,0.2); font-size: 12px;">
+                &copy; {{ 'now'|date('Y') }} Nimisto
+            </div>
+        </div>
+    </div>
+    {# Right panel – white form #}
+    <div class="flex w-full flex-col justify-between bg-white px-6 py-8 lg:w-1/2 lg:pt-0">
+        <div class="flex flex-1 items-center justify-center">
+            <div class="w-full max-w-sm">
+                <div class="mb-10 flex justify-center lg:hidden">
+                    <a href="/" style="text-decoration: none;">
+                        <img src="{{ asset('assets/images/logo.svg') }}" alt="Nimisto" width="120" height="30">
+                    </a>
+                </div>
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'components/toast.html.twig' %}
+{% endblock %}

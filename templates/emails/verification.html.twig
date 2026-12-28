@@ -1,0 +1,18 @@
+{% extends 'emails/base.html.twig' %}
+
+{% block title %}{{ 'email.verification.subject'|trans({}, 'emails', locale) }}{% endblock %}
+
+{% block content %}
+    <h1 class="email-title">{{ 'email.verification.heading'|trans({}, 'emails', locale) }}</h1>
+    <p class="email-text">{{ 'email.verification.greeting'|trans({'%name%': name}, 'emails', locale) }}</p>
+    <p class="email-text">{{ 'email.verification.body'|trans({}, 'emails', locale) }}</p>
+
+    <div class="email-button-wrapper">
+        <a href="{{ verify_url }}" class="email-button">{{ 'email.verification.action'|trans({}, 'emails', locale) }}</a>
+    </div>
+
+    <p class="email-text-small">{{ 'email.verification.link_hint'|trans({}, 'emails', locale) }}</p>
+    <p class="email-text-small" style="word-break: break-all; color: #9ca3af;">{{ verify_url }}</p>
+{% endblock %}
+
+{% block reason_text %}{{ 'email.verification.reason'|trans({'%email%': recipient_email}, 'emails', locale) }}{% endblock %}

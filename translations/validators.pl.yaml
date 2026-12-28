@@ -1,0 +1,49 @@
+# Polish translations – validation error messages
+
+validator:
+    domain_name:
+        invalid: 'Wprowadź prawidłową nazwę domeny (np. example.com).'
+    hostname:
+        invalid: 'Wprowadź prawidłową nazwę hosta.'
+        too_long: 'Nazwa hosta nie może przekraczać 253 znaków.'
+    ttl:
+        invalid: 'TTL musi wynosić od 0 do 2147483647.'
+        out_of_range: 'TTL musi wynosić od 60 sekund do 7 dni.'
+    caa_tag:
+        invalid: 'Tag CAA musi mieć wartość issue, issuewild lub iodef.'
+    record:
+        invalid: 'Rekord DNS jest nieprawidłowy.'
+    email:
+        domain_not_found: 'Domena e-mail nie istnieje lub nie może odbierać poczty.'
+        already_exists: 'Ten adres e-mail jest już zarejestrowany.'
+    password:
+        too_short: 'Hasło musi mieć co najmniej 8 znaków.'
+        too_weak: 'Hasło musi zawierać co najmniej jedną literę i jedną cyfrę.'
+        min_length: 'Hasło musi mieć co najmniej 10 znaków.'
+        needs_lowercase: 'Hasło musi zawierać co najmniej jedną małą literę.'
+        needs_uppercase: 'Hasło musi zawierać co najmniej jedną wielką literę.'
+        needs_digit: 'Hasło musi zawierać co najmniej jedną cyfrę.'
+        needs_special: 'Hasło musi zawierać co najmniej jeden znak specjalny.'
+        too_common: 'To hasło jest zbyt popularne. Wybierz bardziej unikalne hasło.'
+    ip_address:
+        invalid: 'Wprowadź prawidłowy adres IP.'
+        invalid_v4: 'Wprowadź prawidłowy adres IPv4.'
+        invalid_v6: 'Wprowadź prawidłowy adres IPv6.'
+    slug:
+        invalid: 'Slug może zawierać tylko małe litery, cyfry i myślniki.'
+        too_long: 'Slug nie może przekraczać %max% znaków.'
+    port:
+        invalid: 'Port musi wynosić od 1 do 65535.'
+    numeric:
+        required: 'To pole jest wymagane.'
+        must_be_positive: 'Wartość musi być równa zero lub dodatnia.'
+        must_be_greater_than_zero: 'Wartość musi być większa od zera.'
+        out_of_range: 'Wartość jest poza dozwolonym zakresem.'
+        invalid: 'Wprowadź prawidłową liczbę.'
+    string:
+        required: 'To pole jest wymagane.'
+        too_long: 'Wartość nie może przekraczać %max% znaków.'
+        contains_html: 'Znaczniki HTML nie są dozwolone.'
+    fqdn:
+        invalid: 'Wprowadź prawidłową w pełni kwalifikowaną nazwę domeny.'
+        too_long: 'Nazwa domeny nie może przekraczać 253 znaków.'

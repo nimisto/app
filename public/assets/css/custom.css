@@ -1,0 +1,198 @@
+:root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --accent: 210 40% 96%;
+}
+
+/* Alpine.js: hide elements until Alpine initializes */
+[x-cloak] {
+    display: none !important;
+}
+
+button, [role="menuitem"] {
+    cursor: pointer;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+    max-width: 10rem;
+}
+
+/* Daterangepicker: ensure calendar renders above dialogs and modals */
+dialog .daterangepicker,
+.daterangepicker {
+    z-index: 9999 !important;
+}
+
+.modal [data-modal-panel],
+.modal form,
+.modal .grid {
+    overflow: visible !important;
+}
+
+/* Modal dialog: a native <dialog> opened by a button with command="show-modal". The dialog fills the
+   window and scrolls, the visible box is [data-modal-panel]; app.js closes it on a click beside the box. */
+.modal {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    background: transparent;
+}
+
+.modal::backdrop {
+    background: rgb(107 114 128 / 0.75);
+}
+
+html:has(dialog.modal[open]) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .modal,
+    .modal::backdrop {
+        transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+        opacity: 0;
+    }
+
+    .modal[open],
+    .modal[open]::backdrop {
+        opacity: 1;
+    }
+
+    @starting-style {
+        .modal[open],
+        .modal[open]::backdrop {
+            opacity: 0;
+        }
+    }
+}
+
+/* Notification unread dot on bell icon */
+.notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+/* Notification mark-read button alignment */
+.notification-action {
+    margin-top: -2px;
+}
+
+/* Auth layout copyright bottom padding */
+.pb-8 {
+    padding-bottom: 2rem;
+}
+
+/* Auth layout – hero mesh gradient background */
+@keyframes mesh-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -20px) scale(1.05); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(20px, 30px) scale(1.02); }
+}
+
+.mesh-gradient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.mesh-gradient::before,
+.mesh-gradient::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    animation: mesh-drift 20s ease-in-out infinite;
+}
+
+.mesh-gradient::before {
+    width: 600px;
+    height: 600px;
+    background: #0066ff;
+    top: -200px;
+    right: -100px;
+}
+
+.mesh-gradient::after {
+    width: 500px;
+    height: 500px;
+    background: #1a75ff;
+    bottom: -150px;
+    left: -100px;
+    animation-delay: -10s;
+}
+
+.dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* Sidebar scrollbar – thin and subtle */
+#sidebar-nav::-webkit-scrollbar {
+    width: 3px;
+}
+
+#sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+#sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.08) transparent;
+}
+
+/* Disabled checked checkbox – muted brand color with visible checkmark */
+.checkbox-disabled-checked {
+    background-color: rgb(147 171 226);
+    border-color: rgb(147 171 226);
+}
+
+/* Hide scrollbar for snap-carousels (used on /billing/subscription) */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
